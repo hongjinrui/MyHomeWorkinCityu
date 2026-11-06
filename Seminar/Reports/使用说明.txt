@@ -34,12 +34,12 @@ Individual_Reports/：六篇独立的 Word 和 PDF，共十二个文件。
 本包未代填学生姓名、学号、导师信息、成绩或签名。
 
 后续签字材料更新（2026-11-06）
-- Seminar/Grade_Report_Research Seminar.docx：已填姓名 Hong Jinrui、学号 60632824、导师 Prof. YU, Alex Xianghao、Semester A、2026/27。
-- 课程代码尚未确认，Course Code 栏留空；打印前补填，或查清后手填。成绩和签名栏留给导师。
+- Seminar/Grade_Report_Research Seminar.docx：已填姓名 Hong Jinrui、学号 60632824、导师 Prof. YU, Alex Xianghao、课程 EE8461（Research Seminar I）、Semester A、2026/27。
+- 课程代码已于 2026-11-06 由本人确认并填为 EE8461；成绩和签名栏留给导师。
 - Seminar/Originals/Grade_Report_Research Seminar_Original.docx：未编辑原表，按字节原样备份。
 - Seminar/Grade_Report_Research Seminar.pdf：单页评分表打印版。
-- Seminar/Reports/For_Supervisor_Signature.pdf：评分表＋六篇报告，共七页；课程代码同样留空。
-- 课程代码查询：AIMS → Course Registration → Weekly Schedule → 选择 2026/27 Semester A → View Detail Schedule，查看本人注册的 EE8461 或 EE8462。
+- Seminar/Reports/For_Supervisor_Signature.pdf：评分表＋六篇报告，共七页；课程代码已填为 EE8461。
+- 课程代码已确认，本次无需再查询。
 - 两次实际提问已由本人确认；Canvas 发帖内容与截图待整理核对。GitHub 用于归档，最终仍须提交 Canvas。
 - 出席和问卷由本人持续完成；已设置每周五傍晚约 17:30 的问卷提醒，至 2026-11-27。
 - 最迟 11 月 28 日带表格和报告交导师评分、签字；最迟 12 月 12 日 23:59 将签字评分表、六篇报告及两次提问截图合并为姓名_学号.pdf 上传 Seminar Reports。
