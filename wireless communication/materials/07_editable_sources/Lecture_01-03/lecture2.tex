@@ -1,0 +1,138 @@
+\newstudy
+\pdfbookmark[0]{Lecture 2 / 第2讲}{group-l2}
+\qtitle{l2q1}{L2 · Q1}{Two-path delay spread · 双径时延扩展}{6603\_Lecture2\_additional examples.pdf，第 1 页；批注版第 1 页。}
+\enq
+In the two-path geometry, the direct path from transmitter $T$ to receiver $R$ is $10\,\mathrm{m}$. The reflected path consists of two segments of lengths $6\,\mathrm{m}$ and $7\,\mathrm{m}$. Determine the delay spread. Use $c\approx3\times10^8\,\mathrm{m/s}$.
+\choices{$10\,\mathrm{ns}$}{$1\,\mu\mathrm{s}$}{$10\,\mu\mathrm{s}$}{$1\,\mathrm{ms}$}
+\zhq
+在原题的双径几何模型中，发射机 $T$ 到接收机 $R$ 的直达路径长 $10\,\mathrm{m}$；反射路径由 $6\,\mathrm{m}$ 和 $7\,\mathrm{m}$ 两段组成。求时延扩展，取光速 $c\approx3\times10^8\,\mathrm{m/s}$。选项同上。
+\ens
+The reflected path has total length $6+7=13\,\mathrm{m}$. The delay spread in this question is the difference between the latest and earliest arrival times:
+\[
+T_d=\frac{13-10}{3\times10^8}=10^{-8}\,\mathrm{s}=10\,\mathrm{ns}.
+\]
+\zhs
+反射路径总长度为 $13\,\mathrm{m}$，比直达路径多 $3\,\mathrm{m}$。两条路径的传播时延差为 $3/c=10\,\mathrm{ns}$，与批注版圈出的选项 A 一致。
+\answer{\textbf{A.} $T_d=10\,\mathrm{ns}$.}
+\note{此处按讲义定义求最大时延差（maximum excess delay），不是均方根时延扩展；原题未给两条路径的功率，不能据此计算 RMS delay spread。}
+
+\newstudy
+\qtitle{l2q2}{L2 · Q2}{LOS Doppler shift · 直达径多普勒频移}{6603\_Lecture2\_additional examples.pdf，第 1 页；批注版第 1 页。}
+\enq
+For the line-of-sight (LOS) path, the receiver moves at speed $|\boldsymbol v|=20\,\mathrm{m/s}$. The angle shown between its velocity and the direction from the receiver toward the transmitter is $\theta=150^\circ$. The carrier frequency is $f=900\,\mathrm{MHz}$. Determine the Doppler shift of the LOS path. Use $c\approx3\times10^8\,\mathrm{m/s}$.
+\choices{$0\,\mathrm{Hz}$}{$-30\,\mathrm{Hz}$}{$-52\,\mathrm{Hz}$}{$-60\,\mathrm{Hz}$}
+\zhq
+接收机的移动速度为 $|\boldsymbol v|=20\,\mathrm{m/s}$。原图中，速度方向与“从接收机指向发射机”的方向夹角为 $\theta=150^\circ$。载波频率为 $f=900\,\mathrm{MHz}$。求直达（LOS）路径的多普勒频移，取 $c\approx3\times10^8\,\mathrm{m/s}$。选项同上。
+\ens
+With the angle convention used in the diagram,
+\[
+f_D=\frac{f|\boldsymbol v|}{c}\cos\theta
+=\frac{900\times10^6\times20}{3\times10^8}\cos150^\circ
+=60\left(-\frac{\sqrt3}{2}\right)
+=-51.9615\,\mathrm{Hz}.
+\]
+The radial motion is away from the transmitter, so the shift is negative.
+\zhs
+最大绝对频移为 $f|\boldsymbol v|/c=60\,\mathrm{Hz}$。再乘以径向投影系数 $\cos150^\circ=-\sqrt3/2$，得到 $-51.9615\,\mathrm{Hz}$，约为 $-52\,\mathrm{Hz}$。负号表示接收机在径向上远离发射机，接收载波频率降低。
+\answer{\textbf{C.} $f_D\approx-52\,\mathrm{Hz}$.}
+\note{手写载波数值已放大核对为 $900\,\mathrm{MHz}$，复算结果与原批注选项 C 一致。}
+
+\newstudy
+\qtitle{l2q3}{L2 · Q3}{Maximum Doppler spread · 最大多普勒扩展}{6603\_Lecture2\_additional examples.pdf，第 2 页；批注版第 2 页。}
+\enq
+Following Q2, assume multiple propagation paths arrive at the receiver. What is the maximum (largest possible) Doppler spread? Keep $f=900\,\mathrm{MHz}$ and $|\boldsymbol v|=20\,\mathrm{m/s}$.
+\choices{$60\,\mathrm{Hz}$}{$104\,\mathrm{Hz}$}{$120\,\mathrm{Hz}$}{$180\,\mathrm{Hz}$}
+\zhq
+沿用 Q2 的载波频率 $900\,\mathrm{MHz}$ 和移动速度 $20\,\mathrm{m/s}$，但假设有多条传播路径到达接收机。最大可能的多普勒扩展是多少？选项同上。
+\ens
+Each path has Doppler shift $f_D=(f|\boldsymbol v|/c)\cos\theta$, so possible shifts lie between $-60$ and $+60\,\mathrm{Hz}$. Doppler spread is the difference between the largest and smallest shifts:
+\[
+D_{s,\max}=\frac{f|\boldsymbol v|}{c}-\left(-\frac{f|\boldsymbol v|}{c}\right)
+=\frac{2f|\boldsymbol v|}{c}=120\,\mathrm{Hz}.
+\]
+This upper bound is achieved by two paths with arrival angles $0^\circ$ and $180^\circ$. The $150^\circ$ LOS angle in Q2 does not constrain every reflected path to have that same angle.
+\zhs
+不同来波方向的频移可分别达到 $+60\,\mathrm{Hz}$ 和 $-60\,\mathrm{Hz}$。按本讲的定义，多普勒扩展是路径频移的最大差，因此最大值为 $60-(-60)=120\,\mathrm{Hz}$。Q2 的 $150^\circ$ 只描述那条直达路径，并不意味着所有多径都具有相同到达角。
+\answer{\textbf{C.} $D_{s,\max}=120\,\mathrm{Hz}$.}
+
+\newstudy
+\qtitle{l2q4}{L2 · Q4(1--3)}{Channel support and fading type · 信道支撑区间与衰落类型}{6603\_Lecture2\_additional examples.pdf，第 3 页；批注版第 3--4 页；定义参照 Lecture 2 第 9 页。}
+\enq
+The delay-Doppler function $R_S(\tau,\nu)$ of a channel is found to be nonzero only when $0\leq\tau\leq0.1\,\mathrm{ms}$ and $-0.1\,\mathrm{Hz}\leq\nu\leq0.1\,\mathrm{Hz}$.
+
+(1) Determine the delay spread and Doppler spread of the channel. (2) Is the channel flat fading or frequency-selective fading? (3) Is the channel slow fading or fast fading?
+\zhq
+某信道的时延—多普勒函数 $R_S(\tau,\nu)$ 仅在 $0\leq\tau\leq0.1\,\mathrm{ms}$、$-0.1\,\mathrm{Hz}\leq\nu\leq0.1\,\mathrm{Hz}$ 时非零。
+
+（1）求时延扩展与多普勒扩展。（2）信道是平坦衰落还是频率选择性衰落？（3）信道是慢衰落还是快衰落？
+\ens
+(1) Interpreting the stated endpoints as the channel's delay and Doppler extents, the delay spread is
+\[
+T_d=0.1\,\mathrm{ms}-0=100\,\mu\mathrm{s}.
+\]
+Lecture 2, slide 9 and Q3 define Doppler spread as the difference between extreme path shifts. Under that definition,
+\[
+D_s=\nu_{\max}-\nu_{\min}=0.1-(-0.1)=0.2\,\mathrm{Hz}.
+\]
+The supplied solution instead states $D_s=0.1\,\mathrm{Hz}$, which is the maximum absolute Doppler shift (half-width), not the full spread under the lecture's definition.
+
+(2) Undetermined: the signal bandwidth $W$ is not specified. Flat versus frequency-selective fading depends on comparing $W$ with the coherence bandwidth $W_c\sim1/T_d$.
+
+(3) Undetermined: the signal's symbol time or bandwidth is not specified. Slow versus fast fading depends on comparing its time scale with coherence time $T_c\sim1/D_s$ (equivalently, in the lecture model, comparing $W$ with $D_s$).
+\zhs
+（1）按题目所给端点作为支撑区间的边界，时延扩展为 $100\,\mu\mathrm{s}$。本讲课件第 9 页及 Q3 都将多普勒扩展定义为最大与最小路径频移之差，因此应为 $0.2\,\mathrm{Hz}$。原解答写 $0.1\,\mathrm{Hz}$，对应最大绝对频移（区间半宽），与该定义不一致。
+
+（2）缺少信号带宽，无法判断平坦或频率选择性衰落。（3）缺少信号的符号时间或带宽，无法判断慢或快衰落。这两种分类都与所传信号有关，不能仅凭信道支撑区间决定。
+\answer{(1) $T_d=100\,\mu\mathrm{s}$；$D_s=0.2\,\mathrm{Hz}$（全宽；原解答写 $0.1\,\mathrm{Hz}$）。\quad (2)(3) Undetermined / 无法确定。}
+
+\newstudy
+\qtitle{l2q5}{L2 · Q5}{Voice-band flat fading · 语音带宽下的平坦衰落}{6603\_Lecture2\_additional examples.pdf，第 4 页；批注版第 5--6 页。}
+\enq
+For urban areas, typical delay spreads usually fall in the range $10$--$25\,\mu\mathrm{s}$. Suppose the delay spread is measured to be $20\,\mu\mathrm{s}$. Determine whether the channel is flat fading or frequency-selective fading for a voice signal with bandwidth $10\,\mathrm{kHz}$.
+
+A. Flat fading\qquad B. Frequency-selective fading
+\zhq
+城市地区典型的时延扩展通常为 $10$--$25\,\mu\mathrm{s}$。现测得时延扩展为 $20\,\mu\mathrm{s}$。对带宽为 $10\,\mathrm{kHz}$ 的语音信号，判断该信道是平坦衰落还是频率选择性衰落。
+
+A. 平坦衰落\qquad B. 频率选择性衰落
+\ens
+Using the lecture's approximation for coherence bandwidth,
+\[
+W_c\sim\frac1{T_d}=\frac1{20\times10^{-6}}=50\,\mathrm{kHz}.
+\]
+The signal bandwidth $W=10\,\mathrm{kHz}$ is smaller than $W_c$, so the example classifies the channel as flat fading. Equivalently, the signal time scale $1/W=100\,\mu\mathrm{s}$ exceeds the $20\,\mu\mathrm{s}$ delay spread.
+\zhs
+采用本讲的近似关系 $W_c\sim1/T_d$，得到相干带宽约为 $50\,\mathrm{kHz}$。信号带宽 $10\,\mathrm{kHz}$ 小于相干带宽，因此按本例判为平坦衰落。等价地，信号时间尺度 $1/W=100\,\mu\mathrm{s}$ 大于时延扩展 $20\,\mu\mathrm{s}$。结论与原解答一致。
+\answer{\textbf{A.} Flat fading / 平坦衰落。}
+
+\newstudy
+\qtitle{l2q6}{L2 · Q6}{Delay and Doppler together · 时延与多普勒联合判断}{6603\_Lecture2\_additional examples.pdf，第 5 页；批注版第 7--8 页。}
+\enq
+Consider the simple two-path model. The receiver moves away from the transmitter at $v=64\,\mathrm{km/h}$ using carrier frequency $f_c=1\,\mathrm{GHz}$. The signal bandwidth is $W=5\,\mathrm{MHz}$ and the channel delay spread is $T_d=1\,\mu\mathrm{s}$. The channel is:
+
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+A. Flat fading and slow fading & B. Frequency-selective fading and slow fading\\
+C. Flat fading and fast fading & D. Frequency-selective fading and fast fading
+\end{tabularx}
+\zhq
+考虑简单双径模型。接收机以 $v=64\,\mathrm{km/h}$ 的速度远离发射机，载波频率为 $f_c=1\,\mathrm{GHz}$。信号带宽为 $W=5\,\mathrm{MHz}$，信道时延扩展为 $T_d=1\,\mu\mathrm{s}$。该信道属于哪一种？
+
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+A. 平坦衰落、慢衰落 & B. 频率选择性衰落、慢衰落\\
+C. 平坦衰落、快衰落 & D. 频率选择性衰落、快衰落
+\end{tabularx}
+\ens
+First, $1/W=0.2\,\mu\mathrm{s}<T_d=1\,\mu\mathrm{s}$, or $W=5\,\mathrm{MHz}>W_c\sim1/T_d=1\,\mathrm{MHz}$: the example classifies the channel as frequency-selective fading.
+
+Second, convert speed to $v=64/3.6=17.7778\,\mathrm{m/s}$. In the lecture's two-path model,
+\[
+D_s=\frac{2f_cv}{c}
+=\frac{2\times10^9\times(64/3.6)}{3\times10^8}
+=118.5185\,\mathrm{Hz}\ll W=5\times10^6\,\mathrm{Hz}.
+\]
+The corresponding coherence time is about $1/D_s=8.4375\,\mathrm{ms}$, much longer than the signal time scale $0.2\,\mu\mathrm{s}$, so fading is slow.
+\zhs
+先判断频率选择性：$1/W=0.2\,\mu\mathrm{s}$，小于时延扩展 $1\,\mu\mathrm{s}$；或比较信号带宽 $5\,\mathrm{MHz}$ 与相干带宽约 $1\,\mathrm{MHz}$，按本例判为频率选择性衰落。
+
+再判断快慢：必须先把 $64\,\mathrm{km/h}$ 换算为 $17.7778\,\mathrm{m/s}$。双径模型的多普勒扩展为 $118.5185\,\mathrm{Hz}$，远小于信号带宽；相干时间约 $8.4375\,\mathrm{ms}$，远长于信号时间尺度 $0.2\,\mu\mathrm{s}$，所以是慢衰落。
+\answer{\textbf{B.} Frequency-selective fading and slow fading / 频率选择性衰落、慢衰落。}

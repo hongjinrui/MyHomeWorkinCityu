@@ -1,0 +1,97 @@
+\newstudy
+\pdfbookmark[0]{Lecture 1 / 第1讲}{lecture1}
+\qtitle{l1q1}{L1 · Q1}{Gaussian tail probability · 正态分布尾概率}{原稿：6603\_Lecture1\_additional examples.pdf，第1页；未附官方批注版。}
+\enq
+Assume human height follows a normal distribution. The average height of a class is $172\,\mathrm{cm}$, with variance $16\,\mathrm{cm}^2$. What is the chance of finding a student taller than $180\,\mathrm{cm}$?
+\choices{$1\%$}{$2\%$}{$5\%$}{$10\%$}
+\zhq
+假设身高服从正态分布，某班平均身高为 $172\,\mathrm{cm}$，方差为 $16\,\mathrm{cm}^2$。随机选取一名学生，其身高超过 $180\,\mathrm{cm}$ 的概率是多少？选项同上。
+\ens
+The standard deviation is $\sigma=\sqrt{16}=4\,\mathrm{cm}$, not 16. Standardize the threshold:
+\[
+P(H>180)=P\!\left(Z>\frac{180-172}{4}\right)=Q(2)=0.0227501\approx2.275\%.
+\]
+Among the supplied rounded choices, $2\%$ is the closest.
+\zhs
+方差是16，标准差应取4。标准化后门限为2，因此概率为标准正态分布的右尾 $Q(2)\approx2.275\%$。原题没有精确选项，最接近的是 B 的 $2\%$。
+\answer{\textbf{B.} $2\%$ 为最近选项；复算约 $2.275\%$。}
+\divider
+\qtitle{l1q2}{L1 · Q2}{Weighted average · 加权平均}{同一原稿，第1页；本题使用班级平均身高172 cm。}
+\enq
+The average height of male students is $175\,\mathrm{cm}$, and that of female students is $165\,\mathrm{cm}$. What percentage of the class is male?
+\choices{$30\%$}{$50\%$}{$70\%$}{$90\%$}
+\zhq
+男生平均身高为 $175\,\mathrm{cm}$，女生平均身高为 $165\,\mathrm{cm}$。沿用班级平均身高 $172\,\mathrm{cm}$，男生占全班的百分比是多少？选项同上。
+\ens
+Let $p$ be the male fraction. By the law of total expectation, $172=175p+165(1-p)$, so $p=(172-165)/(175-165)=0.7$.
+\zhs
+设男生比例为 $p$，总体均值是男女均值的加权平均。由 $172=175p+165(1-p)$，解得 $p=0.7=70\%$。
+\answer{\textbf{C.} $70\%$.}
+\note{此题仅使用上一题的均值；若同时强加上一题的总体方差16，则组间方差已达 $0.7\times0.3\times(175-165)^2=21>16$，数据不相容。The weighted-mean answer does not rely on Q1's variance.}
+
+\newstudy
+\qtitle{l1q3}{L1 · Q3}{Transpose · 转置}{原稿第2页。$i^2=-1$；$T$ 表示普通转置。}
+\enq
+Find $[\,1+i,\ 2-i\,]^T$, where $T$ denotes transpose.
+\choices{$[\,1-i,\ 2+i\,]$}{$\begin{bmatrix}1-i\\2+i\end{bmatrix}$}{$[\,1+i,\ 2-i\,]$}{$\begin{bmatrix}1+i\\2-i\end{bmatrix}$}
+\zhq
+求行向量 $[\,1+i,\ 2-i\,]$ 的普通转置；四个选项同上。
+\ens
+Transposition interchanges rows and columns without conjugating complex entries. The result is the column vector $\begin{bmatrix}1+i&2-i\end{bmatrix}^T$.
+\zhs
+普通转置只交换行列，不改变虚部符号，结果为列向量 $\begin{bmatrix}1+i\\2-i\end{bmatrix}$。
+\answer{\textbf{D.} $\begin{bmatrix}1+i\\2-i\end{bmatrix}$.}
+\divider
+\qtitle{l1q4}{L1 · Q4}{Complex-vector norm · 复向量范数}{原稿第2页；范数取欧氏范数。}
+\enq
+Let $\boldsymbol{x}=[\,1,\ 2+3i\,]$. Find $\|\boldsymbol{x}\|$, where $\|\cdot\|$ denotes the norm of a vector.
+\choices{$6$}{$14$}{$\sqrt6$}{$\sqrt{14}$}
+\zhq
+设 $\boldsymbol{x}=[\,1,\ 2+3i\,]$，求该复向量的欧氏范数 $\|\boldsymbol{x}\|$。选项同上。
+\ens
+For a complex vector, use squared magnitudes: $\|\boldsymbol{x}\|=\sqrt{|1|^2+|2+3i|^2}=\sqrt{1+2^2+3^2}=\sqrt{14}$.
+\zhs
+复数分量先取模平方再求和、开平方。$|2+3i|^2=2^2+3^2=13$，故范数为 $\sqrt{14}$，而14只是范数的平方。
+\answer{\textbf{D.} $\sqrt{14}$.}
+
+\newstudy
+\qtitle{l1q5}{L1 · Q5}{Complex conjugation · 复共轭}{原稿第2页；星号在本题只表示逐元素共轭。}
+\enq
+Find $[\,1+i,\ 2-i\,]^*$, where $*$ denotes conjugation.
+\choices{$[\,-1+i,\ -2-i\,]$}{$[\,-1-i,\ -2+i\,]$}{$[\,1-i,\ 2+i\,]$}{$[\,1+i,\ 2-i\,]$}
+\zhq
+求行向量 $[\,1+i,\ 2-i\,]$ 的逐元素复共轭。选项同上。
+\ens
+Conjugation reverses the sign of each imaginary part and preserves the vector's shape: $(1+i)^*=1-i$ and $(2-i)^*=2+i$.
+\zhs
+共轭将各分量的虚部变号，实部和行向量形状不变，得到 $[\,1-i,\ 2+i\,]$。
+\answer{\textbf{C.} $[\,1-i,\ 2+i\,]$.}
+\divider
+\qtitle{l1q6}{L1 · Q6}{Conjugate transpose · 共轭转置}{原稿第2页；$\dagger$ 表示先转置再共轭，顺序交换也等价。}
+\enq
+Find $M^\dagger$ for $M=\begin{bmatrix}1+i&1-i\\2+i&2-i\end{bmatrix}$, where $\dagger$ denotes transpose and conjugation.
+\choices{$\begin{bmatrix}1-i&1+i\\2-i&2+i\end{bmatrix}$}{$\begin{bmatrix}1-i&2-i\\1+i&2+i\end{bmatrix}$}{$\begin{bmatrix}-1-i&-1+i\\-2-i&-2+i\end{bmatrix}$}{$\begin{bmatrix}-1-i&-2-i\\-1+i&-2+i\end{bmatrix}$}
+\zhq
+已知矩阵 $M=\begin{bmatrix}1+i&1-i\\2+i&2-i\end{bmatrix}$，求其共轭转置 $M^\dagger=(M^T)^*$。选项同上。
+\ens
+Transpose to obtain $M^T=\begin{bmatrix}1+i&2+i\\1-i&2-i\end{bmatrix}$, then conjugate each entry:
+\[
+M^\dagger=\begin{bmatrix}1-i&2-i\\1+i&2+i\end{bmatrix}.
+\]
+\zhs
+先把第1列、第2列分别变成第1行、第2行，再将所有虚部变号，即得到 B。A 只做了共轭，未转置。
+\answer{\textbf{B.} $\begin{bmatrix}1-i&2-i\\1+i&2+i\end{bmatrix}$.}
+
+\newstudy
+\qtitle{l1q7}{L1 · Q7}{Matrix rank · 矩阵秩}{原稿第2页；已放大并交叉核对左下角手写数字为6。}
+\enq
+What is the rank of $A=\begin{bmatrix}1&2&3\\3&2&1\\6&4&2\end{bmatrix}$?
+\choices{$1$}{$2$}{$3$}{$0$}
+\zhq
+求矩阵 $A=\begin{bmatrix}1&2&3\\3&2&1\\6&4&2\end{bmatrix}$ 的秩。选项同上。
+\ens
+The third row is twice the second, so $\operatorname{rank}(A)\le2$. The first two rows are independent: the upper-left $2\times2$ minor has determinant $1\times2-2\times3=-4\ne0$. Hence $\operatorname{rank}(A)=2$.
+\zhs
+第3行等于第2行的2倍，故秩不超过2。前两行不成比例，且左上角二阶子式的行列式为 $-4\ne0$，故秩至少为2，因此秩恰为2。
+\answer{\textbf{B.} $\operatorname{rank}(A)=2$.}
+\note{第三行第一项是6，不是0。误读为0会改变矩阵秩及答案。The original matrix is retained in the appendix for visual checking.}

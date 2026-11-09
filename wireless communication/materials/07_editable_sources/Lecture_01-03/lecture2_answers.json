@@ -1,0 +1,113 @@
+{
+  "lecture": 2,
+  "question_groups": 6,
+  "multiple_choice_items": 5,
+  "open_subquestions": 3,
+  "questions": [
+    {
+      "id": "l2q1",
+      "label": "L2 Q1",
+      "type": "multiple_choice",
+      "choice": "A",
+      "answer": "10 ns",
+      "value": 1e-08,
+      "unit": "s",
+      "source_pages": [
+        1
+      ],
+      "annotated_pages": [
+        1
+      ],
+      "note": "Maximum excess delay, not RMS delay spread."
+    },
+    {
+      "id": "l2q2",
+      "label": "L2 Q2",
+      "type": "multiple_choice",
+      "choice": "C",
+      "answer": "−52 Hz",
+      "value": -51.96152422706632,
+      "unit": "Hz",
+      "source_pages": [
+        1
+      ],
+      "annotated_pages": [
+        1
+      ],
+      "note": "Carrier visually checked as 900 MHz; theta = 150 degrees; v = 20 m/s."
+    },
+    {
+      "id": "l2q3",
+      "label": "L2 Q3",
+      "type": "multiple_choice",
+      "choice": "C",
+      "answer": "120 Hz",
+      "value": 120.0,
+      "unit": "Hz",
+      "source_pages": [
+        2
+      ],
+      "annotated_pages": [
+        2
+      ],
+      "note": "Full maximum Doppler width, from −60 to +60 Hz."
+    },
+    {
+      "id": "l2q4",
+      "label": "L2 Q4",
+      "type": "open",
+      "answer": "(1) Td=100 µs; Ds=0.2 Hz full width (source solution: 0.1 Hz half-width); (2)(3) Undetermined",
+      "source_pages": [
+        3
+      ],
+      "annotated_pages": [
+        3,
+        4
+      ],
+      "parts": {
+        "1": {
+          "delay_spread_s": 0.0001,
+          "doppler_full_width_Hz": 0.2,
+          "official_solution_Hz": 0.1
+        },
+        "2": "Undetermined: signal bandwidth absent",
+        "3": "Undetermined: signal bandwidth / symbol time absent"
+      },
+      "note": "Lecture 2 slide 9 and Q3 define Ds as difference between extreme Doppler shifts. Source solution of Q4 inconsistent; both conventions explicitly reported."
+    },
+    {
+      "id": "l2q5",
+      "label": "L2 Q5",
+      "type": "multiple_choice",
+      "choice": "A",
+      "answer": "Flat fading / 平坦衰落",
+      "value": 49999.99999999999,
+      "unit": "Hz coherence bandwidth",
+      "source_pages": [
+        4
+      ],
+      "annotated_pages": [
+        5,
+        6
+      ],
+      "note": "Course approximation Wc ~ 1/Td = 50 kHz > W = 10 kHz."
+    },
+    {
+      "id": "l2q6",
+      "label": "L2 Q6",
+      "type": "multiple_choice",
+      "choice": "B",
+      "answer": "Frequency-selective fading and slow fading / 频率选择性衰落、慢衰落",
+      "doppler_spread_Hz": 118.51851851851852,
+      "coherence_time_s": 0.0084375,
+      "source_pages": [
+        5
+      ],
+      "annotated_pages": [
+        7,
+        8
+      ],
+      "note": "Td=1 µs > 1/W=0.2 µs; Ds≈118.5 Hz << W=5 MHz."
+    }
+  ]
+}

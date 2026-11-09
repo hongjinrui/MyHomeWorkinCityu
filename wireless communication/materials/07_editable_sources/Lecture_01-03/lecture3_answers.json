@@ -1,0 +1,8 @@
+[
+  {"id":"L3 Q1","label":"l3q1","answer":"B","value":9,"source_page":1,"note":"Intended answer assumes only three effective independent transmit dimensions; strong full-rank correlation alone need not reduce asymptotic diversity from 15."},
+  {"id":"L3 Q2","label":"l3q2","answer":"B","value":"P_e proportional to SNR^-4","source_page":1,"note":"Two randomly activated transmit antennas with Alamouti and two receive antennas give diversity 4 under independent fading."},
+  {"id":"L3 Q3","label":"l3q3","answer":"C","value":10,"source_page":2,"note":"Delay-bandwidth approximation gives ten independent paths; consecutive repetitions are within the coherence time and do not double time diversity."},
+  {"id":"L3 Q4","label":"l3q4","answer":"A","value":128,"source_page":2,"note":"1.2288e6 / 9.6e3 = 128; linear processing gain."},
+  {"id":"L3 Q5","label":"l3q5","answer":"C","value":1.9692307692307693,"unit":"Mbit/s","source_page":3,"note":"2048 bits / 1040 microseconds; use hypothetical exercise parameters and interpret CP as 16 time-domain sample intervals; source's historical/standard claims are inaccurate."},
+  {"id":"L3 Q6","label":"l3q6","answer":"D","value":1,"source_page":3,"note":"Adjacent-tone separation 1.953125 kHz is far below 400 kHz coherence bandwidth, so the coherence-band approximation provides no independent second fading branch."}
+]
