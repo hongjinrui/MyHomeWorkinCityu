@@ -1,0 +1,473 @@
+% Compile with XeLaTeX. Original scans are appended by build.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm,top=18mm,bottom=18mm,headheight=14pt,headsep=6mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.1pt
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,xcolor,graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,enumitem,hyperref,bookmark}
+\definecolor{navy}{HTML}{18364B}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{pale}{HTML}{EDF7F7}
+\definecolor{muted}{HTML}{536472}
+\definecolor{rulegray}{HTML}{D9E2E8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Wireless Communication: Lecture 5--6 Bilingual Exercises},
+ pdfauthor={Study edition},pdfsubject={English and Chinese questions and worked solutions}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}6603 | Wireless Communication}
+\fancyhead[R]{\sffamily\small\color{muted}Lectures 5--6 · 双语习题}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}英文题目 → 中文题目 → 英文解答 → 中文解答}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{nosep,leftmargin=1.5em,topsep=3pt}
+\newcommand{\rateunit}{\mathrm{bit/s/Hz}}
+\newcommand{\block}[1]{\par\vspace{1pt}{\sffamily\bfseries\small\color{teal}#1}\par\vspace{0pt}}
+\newcommand{\enq}{\block{1 · English question}}
+\newcommand{\zhq}{\block{2 · 中文题目}}
+\newcommand{\ens}{\block{3 · English solution}}
+\newcommand{\zhs}{\block{4 · 中文解答}}
+\newcommand{\qtitle}[4]{\phantomsection\label{#1}\pdfbookmark[1]{#2: #3}{bm-#1}{\sffamily\small\bfseries\color{teal}#2}\par{\sffamily\fontsize{14.5}{18}\selectfont\bfseries\color{navy}#3}\par{\scriptsize\color{muted}#4}\par\vspace{2pt}}
+\newcommand{\choices}[4]{\par\vspace{1pt}{\small\begin{tabularx}{\linewidth}{@{}XXXX@{}}A. #1 & B. #2 & C. #3 & D. #4\end{tabularx}}\par}
+\newcommand{\answer}[1]{\begin{tcolorbox}[colback=pale,colframe=teal,boxrule=0.4pt,arc=1.2mm,left=7pt,right=7pt,top=3pt,bottom=3pt,before skip=4pt,after skip=4pt]{\sffamily\bfseries\color{navy}Answer / 答案：}#1\end{tcolorbox}}
+\newcommand{\note}[1]{{\small\color{muted}\textbf{核对说明 / Source note.} #1}\par}
+\newcommand{\divider}{\par\vspace{5pt}{\color{rulegray}\hrule}\vspace{5pt}}
+\newcommand{\newstudy}{\clearpage}
+\begin{document}
+\fontsize{10.2pt}{13.5pt}\selectfont
+
+\pdfbookmark[0]{Quick answers / 答案速查}{quick}
+{\sffamily\small\bfseries\color{teal}LECTURE 5--6 · ADDITIONAL EXAMPLES}\par
+{\sffamily\fontsize{24}{29}\selectfont\bfseries\color{navy}Wireless Communication}\par
+{\sffamily\fontsize{16}{22}\selectfont\color{navy}无线通信课外习题 · 中英双语速读}\par
+{\small\color{muted}16 组题目 / 20 个选择题作答项 · 按讲次与原题号排序 · 整理日期：2026-11-09}
+
+每题按\textbf{英文题目、中文题目、英文解答、中文解答}排列。英文做轻微语法整理，数值、选项和题意保留；解答重新计算，并与批注版核对。原题扫描附于文末，全部 6 份原文件另存于仓库的 \texttt{source/}。
+
+\block{Quick answers · 答案速查}
+{\small
+\begin{tabularx}{\linewidth}{@{}lclXr@{}}
+\toprule
+题号 & 选项 & 结果 & 阅读要点 & 正文页 \\
+\midrule
+L5-1 Q1 & D & $1/16$ & 距离翻倍，功率降至 $1/16$ & \pageref{a1} \\
+L5-1 Q2 & C & $-12\,\mathrm{dB}$ & 精确值 $-12.0412\,\mathrm{dB}$ & \pageref{a2} \\
+L5-1 Q3 & A & $1$ & 用户 1 发射功率增至 $16\,\mathrm{mW}$ & \pageref{a3} \\
+L5-1 Q4 & A & $0\,\mathrm{dB}$ & 接收功率相等 & \pageref{a4} \\
+L5-1 Q5 & D & $\infty$ & 理想正交接入，无多用户干扰 & \pageref{a5} \\
+\midrule
+L5-2 Q1 & D & $3.585$ & $\log_2(1+1+10)$ & \pageref{b1} \\
+L5-2 Q2(a) & A & $0.1255$ & 用户 1，其他信号当噪声 & \pageref{b2} \\
+L5-2 Q2(b) & C & $1$ & 先译码并消除用户 2 & \pageref{b2} \\
+L5-2 Q3(a) & C & $2.585$ & 用户 2，其他信号当噪声 & \pageref{b3} \\
+L5-2 Q3(b) & D & $3.46$ & 精确值 $3.4594$；先消除用户 1 & \pageref{b3} \\
+L5-2 Q4 & C & $0.585$ & 两个用户的 SNR 都为 $0\,\mathrm{dB}$ & \pageref{b4} \\
+L5-2 Q5(a) & C & $0.7925$ & 等分正交资源 & \pageref{b5a} \\
+L5-2 Q5(b)，比例 & C & $9\%$ & 精确值 $1/11=9.0909\%$ & \pageref{b5b} \\
+L5-2 Q5(b)，速率 & C & $0.3259$ & $(1/11)\log_2 12$ & \pageref{b5b} \\
+L5-2 Q6 & C & $1.375$ & $10\log_2(1+1/10)$ & \pageref{b6} \\
+L5-2 Q7 & A & $1.4355$ & $100\log_2(1+1/100)$ & \pageref{b7} \\
+L5-2 Q8 & B & $6.6582$ & $\log_2 101$ & \pageref{b8} \\
+\midrule
+L6 Q1 & D & $0.52$ & 恰好一个用户发送 & \pageref{c1} \\
+L6 Q2 & A & $2.8$ 时隙 & 精确值 $25/9=2.7778$ 时隙 & \pageref{c2} \\
+L6 Q3 & B & $1.41$ & 碰撞模型下的平均和速率 & \pageref{c3} \\
+\bottomrule
+\end{tabularx}}
+
+{\small 除功率比、dB、资源比例和时隙外，表中速率单位均为 $\rateunit$。L5-1 为第 5 讲第 1 组，L5-2 为第 5 讲第 2 组。点击正文页码可跳转。正文共 \pageref{mainlast} 页，其后附 9 页原题扫描。}
+
+\newstudy
+\pdfbookmark[0]{Models, notation and transcription notes / 模型与核对说明}{models}
+{\sffamily\LARGE\bfseries\color{navy}模型、符号与手写核对说明}\par
+\block{Notation · 符号}
+$P_{t,i}$: transmit power（发射功率）；$P_{r,i}$: received power（接收功率）；$d_i$: distance（距离）；$\eta$: path-loss exponent（路径损耗指数）。
+
+$\gamma_i=P_i|h_i|^2/N$: received SNR in \textbf{linear} units（线性接收信噪比）。$N$ 表示全带宽内的噪声功率；原批注写作 $N_0$。因此 $0\,\mathrm{dB}\mapsto1$，$10\,\mathrm{dB}\mapsto10$。
+
+$\alpha_i$: fraction of total orthogonal resource（正交资源占比）；$p_i$: per-slot transmission probability（每时隙发送概率）；HOL: head-of-line（队首）；SIC: successive interference cancellation（串行干扰消除）。原题写 Rake receiver，在这些例题中按批注模型将其他用户信号作为干扰。
+
+\block{Core formulas · 核心公式}
+\begin{align*}
+\text{Path loss:}\quad & P_{r,i}=K P_{t,i}d_i^{-\eta},\\
+\text{SIR in dB:}\quad & \mathrm{SIR}_{\mathrm{dB}}=10\log_{10}(S/I),\\
+\text{AWGN MAC sum capacity:}\quad & C_{\mathrm{sum}}=\log_2\!\left(1+\sum_i\gamma_i\right),\\
+\text{Treat interference as noise:}\quad & R_i=\log_2\!\left(1+\frac{\gamma_i}{1+\sum_{j\ne i}\gamma_j}\right),\\
+\text{Orthogonal access:}\quad & R_i=\alpha_i\log_2\!\left(1+\frac{\gamma_i}{\alpha_i}\right).
+\end{align*}
+速率按\textbf{整个系统带宽和总资源}归一化。正交接入公式采用讲义的固定平均功率模型：分配资源缩小时，有效资源上的 SNR 为 $\gamma_i/\alpha_i$。若改成不同的瞬时功率约束，公式会改变。
+
+\block{Fidelity notes · 原稿核对与必要澄清}
+\begin{itemize}
+\item \textbf{L5-1 Q1：}题干为 $d_1=1\,\mathrm{km}$、$d_2=500\,\mathrm{m}$。红色批注将 $d_1/d_2$ 写成 $1/2$，应为 $2$；本稿用 $2^{-4}=1/16$。原选项 D 正确。
+\item \textbf{L5-2 Q4、Q5：}原文用“received power ... $0\,\mathrm{dB}$ / $10\,\mathrm{dB}$”简写接收条件。结合 Q1 与红色公式，应理解为\textbf{接收 SNR}，不能将 dB 当作绝对功率单位。
+\item \textbf{L5-2 Q5(b)：}选项 C 写 $9\%$，精确最优值是 $9.0909\%$。采用精确值后，用户 1 速率为 $0.3259$。
+\item \textbf{L5-2 Q7：}选项 C 原文为 $0.0142$，照录；实际单用户速率为 $0.0143553$，本题问和速率，正确选项是 A。
+\item \textbf{L6：}沿用原题“同时发送即碰撞、均失败”的模型。按批注采用用户间及各时隙独立的发送尝试；Q2 包含最终成功时隙，Q3 是在固定发送概率下最大化物理层速率后的\textbf{长期平均}和速率。
+\end{itemize}
+
+{\small\color{muted}English wording is lightly edited for readability. Numerical choices are retained, including their original rounding. Clarifications above resolve source shorthand or annotation errors; they do not add new exercises. All answers below are recomputed.}
+
+\newstudy
+\pdfbookmark[0]{Lecture 5, set 1 / 第5讲第1组}{group-a}
+\qtitle{a1}{L5-1 · Q1}{Received-power ratio · 接收功率比}{原题与批注：6603\_Lecture5\_additional examples\_1[\_a].pdf，第 1 页。}
+\enq
+Consider a CDMA system with two users. A Rake receiver is used at the base station (BS). The distances from users 1 and 2 to the BS are $1\,\mathrm{km}$ and $500\,\mathrm{m}$, respectively. Ignore shadowing and small-scale fading. The path-loss exponent is $4$, and both users transmit at $1\,\mathrm{mW}$. What is the ratio of the received power of user 1 to that of user 2?
+\choices{$1$}{$1/2$}{$1/4$}{$1/16$}
+\zhq
+考虑一个有两个用户的 CDMA 系统，基站采用 Rake 接收机。用户 1、2 到基站的距离分别为 $1\,\mathrm{km}$、$500\,\mathrm{m}$。忽略阴影衰落和小尺度衰落，路径损耗指数为 $4$，两个用户的发射功率均为 $1\,\mathrm{mW}$。求用户 1 与用户 2 的接收功率之比。选项同上。
+\ens
+The common propagation constant cancels. Since $d_1/d_2=1000/500=2$,
+\[
+\frac{P_{r,1}}{P_{r,2}}=\frac{P_{t,1}}{P_{t,2}}\left(\frac{d_1}{d_2}\right)^{-4}
+=1\times2^{-4}=\frac1{16}.
+\]
+\zhs
+共同的传播常数相消；距离比应为 $2$。用户 1 的距离是用户 2 的两倍，接收功率按距离的四次方反比衰减，因此仅为用户 2 的 $1/16$。
+\answer{\textbf{D.} $P_{r,1}/P_{r,2}=1/16=0.0625$.}
+
+\divider
+\qtitle{a2}{L5-1 · Q2}{SIR before power control · 功率控制前的信干比}{同上，第 1 页；沿用 Q1 的设置。}
+\enq
+Under the assumptions of Q1, what is the signal-to-interference ratio (SIR) of user 1?
+\choices{$-6\,\mathrm{dB}$}{$6\,\mathrm{dB}$}{$-12\,\mathrm{dB}$}{$12\,\mathrm{dB}$}
+\zhq
+沿用 Q1 的条件，用户 1 的信号与干扰功率比（SIR）是多少？选项同上。
+\ens
+In the example's receiver model, user 2 is the interferer when detecting user 1. Hence $\mathrm{SIR}_1=P_{r,1}/P_{r,2}=1/16$. Convert a \emph{power} ratio using $10\log_{10}$:
+\[
+\mathrm{SIR}_{1,\mathrm{dB}}=10\log_{10}(1/16)=-12.0412\,\mathrm{dB}\approx-12\,\mathrm{dB}.
+\]
+\zhs
+检测用户 1 时，将用户 2 的接收信号作为干扰，因此线性 SIR 为 $1/16$。功率比转 dB 使用 $10\log_{10}$，得到约 $-12\,\mathrm{dB}$。这里求的是 SIR，分母不包含热噪声。
+\answer{\textbf{C.} $-12\,\mathrm{dB}$（约）。}
+
+\newstudy
+\qtitle{a3}{L5-1 · Q3}{Uplink power control · 上行功率控制}{6603\_Lecture5\_additional examples\_1[\_a].pdf，第 2 页。}
+\enq
+Increase the transmit power of user 1 to $16\,\mathrm{mW}$. All other assumptions remain as in Q1. What is the ratio of the received power of user 1 to that of user 2?
+\choices{$1$}{$1/2$}{$1/4$}{$1/16$}
+\zhq
+将用户 1 的发射功率增大至 $16\,\mathrm{mW}$，其余条件与 Q1 相同。求用户 1 与用户 2 的接收功率之比。选项同上。
+\ens
+User 2 still transmits at $1\,\mathrm{mW}$, so
+\[
+\frac{P_{r,1}}{P_{r,2}}=\frac{16}{1}\left(\frac{1000}{500}\right)^{-4}=16\times\frac1{16}=1.
+\]
+\zhs
+用户 1 的发射功率提升为原来的 16 倍，恰好补偿距离较远导致的 $1/16$ 接收功率衰减，两人的接收功率相等。这体现了上行功率控制对近远效应的补偿。
+\answer{\textbf{A.} $P_{r,1}/P_{r,2}=1$.}
+
+\divider
+\qtitle{a4}{L5-1 · Q4}{SIR after power control · 功率控制后的信干比}{同上，第 2 页；沿用 Q3 的设置。}
+\enq
+With user 1 transmitting at $16\,\mathrm{mW}$ as in Q3, what is the SIR of user 1?
+\choices{$0\,\mathrm{dB}$}{$-6\,\mathrm{dB}$}{$-12\,\mathrm{dB}$}{$-3\,\mathrm{dB}$}
+\zhq
+沿用 Q3，用户 1 的发射功率为 $16\,\mathrm{mW}$，此时用户 1 的 SIR 是多少？选项同上。
+\ens
+The desired and interfering received powers are equal: $\mathrm{SIR}_1=1$. Therefore $10\log_{10}1=0\,\mathrm{dB}$.
+\zhs
+期望信号功率等于干扰功率，所以线性 SIR 为 $1$，换算为 $0\,\mathrm{dB}$。
+\answer{\textbf{A.} $0\,\mathrm{dB}$.}
+
+\newstudy
+\qtitle{a5}{L5-1 · Q5}{Orthogonal access · 正交接入}{6603\_Lecture5\_additional examples\_1[\_a].pdf，第 2 页；恢复 Q1 的设置。}
+\enq
+Now use OFDMA, with all other assumptions as in Q1. What is the SIR of user 1?
+\choices{$0\,\mathrm{dB}$}{$-6\,\mathrm{dB}$}{$-12\,\mathrm{dB}$}{$\infty$}
+\zhq
+现在改用 OFDMA，其余条件与 Q1 相同。用户 1 的 SIR 是多少？选项同上。
+\ens
+Ideal OFDMA assigns orthogonal resources, so user 2 causes zero interference to user 1. With a nonzero desired signal, $\mathrm{SIR}_1=P_{r,1}/0\to\infty$.
+\zhs
+理想 OFDMA 中两用户占用正交资源，多用户干扰为零，因此 SIR 趋于无穷。热噪声仍存在，所以这一结论不意味着 SNR 或可达速率无穷大。
+\answer{\textbf{D.} $\infty$.}
+
+\divider
+\pdfbookmark[0]{Lecture 5, set 2 / 第5讲第2组}{group-b}
+\qtitle{b1}{L5-2 · Q1}{Two-user sum capacity · 双用户和容量}{6603\_Lecture5\_additional examples\_2[\_a].pdf，第 1 页。}
+\enq
+Consider an uplink AWGN channel with two users. The received SNRs of users 1 and 2 are $0\,\mathrm{dB}$ and $10\,\mathrm{dB}$, respectively. What is the sum capacity of this two-user channel? Rates are in $\rateunit$.
+\choices{$1$}{$3.46$}{$4.46$}{$3.585$}
+\zhq
+考虑一个双用户上行 AWGN 信道。用户 1、2 的接收 SNR 分别为 $0\,\mathrm{dB}$ 和 $10\,\mathrm{dB}$，该信道的和容量是多少？速率单位为 $\rateunit$，选项同上。
+\ens
+Convert SNRs to linear values: $\gamma_1=1$ and $\gamma_2=10$. The AWGN multiple-access sum capacity is
+\[
+C_{\mathrm{sum}}=\log_2(1+\gamma_1+\gamma_2)=\log_2 12=3.5849625\approx3.585.
+\]
+\zhs
+先将 dB 转为线性 SNR：$\gamma_1=1$、$\gamma_2=10$。将两人的线性 SNR 相加后代入和容量公式，得到 $\log_2 12\approx3.585$。不要直接将 dB 相加，也不要将两条无干扰链路的容量相加。
+\answer{\textbf{D.} $C_{\mathrm{sum}}\approx3.585\,\rateunit$.}
+
+\newstudy
+\qtitle{b2}{L5-2 · Q2(a,b)}{User 1: Rake and SIC · 用户 1 的两种接收方式}{6603\_Lecture5\_additional examples\_2[\_a].pdf，第 1 页；沿用 Q1 的 SNR。}
+\enq
+Non-orthogonal access is used. (a) With a Rake receiver, what is the maximum achievable rate of user 1? (b) With SIC, if user 2 is decoded first, what is the maximum achievable rate of user 1? All rates are in $\rateunit$.
+
+(a)\choices{$0.1255$}{$0.1375$}{$2.585$}{$3.46$}
+(b)\choices{$0.1255$}{$0.1375$}{$1$}{$3.46$}
+\zhq
+采用非正交接入。（a）使用 Rake 接收机时，用户 1 的最大可达速率是多少？（b）使用 SIC，先译码用户 2 时，用户 1 的最大可达速率是多少？速率单位及选项同上。
+\ens
+(a) Treat user 2 as noise: $R_1=\log_2(1+1/(10+1))=\log_2(12/11)=0.1255309$.
+
+(b) After user 2 has been decoded and perfectly cancelled, user 1 sees only thermal noise: $R_1=\log_2(1+1)=1$. User 2's rate must permit decoding it first.
+\zhs
+（a）将用户 2 当作干扰，分母是干扰加噪声，归一化后为 $10+1=11$，得到 $R_1\approx0.1255$。
+
+（b）先成功译码并理想消除用户 2 后，用户 1 不再受其干扰，得到 $R_1=1$。这里默认用户 2 的编码速率支持先被译码。
+\answer{\textbf{(a) A.} $0.1255$；\quad\textbf{(b) C.} $1$，单位均为 $\rateunit$。}
+
+\newstudy
+\qtitle{b3}{L5-2 · Q3(a,b)}{User 2: reverse the roles · 交换用户后的速率}{6603\_Lecture5\_additional examples\_2[\_a].pdf，第 2 页。}
+\enq
+Redo Q2 with the users' roles exchanged; keep the original SNRs $\gamma_1=1$, $\gamma_2=10$. (a) With a Rake receiver, what is the maximum achievable rate of user 2? (b) With SIC, if user 1 is decoded first, what is the maximum achievable rate of user 2? Rates are in $\rateunit$.
+
+(a)\choices{$0.1255$}{$0.1375$}{$2.585$}{$3.46$}
+(b)\choices{$0.1255$}{$0.1375$}{$2.585$}{$3.46$}
+\zhq
+将 Q2 中所询问的用户及 SIC 的译码顺序交换，物理 SNR 仍为用户 1 的 $0\,\mathrm{dB}$、用户 2 的 $10\,\mathrm{dB}$。（a）使用 Rake 接收机时，用户 2 的最大可达速率是多少？（b）使用 SIC 并先译码用户 1 时，用户 2 的最大可达速率是多少？选项及单位同上。
+\ens
+(a) User 1 is interference, so $R_2=\log_2(1+10/(1+1))=\log_2 6=2.5849625$.
+
+(b) After user 1 is decoded and perfectly cancelled, $R_2=\log_2(1+10)=\log_2 11=3.4594316$, matching the rounded option $3.46$.
+\zhs
+（a）用户 1 的干扰加热噪声为 $1+1=2$，有效 SINR 为 $10/2=5$，故速率为 $\log_2 6\approx2.585$。（b）先消除用户 1 后，只剩热噪声，速率为 $\log_2 11\approx3.4594$，对应原选项 $3.46$。
+\answer{\textbf{(a) C.} $2.585$；\quad\textbf{(b) D.} $3.46$，单位均为 $\rateunit$。}
+{\small\color{muted}SIC 可用两种顺序达到同一和容量：$1+2.5849625=3.5849625$，或 $0.1255309+3.4594316=3.5849625$。两个用户同时将干扰当噪声时，和速率只有 $2.7104934$。}
+
+\divider
+\qtitle{b4}{L5-2 · Q4}{Equal received SNRs · 相等的接收信噪比}{同上，第 2 页；原文将用户 2 的“接收功率”降低至 0 dB。}
+\enq
+If user 2's received SNR is reduced to $0\,\mathrm{dB}$, what is the maximum achievable rate of user 1 with a Rake receiver? User 1's SNR remains $0\,\mathrm{dB}$. Rates are in $\rateunit$.
+\choices{$0.1255$}{$0.1375$}{$0.585$}{$1$}
+\zhq
+将用户 2 的接收 SNR 降低至 $0\,\mathrm{dB}$，用户 1 的 SNR 仍为 $0\,\mathrm{dB}$。使用 Rake 接收机时，用户 1 的最大可达速率是多少？选项及单位同上。
+\ens
+Both linear SNRs are now 1. Thus $R_1=\log_2(1+1/(1+1))=\log_2(3/2)=0.5849625$.
+\zhs
+两个用户的线性 SNR 都是 $1$。用户 1 的有效 SINR 为 $1/(1+1)=1/2$，因此速率约为 $0.585$。
+\answer{\textbf{C.} $R_1\approx0.585\,\rateunit$.}
+
+\newstudy
+\qtitle{b5a}{L5-2 · Q5(a)}{Equal orthogonal allocation · 等分正交资源}{6603\_Lecture5\_additional examples\_2[\_a].pdf，第 3 页。Q5(b) 接下页。}
+\enq
+Orthogonal access is used. The received SNRs of users 1 and 2 remain $0\,\mathrm{dB}$ and $10\,\mathrm{dB}$, respectively. If the resource is equally allocated to the two users, what is the maximum achievable rate of user 1? Rates are in $\rateunit$.
+\choices{$1$}{$0.5$}{$0.7925$}{$2.1962$}
+\zhq
+采用正交接入，用户 1、2 的接收 SNR 分别保持为 $0\,\mathrm{dB}$、$10\,\mathrm{dB}$。若将资源平均分配给两个用户，用户 1 的最大可达速率是多少？选项及单位同上。
+\ens
+Let $\alpha$ be user 1's resource fraction. With fixed average power, the rate normalized by the total resource is
+\[
+R_1(\alpha)=\alpha\log_2\left(1+\frac{\gamma_1}{\alpha}\right).
+\]
+For equal allocation, $\alpha=1/2$ and $\gamma_1=1$, so
+\[
+R_1=\frac12\log_2\left(1+\frac1{1/2}\right)=\frac12\log_2 3=0.7924813.
+\]
+For reference, $R_2=\tfrac12\log_2 21=2.1961587$. Their sum is $2.9886400$, below the sum capacity $3.5849625$.
+\zhs
+令用户 1 的资源比例为 $\alpha$。在讲义采用的固定平均功率模型下，资源内的 SNR 是 $\gamma_1/\alpha$，按总资源归一化的速率还要乘 $\alpha$。等分资源时，$\alpha=1/2$，于是
+\[
+R_1=\tfrac12\log_2(1+2)=0.7924813\approx0.7925\,\rateunit.
+\]
+作为比较，用户 2 的速率约为 $2.1962$，和速率约为 $2.9886\,\rateunit$，低于 $3.585$ 的和容量。两人的接收 SNR 不同，平均分配资源并不是最大化和速率的分配方式。
+\answer{\textbf{C.} $R_1\approx0.7925\,\rateunit$.}
+\note{原题使用“received power”简写接收 SNR；本稿已明确其物理含义。原批注用两个已舍入的速率相加得到 $2.9887$；本稿先计算后舍入，和速率为 $2.9886$。}
+
+\newstudy
+\qtitle{b5b}{L5-2 · Q5(b)}{Optimal orthogonal allocation · 最优正交资源分配}{同上，第 3 页。原题 (b) 含“资源比例”和“用户 1 速率”两个选择题。}
+\enq
+To achieve the sum capacity $3.585\,\rateunit$, what fraction of the resource should be allocated to user 1? The SNRs remain $\gamma_1=1$ and $\gamma_2=10$.
+\choices{$10\%$}{$90\%$}{$9\%$}{$50\%$}
+What is the corresponding maximum achievable rate of user 1, in $\rateunit$?
+\choices{$0.7925$}{$1$}{$0.3259$}{$3.2591$}
+\zhq
+在 $\gamma_1=1$、$\gamma_2=10$ 的条件下，为达到 $3.585\,\rateunit$ 的和容量，应把多少比例的资源分配给用户 1？此时用户 1 的最大可达速率是多少？两组选项同上。
+\ens
+The sum rate is
+\[
+R_{\mathrm{sum}}(\alpha)=\alpha\log_2\left(1+\frac1\alpha\right)
++(1-\alpha)\log_2\left(1+\frac{10}{1-\alpha}\right).
+\]
+By concavity of $\log_2(1+x)$, this is at most $\log_2(1+1+10)=\log_2 12$. Equality holds when both active-resource SNRs are equal:
+\[
+\frac1\alpha=\frac{10}{1-\alpha}
+\quad\Longrightarrow\quad\alpha^*=\frac1{11}=9.0909\%.
+\]
+Thus choose the rounded $9\%$ option. Using the \emph{exact} fraction,
+\[
+R_1^*=\frac1{11}\log_2 12=0.3259057,
+\qquad R_2^*=\frac{10}{11}\log_2 12=3.2590568.
+\]
+\zhs
+由于对数函数是凹函数，上述和速率不超过 $\log_2 12$。当两个用户在各自资源内的 SNR 相等，即 $1/\alpha=10/(1-\alpha)$ 时取等号，解得
+\[
+\alpha^*=\frac{1}{11}\approx9.0909\%,\qquad 1-\alpha^*=\frac{10}{11}.
+\]
+所以资源比例选 C（原选项 $9\%$ 为近似值）。代入精确的 $1/11$ 后，用户 1 速率为 $0.3259$，用户 2 速率为 $3.2591$，两者相加恰为 $\log_2 12$。较强用户分到更多资源；该分配最大化的是和速率，并不最大化用户 1 的单独速率。
+\answer{\textbf{资源比例 C.} $9\%$（精确 $9.0909\%$）；\quad\textbf{速率 C.} $0.3259\,\rateunit$.}
+
+\newstudy
+\qtitle{b6}{L5-2 · Q6}{Ten-user CDMA · 10 用户 CDMA}{6603\_Lecture5\_additional examples\_2[\_a].pdf，第 4 页。}
+\enq
+Consider an uplink CDMA system using a Rake receiver. There are 10 users. Uplink power control gives every user the same received SNR of $0\,\mathrm{dB}$. What is the maximum achievable sum rate? Rates are in $\rateunit$.
+\choices{$0.1255$}{$0.585$}{$1.375$}{$3.4594$}
+\zhq
+考虑使用 Rake 接收机的上行 CDMA 系统，共有 10 个用户。通过上行功率控制，每个用户的接收 SNR 都为 $0\,\mathrm{dB}$。求最大可达和速率。选项及单位同上。
+\ens
+Each user's desired SNR is 1; the other nine users each contribute interference power 1, relative to the noise power. Thus
+\[
+R_i=\log_2\left(1+\frac1{9+1}\right)=\log_2 1.1=0.1375035,
+\]
+\[
+R_{\mathrm{sum}}=10R_i=1.3750352\approx1.375.
+\]
+\zhs
+每个用户面临 9 个其他用户的干扰，加上 1 份热噪声，因此有效 SINR 为 $1/10$。单用户速率约为 $0.1375$，乘 10 得到和速率约 $1.375$。$3.4594=\log_2 11$ 是理想多用户译码的和容量，不是题目中该 Rake 接收方式的和速率。
+\answer{\textbf{C.} $R_{\mathrm{sum}}\approx1.375\,\rateunit$.}
+
+\divider
+\qtitle{b7}{L5-2 · Q7}{One hundred users · 100 用户}{同上，第 4 页；将 Q6 的用户总数改为 100。}
+\enq
+Redo Q6 with a total of 100 users. Each user still has received SNR $0\,\mathrm{dB}$. What is the maximum achievable sum rate? Rates are in $\rateunit$.
+\choices{$1.4355$}{$6.6582$}{$0.0142$}{$0.585$}
+\zhq
+将 Q6 的用户总数改为 100，其余条件不变，每个用户的接收 SNR 仍为 $0\,\mathrm{dB}$。求最大可达和速率。选项及单位同上。
+\ens
+There are 99 interferers and one unit of thermal noise. Therefore
+\[
+R_{\mathrm{sum}}=100\log_2\left(1+\frac1{99+1}\right)
+=100\log_2 1.01=1.4355293.
+\]
+\zhs
+每个用户的有效 SINR 为 $1/(99+1)=1/100$，和速率为单用户速率的 100 倍，即 $1.4355\,\rateunit$。对 $K$ 个等 SNR 用户，该模型下 $K\log_2(1+1/K)\to\log_2 e\approx1.4427$。
+\answer{\textbf{A.} $R_{\mathrm{sum}}\approx1.4355\,\rateunit$.}
+
+\newstudy
+\qtitle{b8}{L5-2 · Q8}{One hundred users with OFDMA · 100 用户 OFDMA}{6603\_Lecture5\_additional examples\_2[\_a].pdf，第 4 页。}
+\enq
+Now use OFDMA and equally allocate the resource to 100 users. Keeping the received SNR of each user at $0\,\mathrm{dB}$ as in Q7, what is the maximum achievable sum rate? Rates are in $\rateunit$.
+\choices{$0.0666$}{$6.6582$}{$1$}{$1.4427$}
+\zhq
+现在改用 OFDMA，并将资源平均分配给 100 个用户。沿用 Q7，每个用户的接收 SNR 都是 $0\,\mathrm{dB}$。最大可达和速率是多少？选项及单位同上。
+\ens
+Each user gets $\alpha_i=1/100$. Under the same fixed-average-power model as Q5,
+\[
+R_i=\frac1{100}\log_2\left(1+\frac{1}{1/100}\right)
+=\frac1{100}\log_2 101=0.0665821.
+\]
+Adding all 100 users gives
+\[
+R_{\mathrm{sum}}=\sum_{i=1}^{100}R_i=\log_2 101=6.6582115.
+\]
+The SNRs are equal, so equal allocation is also sum-rate optimal. This equals the AWGN MAC sum capacity $\log_2(1+\sum_i\gamma_i)$.
+\zhs
+每个用户分到总资源的 $1/100$。在固定平均功率模型下，用户占用资源内的 SNR 为 $1/(1/100)=100$。按总资源归一化的单用户速率为 $\frac1{100}\log_2 101\approx0.0666$，再对 100 个用户求和，得到
+\[
+R_{\mathrm{sum}}=\log_2 101\approx6.6582\,\rateunit.
+\]
+各用户 SNR 相等，因此平均分配恰好也是和速率最优分配，并达到该模型的和容量。
+\answer{\textbf{B.} $R_{\mathrm{sum}}\approx6.6582\,\rateunit$.}
+
+\block{Compare Q7 and Q8 · 与 Q7 对比}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & CDMA + Rake (Q7) & OFDMA (Q8)\\
+\midrule
+其他用户干扰 & 99 个用户均作为干扰 & 理想正交，干扰为零\\
+每用户速率 & $0.0143553$ & $0.0665821$\\
+总和速率 & $1.4355293$ & $6.6582115$\\
+\bottomrule
+\end{tabularx}
+{\small\color{muted}上述速率单位为 $\rateunit$。Q8 选项 A 的 $0.0666$ 是单用户速率，不是和速率；选项 D 的 $1.4427$ 是 Q7 干扰当噪声模型在用户数趋于无穷时的极限。}
+
+\newstudy
+\pdfbookmark[0]{Lecture 6 / 第6讲}{group-c}
+\qtitle{c1}{L6 · Q1}{Successful slots · 成功时隙的概率}{6603\_Lecture6\_additional examples[\_a].pdf，第 1 页。}
+\enq
+Consider a two-user uplink AWGN channel. Both users always have packets to transmit. In each time slot, users 1 and 2 transmit with probabilities $p_1=0.6$ and $p_2=0.4$, respectively. A packet transmission is successful if and only if there are no concurrent transmissions. What is the probability that a slot contains a successful packet transmission?
+\choices{$0.6$}{$0.4$}{$0.24$}{$0.52$}
+\zhq
+考虑一个双用户上行 AWGN 信道。两个用户始终都有待发送的分组。每个时隙，用户 1、2 分别以 $p_1=0.6$、$p_2=0.4$ 的概率发送。仅当没有同时发送时，分组传输才成功。求一个时隙中存在成功分组传输的概率。选项同上。
+\ens
+With independent user attempts, exactly one user must transmit. These two events are disjoint:
+\[
+q_1=p_1(1-p_2)=0.6\times0.6=0.36,\quad
+q_2=p_2(1-p_1)=0.4\times0.4=0.16.
+\]
+Hence $P(\text{success})=q_1+q_2=0.52$. At most one packet succeeds per slot, so this is also the expected number of successful packets per slot.
+\zhs
+成功有两种互斥情况：仅用户 1 发送，概率为 $0.36$；仅用户 2 发送，概率为 $0.16$。相加得到 $0.52$。在碰撞模型下，每时隙至多成功一个分组，所以归一化吞吐量也为 $0.52$ 个成功分组/时隙。
+\answer{\textbf{D.} $P(\text{success})=0.52$.}
+
+\divider
+\qtitle{c2}{L6 · Q2}{Head-of-line access delay · 队首分组接入时延}{同上，第 2 页；沿用 Q1 的发送概率和碰撞模型。}
+\enq
+On average, how many time slots does it take to successfully transmit user 1's head-of-line (HOL) packet?
+\choices{$2.8$}{$1.7$}{$4.2$}{$2.5$}
+\zhq
+用户 1 的队首（HOL）分组从成为队首开始，到成功发送完成为止，平均需要多少个时隙？选项同上。
+\ens
+User 1 succeeds in a slot with probability $q_1=0.36$. With independent attempts across slots, the number of slots $T$ up to and including success is geometric on $\{1,2,\ldots\}$:
+\[
+P(T=t)=(1-q_1)^{t-1}q_1,\qquad E[T]=\frac1{q_1}=\frac{25}{9}=2.7778.
+\]
+\zhs
+用户 1 每时隙成功的概率是 $0.6(1-0.4)=0.36$。所需时隙数服从包含成功时隙的几何分布，均值为 $1/0.36\approx2.8$。不能只用发送概率 $0.6$，因为还必须避免碰撞；这里也不包含该分组成为队首之前的排队时间。
+\answer{\textbf{A.} $E[T]\approx2.8$ slots / 时隙。}
+
+\newstudy
+\qtitle{c3}{L6 · Q3}{Average sum rate under collisions · 碰撞模型下的平均和速率}{6603\_Lecture6\_additional examples[\_a].pdf，第 3 页；沿用 Q1 的 $p_1=0.6$、$p_2=0.4$。}
+\enq
+The received SNRs of users 1 and 2 are now $\mathrm{SNR}_1=10\,\mathrm{dB}$ and $\mathrm{SNR}_2=0\,\mathrm{dB}$, respectively. What is the maximum achievable sum rate, in $\rateunit$? Keep the transmission probabilities and collision model of Q1.
+\choices{$4.46$}{$1.41$}{$2.71$}{$3.59$}
+\zhq
+用户 1、2 的接收 SNR 分别为 $10\,\mathrm{dB}$、$0\,\mathrm{dB}$。沿用 Q1 的发送概率和碰撞模型，最大可达和速率是多少？单位为 $\rateunit$，选项同上。
+\ens
+Here ``sum rate'' is the \emph{long-term average} over all slots with the given access probabilities. The linear SNRs are now $\gamma_1=10$ and $\gamma_2=1$. If only user 1 transmits, it can use rate $\log_2 11$; if only user 2 transmits, it can use rate $\log_2 2=1$. Concurrent transmissions yield zero successful rate under the stated collision model.
+\[
+\overline R_{\mathrm{sum}}
+=p_1(1-p_2)\log_2(1+\gamma_1)
++p_2(1-p_1)\log_2(1+\gamma_2)
+\]
+\[
+=0.36\log_2 11+0.16\times1
+=1.4053954\approx1.41\,\rateunit.
+\]
+\zhs
+本题的“和速率”是固定发送概率下，对所有时隙取平均后的和速率。注意本题将较强的 SNR 分配给\textbf{用户 1}，与第 5 讲第 2 组恰好相反。
+
+仅用户 1 发送的概率是 $0.36$，可达速率为 $\log_2 11$；仅用户 2 发送的概率是 $0.16$，可达速率为 $1$。碰撞和空闲时隙的成功速率都是零。因此按这两个成功事件的概率加权，得到 $1.4053954\approx1.41\,\rateunit$。
+\answer{\textbf{B.} $\overline R_{\mathrm{sum}}\approx1.41\,\rateunit$.}
+
+\block{Why the other values appear · 其他数值对应什么}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+数值 & 对应的计算或模型\\
+\midrule
+$4.4594\approx4.46$ & $\log_2 11+\log_2 2$，直接相加两条无干扰容量，未考虑随机接入。\\
+$2.7105\approx2.71$ & 两用户始终同时发送且都将干扰当噪声时的和速率。\\
+$3.5850\approx3.59$ & 允许理想多用户译码时的 AWGN MAC 和容量 $\log_2 12$。\\
+\bottomrule
+\end{tabularx}
+{\small\color{muted}这些数值不能替代题目明确给出的碰撞模型。该题未要求优化 $p_1,p_2$，因此计算中保留 $0.6,0.4$。}
+
+\vfill
+{\sffamily\bfseries\color{navy}附录说明 / Original-question appendix}\par
+{\small 下一页起保留 9 页原题扫描：L5-1 的 2 页、L5-2 的 4 页、L6 的 3 页。原扫描与批注解答版共 6 份文件均存于 \texttt{source/}。附录只用于核对手写原题，速读可到本页结束。}
+\label{mainlast}
+\end{document}
