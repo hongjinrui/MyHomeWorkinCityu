@@ -78,9 +78,10 @@ fig.savefig(ASSETS / "movement_tradeoff.png", dpi=190)
 plt.close(fig)
 
 with (ASSETS / "teaching_example.csv").open("w", newline="", encoding="utf-8") as file:
-    writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+    writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
-    writer.writerows(rows)
+    writer.writerows({key: round(value, 12) if isinstance(value, (float, np.floating)) else value
+                      for key, value in row.items()} for row in rows)
 
 def payload(duration, candidate):
     return (duration-move_s[candidate])*rate[candidate]
