@@ -1,6 +1,6 @@
 # Wireless Communication / 无线通信
 
-EE6603 Wireless Communication Technologies 课程资料。已将本次 `course_files_export.zip` 中 **23 份原始 PDF（共 246 页）**全部归档；与前次上传重复的 Lecture 5–6 原稿按字节校验一致，只保留一份。所有原始文件内容均未修改。
+EE6603 Wireless Communication Technologies 课程资料。现已归档 **24 份原始 PDF（共 250 页）**：此前 `course_files_export.zip` 中的 23 份原始 PDF，以及 2026-11-11 补充的 Test 2 官方解答。与前次上传重复的 Lecture 5–6 原稿按字节校验一致，只保留一份。所有原始文件内容均未修改。
 
 ## 先读双语题解
 
@@ -15,20 +15,21 @@ EE6603 Wireless Communication Technologies 课程资料。已将本次 `course_f
 
 ## 文件结构
 
-本目录顶层只保留本 README 和 `materials/` 一个文件夹。
+本目录包含课程资料索引、`Presentation/` 演讲资料和 `materials/` 课程原稿。
 
 ```text
 wireless communication/
 ├── README.md
+├── Presentation/               小组演讲、提案和排练稿
 └── materials/
     ├── 01_course_information/   课程指南
     ├── 02_lectures/             Lecture 1–6 主课件
     ├── 03_additional_examples/  按讲次保存例题与批注原稿
     ├── 04_bilingual_solutions/  两册双语速读 PDF
     ├── 05_assignments/          Assignment 1、2 及官方解答
-    ├── 06_tests/                Test 1 官方解答；后续考卷归入此处
+    ├── 06_tests/                Test 1、Test 2 官方解答；后续考卷归入此处
     ├── 07_editable_sources/     双语题解的 LaTeX、构建脚本和核对说明
-    ├── SOURCE_MANIFEST.csv      23份原文件的来源、路径、页数、大小、SHA-256
+    ├── SOURCE_MANIFEST.csv      24份原文件的来源、路径、页数、大小、SHA-256
     └── SOURCE_CHECKS.sha256     原文件完整性校验清单
 ```
 
@@ -60,13 +61,14 @@ wireless communication/
 
 ## 作业与考卷
 
-作业题目和官方解答均保持原样；本次双语整理范围为 additional examples。
+作业题目和官方解答均保持原样；本次双语整理范围为 additional examples。Test 2 原上传文件名为 `Test 2_solution(1).pdf`，归档时统一命名为 `Test 2_solution.pdf`，文件内容保持不变。
 
 | 文件组 | 题目 | 官方解答 | 复习重点 |
 | --- | --- | --- | --- |
 | Assignment 1 | [3页](materials/05_assignments/Assignment_01/Assignment%201.pdf) | [6页](materials/05_assignments/Assignment_01/Assignment%201_solution.pdf) | 大尺度衰落、双径、MRC/MIMO 分集、OFDM、信道容量 |
 | Assignment 2 | [2页](materials/05_assignments/Assignment_02/Assignment%202.pdf) | [6页](materials/05_assignments/Assignment_02/Assignment%202_solution.pdf) | 多址容量区域、SIC、功率/带宽分配、CDMA、ALOHA |
 | Test 1 | 未提供独立空白试卷 | [Test 1_solution，4页，含题干](materials/06_tests/Test%201_solution.pdf) | 时延/多普勒、空间分集、DSSS、信道容量 |
+| Test 2 | 未提供独立空白试卷 | [Test 2_solution，4页，含题干](materials/06_tests/Test%202_solution.pdf) | 多址接入、Rake/SIC、OFDMA、ALOHA/ACB、Wi-Fi |
 
 以后若补充考卷，归入 `materials/06_tests/`，并更新本索引和来源校验清单。
 
@@ -81,6 +83,6 @@ wireless communication/
 
 ## 来源完整性与重新生成
 
-[来源清单 CSV](materials/SOURCE_MANIFEST.csv)逐一对应压缩包内的23份PDF，记录原路径、整理后路径、页数、字节数及SHA-256；[校验清单](materials/SOURCE_CHECKS.sha256)可从 `materials/` 中执行 `sha256sum --check SOURCE_CHECKS.sha256`。
+[来源清单 CSV](materials/SOURCE_MANIFEST.csv)记录24份原始PDF（此前压缩包中的23份，以及新增的Test 2官方解答），记录原路径、整理后路径、页数、字节数及SHA-256；[校验清单](materials/SOURCE_CHECKS.sha256)可从 `materials/` 中执行 `sha256sum --check SOURCE_CHECKS.sha256`。
 
 重建两册PDF：在 `materials/07_editable_sources/` 中运行 `python build.py`；也可用 `--edition 01-03` 或 `--edition 05-06` 仅重建一册。依赖 Python 3、PyMuPDF、XeLaTeX、Noto Serif/Sans CJK SC 字体及常见 TeX 包。生成过程检查字体缺字和排版溢出，并保留原题正确的显示方向。
