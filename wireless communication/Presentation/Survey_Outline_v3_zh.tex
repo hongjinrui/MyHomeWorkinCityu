@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{CityURed}{HTML}{B60007}
+\definecolor{Ink}{HTML}{20364A}
+\definecolor{Muted}{HTML}{586574}
+\definecolor{Pale}{HTML}{F2F5F7}
+\hypersetup{colorlinks=true,urlcolor=Ink,linkcolor=CityURed,
+  pdftitle={MA十分钟综述：讲稿框架与组内审核说明 v3},
+  pdfauthor={Jinrui Hong; Peide Li; Zhanwen Zhang}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small EE6603 Wireless Communication}
+\fancyhead[R]{\sffamily\small MA Survey · 框架审核版 v3}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.1pt
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\blocktitle}[1]{\par\medskip{\sffamily\bfseries\large\color{CityURed}#1}\par\smallskip}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{Ink}#1}\par}
+\newcommand{\keybox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\colorbox{Pale}{\parbox{\dimexpr\linewidth-14pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\arxivref}[2]{\href{https://arxiv.org/abs/#2}{#1：\texttt{#2}}}
+
+\begin{document}
+
+{\sffamily\bfseries\LARGE\color{CityURed}MA十分钟综述：讲稿框架}\par
+{\sffamily\large Communication, Channel Acquisition, and ISAC}\par
+\textcolor{Muted}{组内审核版 v3 · 2026年11月12日 · Hong / Li / Zhang}
+
+\blocktitle{1\quad 审核对象与完整叙事}
+本文整理已确定的大纲，供三人共同检查内容、衔接与时间。保留三块综述及分工，重点调整Hong的开场和结尾。\textbf{这是框架审核文档，不是最终逐字稿或已完成的幻灯片。}现有v2逐字稿保留作对照；其中开场、末段时间和总结须随后按本框架更新。
+
+\keybox{\textbf{全场问题链：}课程如何描述信道 $\longrightarrow$ MA增加什么控制能力 $\longrightarrow$ 怎样改善通信 $\longrightarrow$ 怎样获取信息并实现 $\longrightarrow$ 怎样服务感知与多任务协同。}
+
+三部分分别建立\textbf{性能依据、信息与实现条件、功能拓展}。信道获取与控制同时支撑通信及感知设计；讲述顺序是认识的递进，不意味着实际系统必须先通信、再获取信道、最后感知。
+
+\subhead{本次必须落实的三项修改}
+\begin{enumerate}
+  \item 从教学PPT中的具体公式出发，再解释MA原理；课件出处明确到页。
+  \item 原理之后概述全场流程，说明三部分之间的关系。
+  \item 为完整总结单独留时间，回扣课程公式并说明三人如何共同讲清MA。
+\end{enumerate}
+
+\subhead{九个画面与时间分配}
+\renewcommand{\arraystretch}{1.18}
+\par
+\begin{tabularx}{\linewidth}{@{}c l l Y r@{}}
+\toprule
+画面 & 讲者 & 时段 & 内容 & 秒 \\
+\midrule
+1 & Hong & 0:00--1:00 & 课程公式、MA原理、全场路线 & 60 \\
+2 & Li & 1:00--2:00 & 信号增强与可靠性 & 60 \\
+3 & Li & 2:00--3:00 & MIMO空间复用 & 60 \\
+4 & Li & 3:00--4:00 & 多用户干扰管理 & 60 \\
+5 & Zhang & 4:00--5:50 & 空间信道获取：两类研究路线 & 110 \\
+6 & Zhang & 5:50--7:00 & 原型与控制闭环 & 70 \\
+7 & Hong & 7:00--8:10 & 阵列几何与感知 & 70 \\
+8 & Hong & 8:10--9:15 & ISAC：共享布局下的联合设计 & 65 \\
+9 & Hong & 9:15--10:00 & 回到开场，完整总结 & 45 \\
+\midrule
+\multicolumn{4}{r}{合计} & 600 \\
+\bottomrule
+\end{tabularx}\par
+
+\smallskip
+\textbf{总份额：}Jinrui Hong 4分钟，Peide Li 3分钟，Zhanwen Zhang 3分钟。Hong最后3分钟拆为2分15秒综述与45秒总结。换人、指图和停顿均计入预算；实际排练目标约9分40秒。保留总结时间，超时优先压缩案例细节与术语枚举。
+
+\clearpage
+\blocktitle{2\quad Hong开场：课程公式 $\rightarrow$ MA原理 $\rightarrow$ 路线}
+\subhead{画面1 · 0:00--1:00 · 讲者：Jinrui Hong}
+
+\textbf{课程起点C1：}Lecture 2，第14页，\textsf{Discrete-time Input/Output Model}。页码按PDF从1开始计数，原页也标为14。主公式为
+\begin{equation}
+  y[m]=\sum_l h_l[m]s[m-l]+z[m].
+  \label{eq:course}
+\end{equation}
+突出 $h_l[m]$：它概括了多径信道的作用。联系同页路径展开中的载波相位因子
+\[
+  e^{-\mathrm{j}2\pi f_c\tau_i(mT_0)}.
+\]
+位置变化可能改变路径长度、传播时延与相对相位，进而改变多径叠加和信道。由此引出\textbf{天线位置成为可控设计变量}，不展开卷积推导。
+
+\par
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+时间 & 必讲内容 & 建议画面 \\
+\midrule
+前15秒 & 从课程原式定位信道项，提出位置能否参与设计的问题 & 显示原公式，标亮信道项 \\
+中间25秒 & 路径长度变化影响相位与叠加；引出MA & 相位项与简单双径示意逐次出现 \\
+最后20秒 & 概述三块研究及相互联系，交给Li & 在同一页显现三步路线图 \\
+\bottomrule
+\end{tabularx}\par
+
+\subhead{开场口述示例（用于检查衔接，需排练）}
+大家好。我们从第二讲第14页的输入输出公式出发。这里的$h$概括了多径信道的作用。同一页的相位项说明，各路径的传播时延会影响到达信号的相位。天线移动会改变路径长度，从而可能改变多径的叠加结果。MA就是把天线位置变成系统能够控制的设计变量。
+
+围绕它，我们先由Li综述通信收益，再由Zhang说明所需的空间信道信息和实现方法，最后我介绍感知与ISAC。三部分依次回答：能做什么，依靠什么实现，以及能够拓展到哪些任务。
+
+\subhead{画面与表述边界}
+\begin{itemize}
+  \item 课件原式保持为式\eqref{eq:course}。如显示 $h_l[m]\rightarrow h_l[m;\mathbf r]$，注明后者是本报告为解释MA增加的位置依赖记号。
+  \item $l$是离散时延抽头编号，$i$是传播路径编号，不暗示两者一一对应。
+  \item 位置调整利用空间信道差异；不声称任意环境中的任何移动都提高接收功率。
+  \item 公式只承担课程连接与原理引入。窄带空间模型、场响应推导和算法细节放备份。
+\end{itemize}
+
+\keybox{\textbf{开场留下的问题：}有了位置这个自由度，通信系统能获得什么收益？这正是Li的研究综述起点。}
+
+\clearpage
+\blocktitle{3\quad 三块核心综述：问题、证据与交接}
+
+\subhead{Li · 画面2--4 · 1:00--4:00 · 通信性能优化}
+\textbf{核心问题：}位置自由度能带来什么通信收益？每页给出研究目标、基本思路和一项易读证据。
+\par
+\begin{tabularx}{\linewidth}{@{}P{29mm} Y Y@{}}
+\toprule
+页面 & 必讲内容与结论 & 建议画面／主要来源 \\
+\midrule
+2\quad 信号与可靠性 & 空间位置选择、接收增益和中断表现；利用局部差异改善链路 & 空间强弱图与有限移动边界；S3 \\
+3\quad MIMO复用 & 位置与发送策略联合设计；兼顾强度及空间可分离性 & 同数天线、两种布局和并行数据流；S4 \\
+4\quad 多用户 & 位置与波束、接收合并或功率协同；围绕系统目标管理干扰 & 期望信号／干扰两类连线；S5 \\
+\bottomrule
+\end{tabularx}\par
+\textbf{交给Zhang：}“这些设计都需要了解不同位置的信道。系统怎样获得这些信息？”
+
+\subhead{Zhang · 画面5--6 · 4:00--7:00 · 信道获取与实现}
+\textbf{核心问题：}怎样以合理代价获取选位置的信息，并可靠执行？
+\par
+\begin{tabularx}{\linewidth}{@{}P{29mm} Y Y@{}}
+\toprule
+页面 & 必讲内容与结论 & 建议画面／主要来源 \\
+\midrule
+5\quad 获取（110秒） & 比较传播模型重构、测量相关性或数据预测两类路线；说明假设、测量量与精度 & 完整空间图变成少量测量点；S1、S6 \\
+6\quad 实现（70秒） & 原型与测量证据；定位误差、环境变化及控制成本进入闭环 & 原型图与“获取信息→选位置→执行→更新”；S7 \\
+\bottomrule
+\end{tabularx}\par
+\textbf{交给Hong：}“我们已经看到怎样改善传输，以及怎样认识和控制空间信道。那么，可移动的阵列几何还能帮助系统完成哪些任务？”
+
+\subhead{Hong · 画面7--8 · 7:00--9:15 · 感知与ISAC}
+\textbf{核心问题：}同一个位置自由度，怎样支持环境观测与多任务协同？
+\par
+\begin{tabularx}{\linewidth}{@{}P{29mm} Y Y@{}}
+\toprule
+页面 & 必讲内容与结论 & 建议画面／主要来源 \\
+\midrule
+7\quad 感知（70秒） & 几何影响角度辨识；孔径、分辨能力和角度歧义需要共同考虑 & 不同布局的方向响应比较；S8 \\
+8\quad ISAC（65秒） & 概括两类研究：满足感知要求改善通信、保证通信质量改善感知；用代表结果说明联合设计 & 共享阵列服务用户并观测目标，配性能权衡图；S9 \\
+\bottomrule
+\end{tabularx}\par
+\textbf{进入总结的认识：}最佳位置取决于系统任务；信息与控制决定这些设计能否落实。保留两条研究主线，省去CRB推导与算法名称。
+
+\clearpage
+\blocktitle{4\quad Hong总结：回到公式，建立整体认识}
+\subhead{画面9 · 9:15--10:00 · 单独预留45秒}
+重新显示开场公式与三块研究地图，并补上各部分的答案和连接。总结不引入新论文或新技术，结束后该页保留用于问答。
+
+\keybox{\textbf{总结口述示例：}\par
+回到开场的信道公式，MA把位置变成可设计的变量。Li展示了它怎样增强信号、改善空间复用和管理干扰；Zhang说明，这些设计依赖空间信道获取和可靠控制；最后，感知与ISAC展示了可调几何怎样服务环境观测和多任务协同。三部分共同回答了MA的收益、实现条件和功能范围，建立了从物理机制到系统能力的完整认识。}
+
+\textbf{图上需要连接的三层：}Li给出性能目标与收益，Zhang补上信息和实现条件，Hong展示同一几何自由度如何服务新的任务。共同的结论是：\textbf{围绕任务选择布局，并把空间信息、收发策略与控制条件一并纳入设计。}
+
+\subhead{审核时重点检查}
+\begin{enumerate}
+  \item 课程公式到MA的物理连接是否清楚，原式与扩展记号是否区分。
+  \item 三块是否各有研究问题、代表路线及证据；交接是否推进问题。
+  \item 总结是否说明各部分的相互支撑，并回扣开场的信道与位置变量。
+  \item 真人排练是否在10分钟内；交接、指图及45秒总结是否均被计入。
+\end{enumerate}
+
+\subhead{来源速查与证据边界}
+完整题名和模型条件沿用仓库中的\href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/Presentation/Survey_Sources_and_Notes.md}{\texttt{Survey\_Sources\_and\_Notes.md}}，编号保持一致。C1为本次新增的课程定位。
+\begingroup\small
+\renewcommand{\arraystretch}{1.12}
+\par
+\begin{tabularx}{\linewidth}{@{}p{13mm} Y p{55mm}@{}}
+\toprule
+编号 & 对应内容 & 定位／原文 \\
+\midrule
+C1 & 原输入输出式与路径相位 & \href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/materials/02_lectures/6603_Lecture2.pdf}{Lecture 2，PDF第14页} \\
+S1--S2 & 领域框架与分类 & \href{https://arxiv.org/abs/2502.17905v1}{2025教程}；\href{https://arxiv.org/abs/2602.17977v1}{2026综述} \\
+S3 & 单接收MA的模型与性能 & \arxivref{arXiv}{2210.05325v2} \\
+S4 & MIMO容量及联合设计 & \arxivref{arXiv}{2210.05396v1} \\
+S5 & 多用户位置、功率与合并 & \arxivref{arXiv}{2302.06978v2} \\
+S6 & 有限测量重构空间信道 & \arxivref{arXiv}{2312.06969v1} \\
+S7 & 受控移动通信原型 & \arxivref{arXiv}{2408.08588v1} \\
+S8 & 阵列几何与角度估计 & \arxivref{arXiv}{2405.01215v1} \\
+S9 & 共享几何下的通感权衡 & \arxivref{arXiv}{2501.07318v2} \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\smallskip
+\textbf{保留的边界：}空间功率峰谷差不等于净吞吐量增益；CRB不是实际估计误差；S9的通感共享硬件但使用分开的时隙或频率资源。教学示意、数值仿真与硬件测量分别标明。尚未制作最终幻灯片，图像生成样张仅供视觉探索。
+
+\end{document}
