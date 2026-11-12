@@ -1,6 +1,6 @@
 # MA领域综述：来源与备课说明
 
-配套新版10分钟survey演讲稿。分工：Jinrui Hong约1分钟引入；Zhanwen Zhang约3分钟讲通信性能优化；Peide Li约3分钟讲空间信道获取与实现；Jinrui Hong约3分钟讲无线感知与ISAC，结尾包含在本段内。核对日期：2026年11月12日。
+配套新版10分钟survey演讲稿。分工：Jinrui Hong约1分钟引入；Peide Li约3分钟讲通信性能优化；Zhanwen Zhang约3分钟讲空间信道获取与实现；Jinrui Hong约3分钟讲无线感知与ISAC，结尾包含在本段内。核对日期：2026年11月12日。
 
 ## 分类依据与范围
 
