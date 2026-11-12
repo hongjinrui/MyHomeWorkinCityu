@@ -1,36 +1,48 @@
 # Wireless Communication Presentation
 
-主题为 **Movement-Delay-Aware Movable Antenna Communications**。本目录保存presentation相关资料；原始已通过提案保留不改，演讲分工采用本次讨论的新结构。
+当前采用 **Movable Antennas: Communication, Channel Acquisition, and ISAC**，面向没有MA背景的听众，按教师反馈组织为10分钟survey。三块核心综述分别覆盖通信优化、空间信道获取与实现、感知与通感一体化。原始proposal和v1深挖移动时延的讲稿保留作历史资料，不再作为当前分工依据。
 
-## 初版演讲稿
+## 当前讲稿 v2
 
-- [中文演讲稿 Markdown](Speech_Draft_v1_zh.md)：便于GitHub阅读与逐段修改。
-- [中文演讲稿 PDF](Speech_Draft_v1_zh.pdf)：排练与阅读版。
-- [中文演讲稿 Word](Speech_Draft_v1_zh.docx)：方便三人编辑；公式保留为Word数学对象。
-- [来源、推导与问答准备](Sources_and_Notes.md)：课程页码、论文链接、模型条件、单位和教学算例。
-- [已通过提案](proposal_V3.pdf)：研究背景；不再按其旧分工组织初稿。
+- [中文survey演讲稿 Markdown](Speech_Survey_v2_zh.md)：当前可编辑正文，含8个画面建议与可直接排练的口述段落。
+- [中文survey演讲稿 PDF](Speech_Survey_v2_zh.pdf)：阅读与排练版。
+- [中文survey演讲稿 Word](Speech_Survey_v2_zh.docx)：三人协作编辑版；最终内容应回写Markdown并重新导出。
+- [survey来源、模型边界与问答](Survey_Sources_and_Notes.md)：S1–S11文献、论断定位、教学图说明及问答准备。
 
-## 三人分工
-
-| 顺序 | 讲者暂沿用提案 | 内容 | 暂定排练时间 |
+| 顺序 | 讲者 | 内容 | 时间预算 |
 | --- | --- | --- | --- |
-| 第一人 | Zhanwen Zhang | Lecture 2信道公式、非MA方法综述、MA的数学机制 | 5分钟 |
-| 第二人 | Peide Li | MA代表性研究方向，并引出移动时延 | 4分钟 |
-| 第三人 | Jinrui Hong | 移动时延、单用户取舍、多用户耦合、求解思路与结论 | 6分钟 |
+| 开场 | Jinrui Hong | MA原理与三块研究地图 | 1分钟 |
+| 第一部分 | Zhanwen Zhang | 信号增强、MIMO空间复用、多用户干扰管理 | 3分钟 |
+| 第二部分 | Peide Li | 空间信道获取、两类方法、原型与控制闭环 | 3分钟 |
+| 第三部分 | Jinrui Hong | 阵列几何与感知、角度歧义、ISAC性能权衡及收束 | 3分钟 |
 
-15分钟是本稿预算，不是课程已确认时长；稿末附10分钟压缩方案。课程指南建议理解后脱稿表达，因此本稿用于排练与内容讨论。讲述语言暂为中文，英文术语和论文题名保留。
+总时长10分钟，交接、指图和总结包含在内；排练目标约9分40秒。时间为写作预算，需真人排练确认。讲稿暂用中文，保留英文术语。此阶段提供演讲稿与配图，尚未制作幻灯片。
 
-本稿的Time-delay明确指机械 **movement delay**，区别于传播时延、多径时延扩展和true time delay。两张图为自制教学示意，其中三候选数值例子不是论文仿真或硬件实测结果。本阶段完成演讲稿与配套材料，尚未制作幻灯片。
+## 教学图与重建
 
-## 文件与重新生成
+- `assets/two_path_position.png`：保留的理想双径教学图，供开场说明相长相消。
+- `assets/survey_channel_acquisition.png`：合成三径信道的完整空间图与少量测量点对照；不展示或声称某种重构算法的精度。
+- `assets/survey_sensing_geometry.png`：同样6个阵元、不同布局的角度响应相关度，帮助解释孔径与角度歧义；不是CRB、MSE、优化结果或实测曲线。
 
-`assets/` 保存两张教学图和算例CSV；`source/` 保存生成脚本。原论文通过来源链接访问，不重复归档全文。
-
-依赖Python 3、NumPy、Matplotlib、Pandoc、XeLaTeX、Noto CJK字体。所有输出仍在本目录，中间编译文件在仓库外的 `work/` 下。
+依赖Python 3、NumPy、Matplotlib、Pandoc、XeLaTeX和Noto CJK字体。在本目录执行：
 
 ```bash
-python source/generate_figures.py
+python source/generate_survey_figures.py
 python source/build_documents.py
 ```
 
-正文修改后重新生成PDF与Word，再一起提交，避免版本不同步。初稿日期：2026年11月10日。
+导出脚本默认使用v2源稿，生成同名PDF与Word；中间TeX和日志保存在仓库外的`work/`。如需重新生成历史v1：
+
+```bash
+python source/generate_figures.py
+python source/build_documents.py --manuscript Speech_Draft_v1_zh.md
+```
+
+## 历史资料
+
+- [已通过提案](proposal_V3.pdf)：原文件保留，不反向改写。
+- [v1 Markdown](Speech_Draft_v1_zh.md)、[v1 PDF](Speech_Draft_v1_zh.pdf)、[v1 Word](Speech_Draft_v1_zh.docx)：旧15分钟预算，以移动时延为重点。
+- [v1来源与推导](Sources_and_Notes.md)：对应旧稿R系列编号，勿与当前S系列混用。
+- `assets/movement_tradeoff.png`与`assets/teaching_example.csv`：旧稿移动时延教学算例，不属于当前主讲。
+
+v2更新日期：2026年11月12日。
