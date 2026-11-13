@@ -1,0 +1,7 @@
+python-pptx==1.0.2
+numpy>=1.26
+matplotlib>=3.8
+Pillow>=10
+latex2mathml==3.81.1
+mathml2omml==0.0.2
+PyMuPDF>=1.24

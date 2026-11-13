@@ -1,5 +1,13 @@
 # Wireless Communication Presentation
 
+## CityUHK 学术 PPT 模板（24 页）
+
+白底、CityUHK logo、可编辑公式和图表，已填入无线通信的模型、推导、仿真结果与说明，并附中文备注。
+
+- **[下载 PPTX 模板](CityUHK_Wireless_Academic_Template.pptx)**
+- [PDF 预览](CityUHK_Wireless_Academic_Template.pdf) · [版式缩略图](CityUHK_Academic_Template_Preview.jpg)
+- [使用说明与页码索引](CityUHK_Template_Guide_zh.md) · [生成源码与示例数据](source/cityu_academic_template/)
+
 **Movable Antennas: Communication, Channel Acquisition, and ISAC**，10分钟综述。
 
 ## 展示框架
