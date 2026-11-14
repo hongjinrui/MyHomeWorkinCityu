@@ -1,0 +1,14 @@
+{
+  "model": "static ideal far-field narrowband three-path teaching model",
+  "power_normalizer": 4.895173784935033,
+  "best_position_wavelengths": 0.7183333333333337,
+  "fixed_position_wavelengths": -1.2,
+  "fixed_normalized_power": 0.5412496002881508,
+  "power_min": 0.005789060355002879,
+  "power_max": 1.0,
+  "measured_positions_count": 7,
+  "reconstruction_algorithm_run": false,
+  "sparse_ambiguity_deg": 38.68218745348944,
+  "sparse_correlation_at_ambiguity": 1.0,
+  "irregular_correlation_at_ambiguity": 0.09188816180828883
+}

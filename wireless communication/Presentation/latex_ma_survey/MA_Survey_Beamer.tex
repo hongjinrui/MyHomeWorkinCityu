@@ -1,0 +1,494 @@
+% !TeX program = xelatex
+% EE6603, 10-minute survey. Based on Survey_Outline_v3_zh.tex (2026-11-12).
+% Compile twice: xelatex -interaction=nonstopmode -halt-on-error MA_Survey_Beamer.tex
+% For presenter notes, define \shownotes before inputting this file.
+\documentclass[aspectratio=169,11pt]{beamer}
+\geometry{paperwidth=192mm,paperheight=108mm}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{appendixnumberbeamer}
+\usepackage{fix-cm}
+\usefonttheme{professionalfonts}
+\definecolor{Ink}{HTML}{21384A}
+\definecolor{Wine}{HTML}{9E1B32}
+\definecolor{Teal}{HTML}{087E8B}
+\definecolor{Muted}{HTML}{657483}
+\definecolor{Pale}{HTML}{E9EEF2}
+\definecolor{Amber}{HTML}{B57022}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Wine}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{alerted text}{fg=Wine}
+\setbeamercolor{block title}{fg=Ink,bg=Pale}
+\setbeamercolor{block body}{fg=Ink,bg=Pale!45}
+\setbeamerfont{frametitle}{size=\fontsize{17}{21}\selectfont,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\fontsize{8.5}{11}\selectfont,series=\mdseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{Wine}\raisebox{.25ex}{\tiny$\blacksquare$}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\currentpresenter}{Jinrui Hong}
+\newcommand{\currenttime}{0:00--1:00}
+\newif\ifbackup
+\backupfalse
+\newcommand{\presenter}[2]{\gdef\currentpresenter{#1}\gdef\currenttime{#2}}
+\setbeamertemplate{headline}{%
+  \vspace{2mm}\hspace{8mm}%
+  {\fontsize{7}{9}\selectfont\color{Muted}EE6603\quad Wireless Communication Technologies}%
+  \hfill\raisebox{-1.5mm}{\IfFileExists{figures/cityu_logo.png}{\includegraphics[height=5.7mm]{figures/cityu_logo.png}}{}}\hspace*{8mm}\par
+}
+\setbeamertemplate{frametitle}{%
+  \vspace{2mm}\insertframetitle\par
+  \ifx\insertframesubtitle\empty\else{\usebeamerfont{framesubtitle}\color{Muted}\insertframesubtitle\par}\fi
+  \vspace{1mm}\textcolor{Wine}{\rule{13mm}{0.6pt}}\vspace{1mm}
+}
+\setbeamertemplate{footline}{%
+  \hspace{8mm}\textcolor{Pale}{\rule{176mm}{0.35pt}}\par\vspace{.8mm}%
+  \hspace{8mm}{\fontsize{6.5}{8}\selectfont\color{Muted}\currentpresenter\quad\currenttime}%
+  \hfill{\fontsize{7}{8}\selectfont\color{Muted}\ifbackup Backup\else\insertframenumber\,/\,9\fi}\hspace*{8mm}\par\vspace{1.5mm}
+}
+\newcommand{\sources}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,inner sep=0pt,text width=176mm,align=left,
+      font=\fontsize{6.2}{8}\selectfont,text=Muted]
+      at ([xshift=8mm,yshift=7mm]current page.south west) {#1};
+  \end{tikzpicture}}
+\newcommand{\keyline}[1]{\par\vspace{1mm}{\color{Wine}\bfseries #1}\par}
+\newcommand{\minor}[1]{{\fontsize{8}{11}\selectfont\color{Muted}#1\par}}
+\newcommand{\refid}[2]{\href{https://arxiv.org/abs/#2}{[#1]}}
+\newcommand{\lead}[1]{{\color{Teal}\bfseries #1}}
+\tikzset{
+  >=Latex,
+  arr/.style={-{Latex[length=1.7mm]},line width=.7pt,draw=Ink},
+  lightarr/.style={-{Latex[length=1.5mm]},line width=.6pt,draw=Muted},
+  antenna/.style={circle,fill=Teal,inner sep=1.6pt},
+  diagramtext/.style={font=\small,align=center,text=Ink},
+  stage/.style={draw=Muted!65,fill=white,line width=.5pt,minimum width=26mm,minimum height=10mm,align=center,font=\small}
+}
+\title{Movable Antennas: Communication, Channel Acquisition, and ISAC}
+\author[J. Hong, P. Li, Z. Zhang]{Jinrui Hong \and Peide Li \and Zhanwen Zhang}
+\institute{City University of Hong Kong}
+\date{EE6603}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Teal,linkcolor=Ink,
+  pdftitle={Movable Antennas: Communication, Channel Acquisition, and ISAC},
+  pdfauthor={Jinrui Hong; Peide Li; Zhanwen Zhang}}
+\ifdefined\shownotes
+  \setbeameroption{show notes}
+  \setbeamertemplate{note page}[plain]
+\else
+  \setbeameroption{hide notes}
+\fi
+
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+% 1. Opening + title. Hong, 60 s.
+\presenter{Jinrui Hong}{0:00--1:00}
+\begin{frame}[t]{Movable Antennas}
+\framesubtitle{Movable Antennas: Communication, Channel Acquisition, and ISAC}
+{\fontsize{8}{10}\selectfont Jinrui Hong\quad Peide Li\quad Zhanwen Zhang\hfill City University of Hong Kong}
+\vspace{0mm}
+\begin{columns}[T,onlytextwidth]
+\column{.54\textwidth}
+\lead{The channel in the course model}
+\par\vspace{-2mm}
+\[
+ y[m]=\sum_l\alert{h_l[m]}s[m-l]+z[m]
+\]
+\par\vspace{-1mm}
+\minor{Lecture 2, PDF p.14: Discrete-time Input/Output Model}
+\par\vspace{1mm}
+Each path includes the phase term $e^{-\mathrm{j}2\pi f_c\tau_i(mT_0)}$.
+\par\vspace{1mm}
+Movement changes path lengths, relative phases, and multipath superposition.
+\keyline{MA makes position $\mathbf r$ a design variable.}
+\minor{We write $h_l[m;\mathbf r]$ to show position dependence.}
+\column{.42\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \useasboundingbox (-.1,-.25) rectangle (5.5,3.0);
+ \fill[Pale!65] (3.15,.1) rectangle (5.25,2.5);
+ \draw[Muted,dashed] (3.15,.1) rectangle (5.25,2.5);
+ \node[font=\scriptsize,text=Muted] at (4.2,2.75) {Finite region $\mathcal R$};
+ \node[diagramtext] (tx) at (.3,1.4) {Tx};
+ \coordinate (rx) at (4.0,1.05);
+ \draw[arr,Teal] (.85,1.4)--(1.95,2.25)--(rx);
+ \draw[arr,Amber] (.85,1.4)--(2.25,.25)--(rx);
+ \node[circle,fill=Muted!50,inner sep=1.4pt] at (1.95,2.25) {};
+ \node[circle,fill=Muted!50,inner sep=1.4pt] at (2.25,.25) {};
+ \node[antenna] at (rx) {};
+ \node[circle,draw=Teal,inner sep=1.6pt] at (4.8,1.6) {};
+ \draw[<->,Wine,line width=.7pt] (4.1,1.12)--(4.69,1.52);
+ \node[font=\scriptsize,text=Teal] at (4.1,.65) {Position $\mathbf r$};
+\end{tikzpicture}\par
+\end{columns}
+\vspace{0mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[diagramtext,anchor=west,text width=43mm] at (0,0)
+  {\textbf{Communication}\\\minor{Li / 3 min}};
+ \node[diagramtext,anchor=west,text width=43mm] at (6,0)
+  {\textbf{Channel acquisition}\\\minor{Zhang / 3 min}};
+ \node[diagramtext,anchor=west,text width=43mm] at (12,0)
+  {\textbf{Sensing and ISAC}\\\minor{Hong}};
+ \draw[lightarr] (4.75,0)--(5.6,0);
+ \draw[lightarr] (10.75,0)--(11.6,0);
+\end{tikzpicture}\par
+\sources{[C1] EE6603 Lecture 2, p.14.\quad \refid{S1}{2502.17905v1} Zhu et al., tutorial.\quad Schematic of multipath and a finite movement region.}
+\note{\textbf{Hong, 60 seconds.} Spend 15 seconds on the course input/output equation and its path-phase term. Use the next 25 seconds to trace the two propagation paths: moving the antenna changes path lengths and relative phase, which can change the received superposition. Use the final 20 seconds to introduce the three sections and speakers.\par The title and introduction share this slide. The index $l$ denotes a delay tap and $i$ denotes a path. The position-dependent notation $h_l[m;\mathbf r]$ is added for this report. Movement does not guarantee a stronger signal.}
+\end{frame}
+
+% 2. Link gain / reliability. Li, 60 s.
+\presenter{Peide Li}{1:00--2:00}
+\begin{frame}[t]{Signal Enhancement and Reliability}
+\framesubtitle{Communication I: spatial selection for a single link}
+\begin{columns}[T,onlytextwidth]
+\column{.59\textwidth}
+\includegraphics[width=\linewidth,height=40mm,keepaspectratio]{figures/channel_position.pdf}
+\column{.37\textwidth}
+\lead{Position selection within a finite region}
+\par\vspace{-1mm}
+\[
+ \mathbf r^\star\in\arg\max_{\mathbf r\in\mathcal R}|h(\mathbf r)|^2
+\]
+\par\vspace{-2mm}
+\begin{itemize}\setlength\itemsep{3pt}
+ \item Exploit local channel variations
+ \item Study gain and outage probability
+ \item Gains depend on propagation and region
+\end{itemize}
+\vspace{2mm}
+\minor{In a constant-amplitude, single-path far-field model, moving one antenna changes phase only.}
+\end{columns}
+\keyline{Position selection offers a chance to avoid deep fades.}
+\sources{\refid{S3}{2210.05325v2} Zhu, Ma \& Zhang, Modeling and Performance Analysis.\quad Illustrative static narrowband three-path model; not paper data or measurements.}
+\note{\textbf{Li, 60 seconds.} Point to the fixed position and the strongest point in the allowed region. MA exploits spatial variations already present in the channel. Representative studies analyze maximum channel gain and outage probability. This curve is normalized to its own regional maximum and illustrates a mechanism, rather than a published performance gain. In a constant-amplitude, single-path, far-field model, moving one antenna changes phase only.}
+\end{frame}
+
+% 3. MIMO. Li, 60 s.
+\presenter{Peide Li}{2:00--3:00}
+\begin{frame}[t]{MIMO: Gain and Spatial Separability}
+\framesubtitle{Communication II: joint antenna placement and transmit covariance}
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \useasboundingbox (-.2,-.15) rectangle (7.1,4.5);
+ \node[font=\small\bfseries] at (3.2,4.25) {A\quad Fixed uniform layout};
+ \foreach \y in {2.9,3.25,3.6}{
+  \node[antenna] at (.6,\y) {};\node[antenna] at (5.7,\y) {};
+ }
+ \draw[arr,Teal,line width=1pt] (1.05,3.48)--(5.2,3.48);
+ \draw[arr,Wine,line width=1pt] (1.05,3.0)--(5.2,3.0);
+ \node[font=\scriptsize,text=Muted] at (3.2,2.63) {Parallel data streams};
+ \draw[Muted!35] (0,2.25)--(6.3,2.25);
+ \node[font=\small\bfseries] at (3.2,1.9) {B\quad Adjustable layout};
+ \foreach \y in {.2,.85,1.45}{\node[antenna] at (.6,\y) {};}
+ \foreach \y in {.2,.7,1.45}{\node[antenna] at (5.7,\y) {};}
+ \draw[arr,Teal,line width=1pt] (1.05,1.23)--(5.2,1.23);
+ \draw[arr,Wine,line width=1pt] (1.05,.55)--(5.2,.55);
+ \node[font=\scriptsize] at (.6,-.17) {Tx array};
+ \node[font=\scriptsize] at (5.7,-.17) {Rx array};
+\end{tikzpicture}\par
+\minor{Both layouts use the same element count. Stream arrows are schematic; they do not establish a rank increase.}
+\column{.45\textwidth}
+\lead{Joint placement and transmission design}
+\vspace{0mm}
+\[
+ \max_{\mathbf t,\mathbf r,\mathbf Q\succeq0}\; C,
+ \qquad \mathbf H=\mathbf H(\mathbf t,\mathbf r)
+\]
+\par\vspace{0mm}
+{\small\[C=\log_2\det(\mathbf I+\sigma^{-2}\mathbf H\mathbf Q\mathbf H^{\mathrm H})\]}
+\par\vspace{-1mm}
+\minor{$\mathbf t,\mathbf r$: Tx/Rx positions; $\mathbf Q$: transmit covariance.\\Constraints: power, movement region, and minimum spacing.}
+\vspace{2mm}
+\begin{itemize}\setlength\itemsep{3pt}
+ \item Channel gain sets received strength
+ \item Spatial correlation affects multiplexing
+\end{itemize}
+\end{columns}
+\keyline{Design positions together with MIMO and beamforming.}
+\sources{\refid{S4}{2210.05396v1} Ma, Zhu \& Zhang, MIMO Capacity Characterization for Movable Antenna Systems.\quad Rank gains are not guaranteed for every channel.}
+\note{\textbf{Li, 60 seconds.} Both layouts use the same number of transmit and receive antennas. Placement changes the channel matrix, including channel strength and spatial separability. Explain the joint design of antenna positions and transmit covariance without deriving the capacity expression. Constraints include transmit power, the movement region, and minimum element spacing. The stream arrows are schematic and do not establish a rank increase. MA can complement MIMO and beamforming.}
+\end{frame}
+
+% 4. Multiuser. Li, 60 s.
+\presenter{Peide Li}{3:00--4:00}
+\begin{frame}[t]{Position Design for Multiuser Interference}
+\framesubtitle{Communication III: uplink power minimization with rate requirements}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \useasboundingbox (-.2,-.3) rectangle (6.7,4.0);
+ \foreach \y/\k in {3.1/1,.65/2}{
+   \draw[dashed,Muted] (0,\y-.35) rectangle (1.6,\y+.35);
+   \node[antenna] at (.8,\y) {};
+   \node[font=\small] at (.8,\y+.62) {User \k};
+ }
+ \foreach \y in {1.3,1.8,2.3}{\node[antenna,fill=Ink] at (4.15,\y) {};}
+ \draw[Ink] (4.15,1.05)--(4.15,2.55);
+ \draw[arr,Teal,line width=1.1pt] (1.05,3.1)--(3.85,2.1);
+ \draw[arr,Amber,line width=1.1pt] (1.05,.65)--(3.85,1.5);
+ \node[font=\small] at (4.2,.6) {Fixed BS array};
+ \node[font=\small,text=Teal] at (2.2,3.25) {$\mathbf h_1(\mathbf r_1)$};
+ \node[font=\small,text=Amber] at (2.2,.5) {$\mathbf h_2(\mathbf r_2)$};
+ \node[font=\scriptsize,align=center,text=Muted] at (5.85,1.8) {Combiner\\$\mathbf w_k$};
+ \draw[lightarr] (4.5,1.8)--(5.15,1.8);
+\end{tikzpicture}\par
+\column{.48\textwidth}
+\lead{Meet rate targets with less total power}
+\par\vspace{-1mm}
+\[
+ \min_{\{\mathbf r_k,p_k,\mathbf w_k\}}\sum_kp_k
+ \quad\mathrm{s.t.}\quad R_k\geq\bar R_k
+\]
+\par\vspace{-2mm}
+{\small
+\[
+ \mathrm{SINR}_k=
+ \frac{p_k|\mathbf w_k^{\mathrm H}\mathbf h_k(\mathbf r_k)|^2}
+ {\sum_{j\ne k}p_j|\mathbf w_k^{\mathrm H}\mathbf h_j(\mathbf r_j)|^2
+ +\sigma^2\|\mathbf w_k\|^2}
+\]}
+\par\vspace{-2mm}
+\minor{One MA per user. Jointly optimize positions, powers, and BS receive combiners.}
+\par\vspace{2mm}
+A stronger desired signal can also change interference.
+\end{columns}
+\keyline{The best position depends on system objectives and user constraints.}
+\sources{\refid{S5}{2302.06978v2} Zhu et al., Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization.\quad Uplink setting.}
+\note{\textbf{Li, 60 seconds.} A stronger desired signal can come with stronger interference. Use the specific uplink setting in S5: each user has one MA and the base station has a fixed array. Jointly optimize positions, user powers, and receive combiners to minimize total transmit power subject to each user's rate requirement. Point to the SINR numerator and denominator. Close by asking how the channels at candidate positions can be acquired, then hand over to Zhang.}
+\end{frame}
+
+% 5. CSI. Zhang, 110 s.
+\presenter{Zhanwen Zhang}{4:00--5:50}
+\begin{frame}[t]{Spatial Channel Acquisition: Two Research Routes}
+\framesubtitle{Channel acquisition: what is assumed, measured, and predicted?}
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\includegraphics[width=\linewidth]{figures/acquisition.pdf}
+\par\vspace{-1mm}
+\minor{Power illustrates the information available. Practical CSI acquisition usually needs both amplitude and phase.}
+\par\vspace{2mm}
+\lead{Common design questions}\par
+How many samples? Which assumptions? What prediction error?
+\column{.45\textwidth}
+\lead{A\quad Propagation-model route}
+\par\smallskip
+Samples\; $\longrightarrow$\; Path parameters\; $\longrightarrow$\; Channel
+\par\vspace{-2mm}
+\[
+ h(\mathbf r)\approx\sum_{i=1}^{L}\alpha_i
+ e^{\mathrm j\frac{2\pi}{\lambda}\mathbf u_i^{\mathsf T}\mathbf r}
+\]
+\par\vspace{0mm}
+\minor{Narrowband far-field model; suitable sampling is required.}
+\par\vspace{2mm}
+\lead{B\quad Correlation and data route}
+\par\smallskip
+Predict candidate-position channels through interpolation, regression, or learning.
+\par\smallskip
+\minor{Requires spatial structure, training data, and environmental stability.}
+\end{columns}
+\keyline{Reliable placement requires useful spatial channel information.}
+\sources{\refid{S1}{2502.17905v1} Tutorial, Sec. IV.\quad \refid{S6}{2312.06969v1} Xiao et al., compressed-sensing framework.\quad Noiseless three-path illustration; no reconstruction from the seven samples is shown.}
+\note{\textbf{Zhang, 110 seconds.} Spend 25 seconds comparing a known spatial map with a few measured positions. Exhaustive scanning becomes expensive as the region and array grow. Spend 40 seconds on the model-based route: under a narrowband far-field model, estimate path directions and complex gains, then predict unmeasured channels. Compressed sensing is one representative approach. Spend 25 seconds on interpolation, regression, and learning, including their statistical and data requirements. Use the final 20 seconds to summarize sample count, assumptions, and prediction error.\par No reconstruction algorithm is shown. Seven noiseless power samples do not establish exact recovery of an arbitrary complex channel. The sign of the path-phase exponent depends on the steering-vector convention.}
+\end{frame}
+
+% 6. Hardware and control. Zhang, 70 s.
+\presenter{Zhanwen Zhang}{5:50--7:00}
+\begin{frame}[t]{Prototypes and Closed-Loop Control}
+\framesubtitle{Implementation: measure, select, move, and update}
+\begin{columns}[T,onlytextwidth]
+\column{.44\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \useasboundingbox (-.1,-.1) rectangle (6.2,3.1);
+ \draw[Ink,line width=2pt] (.25,.7)--(5.3,.7);
+ \draw[Muted,line width=.8pt] (.25,.48)--(5.3,.48);
+ \draw[fill=Pale,draw=Ink] (2.1,.48) rectangle (3.05,1.08);
+ \draw[Ink,line width=1pt] (2.57,1.08)--(2.57,2.2);
+ \draw[Ink,line width=.9pt] (2.57,1.83)--(2.15,2.2); \draw[Ink,line width=.9pt] (2.57,1.83)--(2.99,2.2);
+ \draw[<->,Wine,line width=.8pt] (.5,1.38)--(1.9,1.38);
+ \node[font=\small] at (2.65,2.67) {Antenna + positioning stage};
+ \node[font=\small,text=Muted] at (2.65,.08) {Mechanical rail / finite travel};
+ \node[font=\scriptsize,text=Wine] at (1.18,1.72) {Position command};
+\end{tikzpicture}\par
+\minor{Hardware schematic, not a photograph of the published prototype.}
+\par\vspace{1mm}
+\lead{Communication prototype evidence [S7]}\par
+\small 3.5 / 27.5 GHz position scans, received-power measurements, and model comparisons.
+\column{.52\textwidth}
+\begin{tikzpicture}[node distance=10mm and 13mm]
+ \node[stage] (measure) {Measure CSI};
+ \node[stage,right=of measure] (select) {Select position};
+ \node[stage,below=of select] (move) {Move antenna};
+ \node[stage,below=of measure] (update) {Update};
+ \draw[arr] (measure)--(select);\draw[arr] (select)--(move);
+ \draw[arr] (move)--(update);\draw[arr] (update)--(measure);
+\end{tikzpicture}\par
+\vspace{3mm}
+\begin{itemize}\setlength\itemsep{2pt}
+ \item Positioning error affects prediction
+ \item Channel variation limits CSI validity
+ \item Motion time and energy limit updates
+\end{itemize}
+\end{columns}
+\keyline{Practical gains must account for measurement and control costs.}
+\sources{\refid{S7}{2408.08588v1} Dong et al., Prototyping and Experimental Results.\quad Scanned power variation is not a net throughput gain.}
+\note{\textbf{Zhang, 70 seconds.} Spend 25 seconds introducing feedback-controlled mechanical MA communication prototypes and position-dependent power measurements at two frequency bands. The rail drawing is a schematic, rather than a photograph of the published hardware. Spend 30 seconds on the control loop and its practical limits: positioning error, channel variation, movement time, and energy. Use the final 15 seconds to transition to sensing: what other tasks can adjustable geometry support? A power peak-to-trough difference is not a net throughput gain over a fair fixed-antenna baseline.}
+\end{frame}
+
+% 7. Sensing geometry. Hong, 70 s.
+\presenter{Jinrui Hong}{7:00--8:10}
+\begin{frame}[t]{Array Geometry, Angular Resolution, and Ambiguity}
+\framesubtitle{Sensing: aperture, directional similarity, and angle estimation}
+\par\vspace{-1mm}
+\includegraphics[width=\textwidth,height=39mm,keepaspectratio]{figures/sensing.pdf}
+\par\vspace{-2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.68\textwidth}
+\keyline{Aperture and angular ambiguity must be considered together.}
+\minor{Six elements in every layout. The sparse uniform array has repeated peaks near $\pm38.7^\circ$. The irregular example changes sidelobes and is not optimized.}
+\column{.29\textwidth}
+\par\vspace{-2mm}
+{\small\[
+ \rho(\theta,0)=\frac{|\mathbf a^{\mathrm H}(0)\mathbf a(\theta)|^2}{N^2}
+\]}
+\par\vspace{0mm}
+\minor{Similarity near 1 makes directions harder to distinguish.}
+\end{columns}
+\sources{\refid{S8}{2405.01215v1} Ma, Zhu \& Zhang, Movable Antenna Enhanced Wireless Sensing.\quad Ideal far-field, isotropic, uncoupled elements. Curves show steering-vector similarity, not CRB or MSE.}
+\note{\textbf{Hong, 70 seconds.} All three layouts have six elements. The last two share the same aperture. A compact array has a wider main peak. A sparse uniform array narrows it but creates repeated peaks. The irregular example breaks some exact directional ambiguities. These curves show steering-vector similarity, rather than estimation error. S8 studies angle-of-arrival CRBs and actual MSE. Practical accuracy also depends on noise, the estimator, ambiguity, and hardware assumptions. Neither universal superiority of irregular arrays nor a direct equivalence between angle error and localization error follows.}
+\end{frame}
+
+% 8. ISAC. Hong, 65 s.
+\presenter{Jinrui Hong}{8:10--9:15}
+\begin{frame}[t]{ISAC with a Shared Array Layout}
+\framesubtitle{Integrated sensing and communication: geometry and task requirements}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\begin{tikzpicture}[x=1cm,y=.65cm]
+ \useasboundingbox (-.1,-.1) rectangle (6.3,3.4);
+ \foreach \y in {.9,1.35,1.8,2.25}{\node[antenna,fill=Ink] at (.7,\y) {};}
+ \draw[Ink,line width=.6pt] (.7,.6)--(.7,2.5);
+ \node[font=\small] at (1.0,.25) {Shared MA array};
+ \node[font=\small,align=center] (user) at (5.0,2.5) {User};
+ \node[font=\small,align=center] (target) at (5.0,.8) {Target};
+ \draw[arr,Teal,line width=1pt] (1.15,2.1)--(4.15,2.5);
+ \draw[arr,Wine,line width=1pt] (1.15,1.1)--(4.15,.8);
+ \draw[arr,Wine,dashed] (4.15,.55)--(1.15,.85);
+ \node[font=\scriptsize,text=Teal] at (2.8,2.65) {User rate};
+ \node[font=\scriptsize,text=Wine] at (2.85,1.35) {Angular accuracy};
+\end{tikzpicture}\par
+\par\vspace{-1mm}
+\includegraphics[width=\linewidth,height=25mm,keepaspectratio]{figures/tradeoff.pdf}\par
+\par\vspace{-2mm}
+\minor{Conceptual tradeoff, without numerical data. S9 shares hardware using separate time or frequency resources.}
+\column{.51\textwidth}
+\lead{Two task formulations}
+\begin{itemize}\setlength\itemsep{2pt}
+ \item Improve communication subject to sensing requirements
+ \item Improve sensing subject to communication requirements
+\end{itemize}
+\vspace{1mm}
+\lead{S9: placement using statistical CSI}
+\par\vspace{-2mm}
+\[
+ \max_{\mathbf r}\;\bar R(\mathbf r)
+ \quad\mathrm{s.t.}\quad
+ \begin{cases}
+ \overline{\mathrm{CRB}}_u(\mathbf r)\leq\eta,\\[-1mm]
+ \overline{\mathrm{CRB}}_v(\mathbf r)\leq\eta.
+ \end{cases}
+\]
+\par\vspace{-2mm}
+\minor{Compact form: $u,v$ are spatial direction parameters. $\bar R$ includes instantaneous precoding optimization and averaging over user positions. Region and spacing constraints also apply.}
+\end{columns}
+\keyline{Task requirements determine the communication--sensing tradeoff.}
+\sources{\refid{S9}{2501.07318v2} Ma, Zhu \& Zhang, Movable Antenna Enhanced Integrated Sensing and Communication.\quad CRB is a model-dependent accuracy bound; the reported comparisons are numerical.}
+\note{\textbf{Hong, 65 seconds.} The same array layout serves users and observes a target. Communication and sensing may favor different positions because their objectives differ. Introduce both task formulations, then use S9 as a concrete example: statistical CSI supports slower-timescale placement, while instantaneous CSI supports precoding. The objective improves the expected minimum user rate under sensing CRB constraints.\par This is a compact representation of the full optimization problem. Here $u=\sin\theta\cos\phi$ and $v=\cos\theta$ are spatial direction parameters. The objective $\bar R$ incorporates instantaneous precoding optimization and averaging over user positions. S9 shares array hardware but uses separate time or frequency resources for communication and sensing. Its numerical tradeoff results are not a same-waveform hardware demonstration.}
+\end{frame}
+
+% 9. Summary. Hong, 45 s.
+\presenter{Jinrui Hong}{9:15--10:00}
+\begin{frame}[t]{Position Design Connects Performance and Tasks}
+\framesubtitle{Communication, channel acquisition, and sensing share one design variable}
+\par\vspace{-1mm}
+\[
+ y[m]=\sum_l\alert{h_l[m;\mathbf r]}s[m-l]+z[m]
+\]
+\par\vspace{-1mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \useasboundingbox (-.1,-.1) rectangle (14.4,2.95);
+ \node[diagramtext,anchor=north,text width=40mm] at (2.05,2.65) {\textcolor{Teal}{\textbf{Communication design}}\\[2mm]Link reliability\\MIMO and multiuser interference};
+ \node[diagramtext,anchor=north,text width=45mm] at (7.2,2.65) {\textcolor{Wine}{\textbf{Spatial CSI and control}}\\[2mm]Learn candidate channels\\Execute and update reliably};
+ \node[diagramtext,anchor=north,text width=40mm] at (12.35,2.65) {\textcolor{Teal}{\textbf{Sensing and ISAC}}\\[2mm]Shape observation geometry\\Coordinate task requirements};
+ \draw[<->,Ink,line width=.75pt] (4.25,1.95)--(4.85,1.95);
+ \draw[<->,Ink,line width=.75pt] (9.55,1.95)--(10.15,1.95);
+ \draw[Muted!40,line width=.5pt] (4.6,.35)--(4.6,2.8);\draw[Muted!40,line width=.5pt] (9.8,.35)--(9.8,2.8);
+\end{tikzpicture}\par
+\par\vspace{-1mm}
+\par\centering{\large\color{Wine}\bfseries MA relies on spatial variation, useful information, and reliable control.}
+\par\vspace{2mm}
+{\small\color{Muted}Thank you\quad /\quad Questions}
+\sources{\refid{S1}{2502.17905v1} Tutorial.\quad \refid{S2}{2602.17977v1} Survey.\quad The three research questions share information and control requirements.}
+\note{\textbf{Hong, 45 seconds.} Return to the opening channel model and identify antenna position as a design variable. Li covered signal reliability, spatial multiplexing, and multiuser interference. Zhang explained the spatial information and reliable control needed to implement those choices. Sensing and ISAC use the same geometric freedom for observation and joint tasks. Close with the dependence of practical value on spatial variation, information, and control, then invite questions. Do not introduce a new research direction in the conclusion.}
+\end{frame}
+
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+\appendix
+\backuptrue
+\presenter{References}{Appendix}
+\begin{frame}[t,noframenumbering]{References I: Course, Surveys, and Communication}
+\framesubtitle{Fixed arXiv versions match the existing survey source index}
+\fontsize{8.2}{12}\selectfont
+\begin{description}\setlength\itemsep{5pt}
+ \item[C1] EE6603, Lecture 2, p.14, \textit{Discrete-time Input/Output Model}.\\
+ \href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/materials/02_lectures/6603_Lecture2.pdf}{Course lecture PDF}
+ \item[S1] L. Zhu et al. \textit{A Tutorial on Movable Antennas for Wireless Networks}. 2025. \href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}.
+ \item[S2] W. Ma et al. \textit{A Survey on Reconfigurable and Movable Antennas for Wireless Communications and Sensing}. 2026. \href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}.
+ \item[S3] L. Zhu, W. Ma, R. Zhang. \textit{Modeling and Performance Analysis for Movable Antenna Enabled Wireless Communications}. v2, 2024. \href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}.
+ \item[S4] W. Ma, L. Zhu, R. Zhang. \textit{MIMO Capacity Characterization for Movable Antenna Systems}. 2022. \href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}.
+ \item[S5] L. Zhu et al. \textit{Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization}. v2, 2024. \href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}.
+\end{description}
+\end{frame}
+
+\begin{frame}[t,noframenumbering]{References II: Acquisition, Prototypes, and Sensing}
+\fontsize{8.2}{12}\selectfont
+\begin{description}\setlength\itemsep{5pt}
+ \item[S6] Z. Xiao et al. \textit{Channel Estimation for Movable Antenna Communication Systems: A Framework Based on Compressed Sensing}. 2023. \href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}.
+ \item[S7] Z. Dong et al. \textit{Movable Antenna for Wireless Communications: Prototyping and Experimental Results}. 2024. \href{https://arxiv.org/abs/2408.08588v1}{arXiv:2408.08588v1}.
+ \item[S8] W. Ma, L. Zhu, R. Zhang. \textit{Movable Antenna Enhanced Wireless Sensing Via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2405.01215v1}{arXiv:2405.01215v1}.
+ \item[S9] W. Ma, L. Zhu, R. Zhang. \textit{Movable Antenna Enhanced Integrated Sensing and Communication Via Antenna Position Optimization}. 2025. \href{https://arxiv.org/abs/2501.07318v2}{arXiv:2501.07318v2}.
+\end{description}
+\vspace{2mm}
+\minor{Years refer to the cited arXiv versions, rather than final journal publication dates.\\Power and directional-similarity plots are deterministic teaching calculations. Schematics are drawn in TikZ.}
+\end{frame}
+
+\presenter{Q\&A}{Appendix}
+\begin{frame}[t,noframenumbering]{Discussion: Assumptions and Interpretation}
+\framesubtitle{Assumptions and interpretation}
+\fontsize{8.8}{13}\selectfont
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}p{136mm}@{}}
+\toprule
+\textbf{Question} & \textbf{Interpretation}\\
+\midrule
+Does movement always improve power? & For one antenna in a constant-amplitude single-path far-field model, movement changes phase only. Multipath variation and the allowed region determine the available opportunity.\\
+Can seven samples recover the channel? & The figure shows seven noiseless power samples, with no reconstruction. Complex-CSI prediction depends on the model, sampling, noise, and environment.\\
+Is a larger aperture always more accurate? & Aperture and ambiguity must be assessed together. Similarity is not CRB, and CRB is not the actual MSE of a particular estimator.\\
+What does the prototype establish? & S7 provides mechanical-MA communication power measurements. Scanned power variation is not net throughput gain or hardware validation of sensing and ISAC.\\
+How does S9 share communication and sensing? & The array layout is shared, with separate time or frequency resources. Statistical CSI supports placement over a slower timescale.\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\end{document}
