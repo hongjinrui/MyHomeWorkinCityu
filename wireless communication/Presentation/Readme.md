@@ -3,7 +3,7 @@
 ## English LaTeX Beamer presentation
 
 **Movable Antennas: Communication, Channel Acquisition, and ISAC** follows the
-current v3 outline: nine main slides for a ten-minute talk, plus three appendix
+current v3 outline: nine main slides for a ten-minute talk, plus two reference
 slides. Slides, figure labels, and presenter notes are in English.
 
 - [Presentation PDF](MA_Survey_Beamer.pdf)

@@ -2,8 +2,8 @@ Movable Antennas: Communication, Channel Acquisition, and ISAC
 ============================================================
 
 English academic Beamer presentation for EE6603. The nine main slides follow
-Survey_Outline_v3_zh.tex and share its ten-minute allocation. Three appendix
-slides contain references and answers to likely questions. English presenter
+Survey_Outline_v3_zh.tex and share its ten-minute allocation. Two reference
+slides follow the main talk. English presenter
 notes are embedded in the main source with \note{...}.
 
 Build
@@ -40,17 +40,21 @@ Timing
 8  8:10-9:15   Jinrui Hong     Integrated sensing and communication
 9  9:15-10:00  Jinrui Hong     Summary
 
-Transitions and pauses are included. The appendix is outside the main talk.
+Transitions and pauses are included. Timing and speaker assignments appear
+only in these instructions and presenter notes, not on the projected slides.
+The two reference slides are outside the main talk.
 
 Figures
 -------
-TikZ diagrams and equations can be edited in MA_Survey_Beamer.tex. The four
+TikZ diagrams and equations can be edited in MA_Survey_Beamer.tex. The five
 PDF plots can be regenerated with python3 generate_figures.py or make figures.
 Regeneration needs Python 3, NumPy, and Matplotlib; DejaVu Sans is bundled
 with Matplotlib. No CJK fonts, fontconfig, network, or image model are needed.
 
 The channel plots use a static, ideal, narrowband, far-field three-path model.
 The acquisition plot shows seven noiseless measurements and no reconstruction.
+The MIMO plot compares mode powers for a specified ideal 2-by-2 channel at
+two receive spacings; both channels have rank two and equal total energy.
 The sensing plot compares six-element steering-vector similarities, not CRB
 or estimator MSE. The tradeoff curve is qualitative and has no numerical data.
 Assumptions and interpretation are stated in the slides and presenter notes.
