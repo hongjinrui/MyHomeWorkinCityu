@@ -1,12 +1,14 @@
 # Wireless Communication Presentation
 
-## Expanded English LaTeX Beamer research survey
+## English LaTeX Beamer research survey — ten-minute version
 
 **Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC** is an
-expanded research survey: a dedicated title page, field-wide research map,
-MA models/architectures, domain-specific questions and method comparisons,
-representative studies, synthesis, and references. It extends beyond the
-previous nine-slide outline.
+research survey with **13 main slides and four reference slides**. A title page
+and research map introduce the connection between communication, channel
+acquisition/control, and sensing/ISAC. Each domain links its research questions
+to method families and representative studies, with supporting equations and
+figures. The ten-minute notes focus on these connections and the main method
+choices rather than individual algorithm derivations.
 
 - [Presentation PDF](MA_Survey_Beamer.pdf)
 - [LaTeX source](latex_ma_survey/MA_Survey_Beamer.tex)
@@ -15,10 +17,16 @@ previous nine-slide outline.
 - [PDF with presenter notes](latex_ma_survey/MA_Survey_Notes.pdf)
 - [Slide preview](latex_ma_survey/Preview.png)
 - [Verified literature and method map](latex_ma_survey/references.json)
+- [Private speaking plan and slide budgets](latex_ma_survey/talk_plan.json)
 
 Slides, figure labels, and notes are in English. Compile with **XeLaTeX**;
 for Overleaf, upload the complete `latex_ma_survey/` directory, including
 `figures/`. Standard Latin Modern fonts are used.
+
+All three presenters use identical styling. Jinrui Hong opens the talk;
+technical speaking time is planned at three minutes per person, with one
+additional minute for the opening. These assignments appear only in the notes
+and private speaking plan. Research areas use a consistent category color.
 
 ## CityUHK 学术 PPT 模板（24 页）
 
@@ -30,7 +38,7 @@ for Overleaf, upload the complete `latex_ma_survey/` directory, including
 
 **Movable Antennas: Communication, Channel Acquisition, and ISAC**，10分钟综述。
 
-## 展示框架
+## 早期展示框架（历史资料）
 
 - [PDF](Survey_Outline_v3_zh.pdf)
 - [LaTeX源文件](Survey_Outline_v3_zh.tex)
@@ -51,4 +59,4 @@ for Overleaf, upload the complete `latex_ma_survey/` directory, including
 - [参考文献与备课资料](Survey_Sources_and_Notes.md)。
 - [原proposal](proposal_V3.pdf)。
 
-v3为早期展示框架；当前英文综述已按研究问题和方法扩展，见上方LaTeX章节。v2逐字稿保留供对照。
+v3为早期展示框架，其中的时间分配已由当前英文版的讲者备注和 speaking plan 替代。当前版本在全面综述与10分钟讲述之间做了整合，见上方LaTeX章节。v2逐字稿保留供对照。

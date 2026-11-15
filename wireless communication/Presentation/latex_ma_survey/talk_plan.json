@@ -1,0 +1,133 @@
+{
+  "target_seconds": 600,
+  "main_slides": 13,
+  "reference_slides": 4,
+  "opening_presenter": "Jinrui Hong",
+  "presenter_visual_policy": "All names share one font, size, color, and weight. Research directions use the same category color; no domain-to-presenter color mapping.",
+  "speaking_seconds": {
+    "Jinrui Hong": 240,
+    "Peide Li": 180,
+    "Zhanwen Zhang": 180
+  },
+  "technical_seconds_each": 180,
+  "opening_seconds": 60,
+  "slides": [
+    {
+      "slide": 1,
+      "presenter": "Jinrui Hong",
+      "seconds": 15,
+      "start_seconds": 0,
+      "end_seconds": 15,
+      "main_point": "Introduce the team and the survey purpose.",
+      "speaker_note_words": 29
+    },
+    {
+      "slide": 2,
+      "presenter": "Jinrui Hong",
+      "seconds": 25,
+      "start_seconds": 15,
+      "end_seconds": 40,
+      "main_point": "Use one research map to connect tasks, information, and method families.",
+      "speaker_note_words": 56
+    },
+    {
+      "slide": 3,
+      "presenter": "Jinrui Hong",
+      "seconds": 20,
+      "start_seconds": 40,
+      "end_seconds": 60,
+      "main_point": "Explain controllable position and spatial channel variation without a derivation.",
+      "speaker_note_words": 44
+    },
+    {
+      "slide": 4,
+      "presenter": "Peide Li",
+      "seconds": 50,
+      "start_seconds": 60,
+      "end_seconds": 110,
+      "main_point": "Compare communication goals before discussing algorithms.",
+      "speaker_note_words": 70
+    },
+    {
+      "slide": 5,
+      "presenter": "Peide Li",
+      "seconds": 90,
+      "start_seconds": 110,
+      "end_seconds": 200,
+      "main_point": "Explain joint geometry/signaling and the main solution classes.",
+      "speaker_note_words": 112
+    },
+    {
+      "slide": 6,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 45,
+      "start_seconds": 200,
+      "end_seconds": 245,
+      "main_point": "Distinguish instantaneous, statistical, and task-oriented information.",
+      "speaker_note_words": 83
+    },
+    {
+      "slide": 7,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 75,
+      "start_seconds": 245,
+      "end_seconds": 320,
+      "main_point": "Group acquisition into structural recovery, prediction, and task-oriented design.",
+      "speaker_note_words": 120
+    },
+    {
+      "slide": 8,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 30,
+      "start_seconds": 320,
+      "end_seconds": 350,
+      "main_point": "Connect a commanded layout to measured RF performance and cost.",
+      "speaker_note_words": 55
+    },
+    {
+      "slide": 9,
+      "presenter": "Jinrui Hong",
+      "seconds": 65,
+      "start_seconds": 350,
+      "end_seconds": 415,
+      "main_point": "Explain local precision versus global ambiguity, then name the design questions.",
+      "speaker_note_words": 98
+    },
+    {
+      "slide": 10,
+      "presenter": "Jinrui Hong",
+      "seconds": 65,
+      "start_seconds": 415,
+      "end_seconds": 480,
+      "main_point": "State the joint objective and distinguish geometry sharing from signal sharing.",
+      "speaker_note_words": 105
+    },
+    {
+      "slide": 11,
+      "presenter": "Jinrui Hong",
+      "seconds": 50,
+      "start_seconds": 480,
+      "end_seconds": 530,
+      "main_point": "Contrast representative system models rather than deriving three solvers.",
+      "speaker_note_words": 84
+    },
+    {
+      "slide": 12,
+      "presenter": "Peide Li",
+      "seconds": 40,
+      "start_seconds": 530,
+      "end_seconds": 570,
+      "main_point": "Choose methods by available information and implementation assumptions.",
+      "speaker_note_words": 57
+    },
+    {
+      "slide": 13,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 30,
+      "start_seconds": 570,
+      "end_seconds": 600,
+      "main_point": "Close the loop from geometry to information to useful system performance.",
+      "speaker_note_words": 56
+    }
+  ]
+}
