@@ -30,14 +30,30 @@
         "III-A",
         "III-C",
         "III-F",
-        "Table V"
+        "Table V",
+        "IV-C",
+        "Fig. 27"
       ],
       "questions": "How do communication objectives and CSI conditions determine geometry optimization?",
       "methods": "Closed-form special cases; grids; gradient/AO/SCA; population search; learning. Near-field, imperfect CSI and movement cost are cross-cutting limitations.",
       "assumptions": "Method-specific models and guarantees; generic taxonomy does not establish one method's universal superiority.",
       "sections": "IV-A model-based; IV-B model-free; IV-D task-oriented and future directions; V prototypes",
       "scope": "Review taxonomy, not universal ranking or an assumption-free estimator.",
-      "arxiv": "2502.17905v1"
+      "arxiv": "2502.17905v1",
+      "figure_27_conditions": {
+        "system": "SISO; fixed-position transmit antenna and one receive MA on a 1D segment of length A",
+        "measurements_each_method": 50,
+        "snr_db": 20,
+        "path_counts": "Lt=Lr=2",
+        "rician_parameter": "kappa=1",
+        "horizontal_axis": "Normalized region size A/lambda",
+        "vertical_axis": "Channel-reconstruction NMSE; lower is better",
+        "compared_methods": [
+          "Model-based compressed sensing with successive field-response-information estimation",
+          "Model-free nearest measured position assignment",
+          "Model-free Bayesian linear regression"
+        ]
+      }
     },
     {
       "id": "S2",
@@ -340,7 +356,15 @@
       "url": "https://arxiv.org/abs/2408.08588v1",
       "scope": "Feedback-controlled hardware; measure after reaching commanded positions. 3.5GHz 1D horizontal scans at0.01lambda;27.5GHz 2D square scans at0.05lambda. Received-power spatial variation is not overhead-adjusted throughput gain.",
       "id": "S7",
-      "arxiv": "2408.08588v1"
+      "arxiv": "2408.08588v1",
+      "section_figures": [
+        "Fig. 4: control",
+        "Fig. 5: prototype",
+        "Fig. 13(a): simulation",
+        "Fig. 13(b): measured TX1 scan"
+      ],
+      "within_scan_power_span_db": 23.5315,
+      "span_scope": "27.5 GHz TX1 scan range; not an optimization or throughput gain."
     },
     {
       "label": "S8",
@@ -515,6 +539,44 @@
       ],
       "id": "I15",
       "year": 2025
+    },
+    {
+      "title": "Throughput Maximization for Movable Antenna Systems with Movement Delay Consideration",
+      "authors": [
+        "Honghao Wang",
+        "Qingqing Wu",
+        "Ying Gao",
+        "Wen Chen",
+        "Weidong Mei",
+        "Guojie Hu",
+        "Lexi Xu"
+      ],
+      "year": 2024,
+      "version": "2411.13785v1",
+      "url": "https://arxiv.org/abs/2411.13785v1",
+      "system": "Multiuser MISO downlink; fixed-position BS array, one MA per user on a1D movement segment.",
+      "protocol": "No information transmission during antenna movement. A transmission block T contains movement duration t1 followed by information duration t2=T-t1.",
+      "equations": {
+        "movement_delay": "t1=max_k |x_k-x_k^0|/v_k",
+        "block_throughput": "C_k=(T-t1) log2(1+gamma_k), in bits/Hz per block",
+        "normalized_average_rate": "C_k/T=(1-t1/T) log2(1+gamma_k), in bits/s/Hz, if T is in seconds"
+      },
+      "cautions": [
+        "The move-then-transmit protocol is this paper's explicit model, not a universal requirement of all MA systems.",
+        "The common movement phase is determined by the slowest user arrival, since users move concurrently.",
+        "Use SINR for multiuser operation. SNR is the single-user specialization.",
+        "The paper's objective is minimum per-user block throughput; a divided-by-T equation must be labeled as average rate rather than copied as its original throughput equation.",
+        "Do not attribute actuator-energy optimization to this throughput objective; the paper explicitly accounts for movement delay."
+      ],
+      "id": "A17",
+      "arxiv": "2411.13785v1",
+      "verified_sections": [
+        "II",
+        "Fig. 1",
+        "Eqs. (5)-(6)"
+      ],
+      "questions": "How should user positions and BS beamforming maximize minimum block throughput after accounting for movement delay?",
+      "scope": "Fixed BS array and one MA per user; shared movement phase followed by information transmission. Model-specific delay tradeoff, not actuator-energy optimization."
     }
   ]
 }

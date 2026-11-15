@@ -8,10 +8,15 @@ and research map introduce the connection between communication, channel
 acquisition/control, and sensing/ISAC. Each domain links its research questions
 to method families and representative studies, with supporting equations and
 figures. The ten-minute notes focus on these connections and the main method
-choices rather than individual algorithm derivations. Three illustrated method
-explanations follow the communication, acquisition, and ISAC method overviews:
-local lower bounds within AO/SCA (P6), sparse path recovery (P9), and joint
-geometry/beamforming with self-interference in full-duplex ISAC (P14).
+choices rather than individual algorithm derivations. Illustrated method
+explanations cover local lower bounds within AO/SCA (P6) and joint geometry and
+beamforming with self-interference in full-duplex ISAC (P14).
+
+Zhanwen Zhang's section (P7–10) uses the content and figures from his supplied
+presentation: model-based versus model-free channel acquisition, the original
+NMSE comparison, prototype measurements, arrival feedback, and movement delay.
+The first source slide is split across two pages to keep the figures readable;
+the source script is incorporated into English presenter notes.
 
 - [Presentation PDF](MA_Survey_Beamer.pdf)
 - [LaTeX source](latex_ma_survey/MA_Survey_Beamer.tex)

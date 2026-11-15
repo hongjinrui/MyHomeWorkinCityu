@@ -316,165 +316,143 @@ After the position updates, optimize covariance by water-filling; repeat the geo
 
 
 % Spatial channel acquisition: problem, method families, implementation.
-\begin{frame}[t]{Spatial CSI: What Information Does the System Need?}
-\framesubtitle{Choose what to learn before deciding how much to measure}
+% Zhanwen Zhang's acquisition content, restyled from the uploaded contribution.
+\begin{frame}[t]{How Do We Know Where to Move?}
+\framesubtitle{Infer promising positions from selected channel measurements}
+\dense
+\textbf{The information gap:} measuring a few positions does not directly reveal the channels between them. Exhaustive scanning costs time.
+\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}
+\begin{minipage}[t]{.425\linewidth}
+\vspace{0pt}\raggedright
+\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{figures/zhang_measurement_positions.png}\par
+\minor{Edge sampling [S6]: blue points mark chosen pilot locations.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.545\linewidth}
+\vspace{0pt}\raggedright
+\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{figures/zhang_simulated_power.png}\par
+\minor{Independent simulation [S7]: channel power varies across a region.}
+\end{minipage}
+\par\vspace{2mm}
+\minor{Different studies; the power map omits complex channel phase.}
+\column{.40\textwidth}
+\lead{Model-based reconstruction}\par
+Estimate dominant path directions and complex gains, then synthesize channels at candidate positions. Accuracy depends on the propagation model [S6].
+\par\vspace{3mm}
+\lead{Model-free prediction}\par
+Use relationships between observed and unobserved channels, such as nearby-sample similarity or Bayesian regression. Widely spaced samples can miss spatial changes [S1].
+\end{columns}
+\sources{\refid{S6}{2312.06969v1} Xiao et al., Fig. 3(b), edge sampling.\quad \refid{S7}{2408.08588v1} Dong et al., Fig. 13(a), simulation.\quad \refid{S1}{2502.17905v1} Zhu et al., Sec. IV-A/B.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Explain how selected pilot measurements support model-based reconstruction or model-free prediction.\par\medskip Thank you, Peide. Better positions help only if we can identify them. The blue points show selected measurement locations; the separate power map shows why unsampled positions matter. Both approaches begin with pilot measurements. Model-based reconstruction estimates path directions and complex gains, then evaluates the model elsewhere. Its accuracy depends on the propagation model. Model-free prediction uses relationships between measured and unmeasured channels, such as nearby-channel similarity or Bayesian regression. Widely spaced samples can miss spatial changes.}
+\end{frame}
+
+\begin{frame}[t]{Channel Acquisition Accuracy and Region Size}
+\framesubtitle{A fixed measurement budget produces different tradeoffs for model-based and model-free methods}
+\dense
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}
+\includegraphics[width=\linewidth,height=61mm,keepaspectratio]{figures/zhang_nmse_comparison.png}\par
+\minor{Original simulation [S1, Fig. 27]. Lower normalized mean-square error (NMSE) means more accurate channel estimates.}
+\column{.40\textwidth}
+\lead{Matched measurement budget}\par
+\textbf{50 channel measurements per method}; 20 dB SNR; fixed Tx and one-dimensional movable Rx region.
+\par\vspace{2mm}
+\lead{Methods compared}\par
+\textcolor[HTML]{0072BD}{$\square$}\; Model-based compressed sensing.\par
+\textcolor[HTML]{D95319}{$\ast$}\; Nearest measured channel.\par
+\textcolor[HTML]{EDB120}{$\circ$}\; Bayesian linear regression.
+\par\vspace{2mm}
+\lead{What the curves show}\par
+In this setup, model-free prediction has lower error in small regions. As the region grows, the same samples become less dense and the path-model method performs better.
+\end{columns}
+\sources{\refid{S1}{2502.17905v1} Zhu et al., Sec. IV-C and Fig. 27. The crossover is specific to these channel, sampling, and SNR conditions.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Interpret the 50-measurement NMSE comparison under its stated one-dimensional setup.\par\medskip Here, lower NMSE means better channel reconstruction. This one-dimensional comparison gives every method fifty measurements at twenty-decibel SNR. The measurement-based methods perform better in small regions. As the region grows, the same observations become less dense, while the path model resolves directions more accurately. The model-based method then performs better in this setup. This is a conditional comparison, rather than a universal ranking. These estimates let us compare candidate positions; hardware must then execute the selected move.}
+\end{frame}
+
+
+% Zhang's supplied prototype evidence, restyled in the shared Beamer theme.
+\begin{frame}[t]{Prototype and Measured Spatial Variation}
+\framesubtitle{Dong et al. [S7]: motorized receive-antenna positioning and a 27.5-GHz TX1 scan}
 \dense
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
-\includegraphics[width=\linewidth,height=28mm,keepaspectratio]{figures/acquisition.pdf}\par
-\minor{Synthetic three-path power response and seven observations. No reconstruction is plotted; complex CSI also includes phase.}
-\[
- \mathbf y_{\mathcal S}=\sqrt P\,\mathbf h_{\mathcal S}+\mathbf e,
- \qquad \mathcal S=\{\mathbf r_1,\ldots,\mathbf r_M\}.
-\]
-\minor{Measurements cover a selected set $\mathcal S$. The system needs information about configurations it has not yet used.}
-\column{.47\textwidth}
-\lead{Three information targets}
-\begin{itemize}\setlength\itemsep{3pt}
- \item \textbf{Instantaneous CSI:} complex channels at candidate layouts for current transmission.
- \item \textbf{Statistical CSI:} average power or correlation for slower geometry updates.
- \item \textbf{Task information:} enough evidence to select positions and transmission strategies.
-\end{itemize}
-\par\vspace{2mm}
-\lead{The main research questions}
-\begin{itemize}\setlength\itemsep{3pt}
- \item Which pilot locations, waveforms, and feedback bits are most informative?
- \item How accurate must the prediction be, and how long will it remain useful?
-\end{itemize}
+\lead{An antenna mounted on motorized rails}\par
+\vspace{1mm}
+\centering
+\includegraphics[width=\linewidth,height=48mm,keepaspectratio]{figures/zhang_prototype_photo.png}\par
+\raggedright
+\minor{Measurement-hall prototype [S7, Fig. 5]. The receive antenna is positioned by the slide-track system.}
+\column{.49\textwidth}
+\lead{Measured power depends strongly on position}\par
+\vspace{1mm}
+\centering
+\includegraphics[width=\linewidth,height=48mm,keepaspectratio]{figures/zhang_measured_power_27p5ghz.png}\par
+\raggedright
+\minor{Measured received power in dBm [S7, Fig. 13(b)]. The max--min range in this scan is about \textbf{23.5 dB}.}
 \end{columns}
-\sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial, Sec. IV.\quad \refid{S2}{2602.17977v1} Ma et al., survey.\quad \refid{A12}{2509.10487v1} Ruizhi Zhang et al., 2025.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 35 seconds}\par \textbf{Main point:} Distinguish instantaneous, statistical, and task-oriented spatial information.\par\medskip A fixed configuration needs its current channel; an MA system must also compare alternatives. Useful information can be instantaneous complex CSI, slower statistics, or enough evidence for a good decision. The figure separates a spatial response from a few observed power samples. Practical complex CSI also includes phase. The key questions are what to measure, how much information is enough, and whether it remains valid after movement.}
-\end{frame}
-
-\begin{frame}[t]{Channel Acquisition: Method Families}
-\framesubtitle{Methods differ in their prior information, output, and operating assumptions}
-\dense
-\begin{tikzpicture}[node distance=8mm]
- \node[stage,minimum width=49mm,minimum height=9mm,font=\fontsize{9}{11}\selectfont] (s) {Spatial pilot samples\\and prior information};
- \node[stage,minimum width=49mm,minimum height=9mm,font=\fontsize{9}{11}\selectfont,right=of s] (m) {Structural, statistical,\\or learned inference};
- \node[stage,minimum width=49mm,minimum height=9mm,font=\fontsize{9}{11}\selectfont,right=of m] (o) {Channel map, statistics,\\or a position decision};
- \draw[arr] (s)--(m);\draw[arr] (m)--(o);
-\end{tikzpicture}\par
 \par\vspace{2mm}
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{61mm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Method family} & \textbf{What the method exploits} & \textbf{Representative and scope}\\
-\midrule
-\textcolor{Teal}{\textbf{CS / tensor recovery}} & Recover path parameters from sparse dictionaries or pilot tensors. & Xiao [S6]; Ruoyu Zhang [A16]. Requires valid propagation structure and identifiable samples.\\[1mm]
-\textcolor{Teal}{\textbf{Bayesian prediction}} & Use a prior kernel for sampling and posterior prediction. & S-BAR [A15]: related FAS ports, with covariance priors.\\[1mm]
-\textcolor{Teal}{\textbf{Hybrid learning}} & Refine sparse reconstruction through learned denoising. & Feng et al. [A13]: multiuser wideband MA and trained channel structure.\\[1mm]
-\textcolor{Teal}{\textbf{Task-oriented design}} & Jointly learn pilots, feedback, positions, and precoders. & Ruizhi Zhang [A12]: finite feedback with candidate grids.\\[1mm]
-\textcolor{Teal}{\textbf{Statistical maps}} & Reconstruct average-power maps from covariance and sparsity. & Shao et al. [A14]: 6DMA position/rotation; statistical, not instantaneous CSI.\\
-\bottomrule
-\end{tabularx}
-\sources{\refid{S6}{2312.06969v1} Xiao et al.\quad \refid{A16}{2407.18773v2} Ruoyu Zhang et al.\quad \refid{A15}{2312.06551v5} Z. Zhang et al.\quad \refid{A13}{2602.07870v2} Feng et al.\quad \refid{A12}{2509.10487v1} Ruizhi Zhang et al.\quad \refid{A14}{2505.15947v1} Shao et al.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Group acquisition methods by their information and structural assumptions.\par\medskip These methods use different assumptions. Sparse and tensor recovery exploit propagation structure. Bayesian and hybrid learning methods use correlation or training data. Task-oriented learning designs the information for a placement or precoding decision. Statistical maps support slower geometry choices. Their outputs are therefore different, and a fair comparison includes both decision quality and acquisition cost. We will use sparse recovery to illustrate the mechanism.}
+\textbf{Execution accuracy:} reach the intended position to realize its predicted channel.
+\sources{\refid{S7}{2408.08588v1} Dong et al., Figs. 5 and 13(b). The 23.5-dB value is a within-scan power range.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Connect the physical prototype to the measured 27.5 GHz spatial power variation.\par\medskip Dong and colleagues built this prototype with a receiving antenna on motorized sliding rails. In this twenty-seven-point-five-gigahertz scan, the strongest and weakest measured positions differ by about twenty-three-point-five decibels. This is the spatial range in one experiment. Reaching the intended position accurately matters because stopping elsewhere may deliver a weaker signal.}
 \end{frame}
 
-% Intuition slide inserted after the acquisition method-family overview.
-\begin{frame}[t]{Compressed Sensing: Learn Paths, Then Predict the Channel}
-\framesubtitle{A few shared propagation paths generate channel values at many antenna positions}
-\dense
-\textbf{Core idea:} fit a small set of spatial phase patterns to complex pilot samples, then evaluate the same patterns at unmeasured positions.
-\par\vspace{1mm}
-\begin{tikzpicture}[x=1cm,y=.85cm]
- \useasboundingbox (0,0) rectangle (17.6,3.35);
- \node[anchor=north,font=\fontsize{9.5}{12}\selectfont\bfseries,text=Teal] at (2.55,3.32) {1. Sample selected positions};
- \node[anchor=north,font=\fontsize{9.5}{12}\selectfont\bfseries,text=Teal] at (8.65,3.32) {2. Recover a sparse path model};
- \node[anchor=north,font=\fontsize{9.5}{12}\selectfont\bfseries,text=Teal] at (14.9,3.32) {3. Predict other positions};
- % A one-dimensional receive region: filled points are sampled locations.
- \fill[Pale!65] (.25,.9) rectangle (4.95,1.65);
- \draw[Ink,line width=.6pt] (.25,1.27)--(4.95,1.27);
- \foreach \x in {.45,.95,1.45,1.95,2.45,2.95,3.45,3.95,4.45,4.95}
-   {\draw[Ink,fill=white,line width=.55pt] (\x,1.27) circle (1.35pt);}
- \foreach \x in {.45,1.45,1.95,3.45,4.95}
-   {\fill[Teal] (\x,1.27) circle (2.4pt);}
- \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (2.6,2.15) {Complex pilot observations};
- \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (2.6,.4) {Chosen locations $\mathcal S$};
- \draw[arr,line width=.8pt] (5.25,1.55)--(5.85,1.55);
- % Illustrative angular dictionary: sparse complex weights; bar heights are magnitudes.
- \draw[arr] (6.3,.95)--(11.0,.95);
- \draw[arr] (6.3,.95)--(6.3,2.45);
- \node[anchor=south,font=\fontsize{8.5}{10}\selectfont,text=Ink] at (6.3,2.45) {$|a_g|$};
- \foreach \x in {6.65,7.15,7.65,8.15,8.65,9.15,9.65,10.15,10.65}
-   {\draw[Ink,line width=.55pt] (\x,.9)--(\x,1.0);}
- \foreach \x/\h in {7.15/.8,8.65/1.25,10.15/.55}
-   {\fill[Teal] (\x-.075,.95) rectangle (\x+.075,.95+\h);}
- \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (8.65,.4) {Few active angular components};
- \draw[arr,line width=.8pt] (11.35,1.55)--(11.95,1.55);
- % Qualitative real and imaginary components, not a simulated recovery result.
- \draw[arr] (12.45,1.5)--(17.3,1.5);
- \draw[Teal,line width=.9pt,smooth,domain=0:4.5,samples=80]
-   plot ({12.55+\x},{1.5+.2*cos(50*\x)+.3125*cos(120*\x+60)+.1375*cos(210*\x-45)});
- \draw[Ink,dashed,line width=.75pt,smooth,domain=0:4.5,samples=80]
-   plot ({12.55+\x},{1.5+.2*sin(50*\x)+.3125*sin(120*\x+60)+.1375*sin(210*\x-45)});
- \node[font=\fontsize{8.5}{10}\selectfont,text=Teal] at (13.7,2.5) {Real part};
- \node[font=\fontsize{8.5}{10}\selectfont,text=Ink] at (16.0,2.5) {Imaginary part};
- \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (14.9,.4) {Candidate antenna position};
-\end{tikzpicture}\par
-\minor{Schematic 1D receive example; bars and curves show model structure, not reconstruction results.}
-\[
- \mathbf y_{\mathcal S}=\boldsymbol{\Phi}_{\mathcal S}\mathbf a+\mathbf n
- \qquad\Longrightarrow\qquad
- \widehat h(\mathbf r)=\boldsymbol\phi(\mathbf r)^{\mathsf T}\widehat{\mathbf a}.
-\]
-\minor{$\mathbf a$: sparse complex path weights on an angular grid; $\boldsymbol{\Phi}_{\mathcal S}$: phase patterns at sampled locations; $\boldsymbol\phi(\mathbf r)$: those patterns at a new position; $\mathbf n$: noise.}
-\par\vspace{1mm}
-\lead{Requirements:} informative pilot locations, stable sparse propagation, and a valid angular dictionary.
-\sources{\refid{S6}{2312.06969v1} Xiao et al., compressed-sensing channel estimation. Simplified explanatory model; noise and angular-grid mismatch affect recovery.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Explain why a few path parameters can predict channels at unmeasured positions.\par\medskip The key is that channel values across the movement region share the same propagation paths. We first collect complex pilot samples at selected positions. Each candidate path direction contributes a known spatial phase pattern, and only a few such patterns have significant complex weights. Compressed sensing estimates those weights. Evaluating the recovered patterns at a new position then predicts its channel. The diagram is schematic, not a recovery experiment. The saving comes from the shared path structure; the quality still depends on informative sampling, channel stability, and how well the dictionary matches the propagation.}
-\end{frame}
-
-
-\begin{frame}[t]{Implementation: Reliable Position Control Has a Cost}
-\framesubtitle{An optimized geometry must become a timely, repeatable RF configuration}
+% Control path and transmission protocol adapted as editable diagrams.
+\begin{frame}[t]{Position Feedback and the Time Cost of Movement}
+\framesubtitle{Measure after arrival; account for movement time when evaluating a selected position}
 \dense
 \begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}
-\lead{Measured communication evidence [S7]}
-\par
-Dong et al. demonstrate feedback-controlled mechanical MA power measurements at \textbf{3.5 and 27.5 GHz}.
-\par\vspace{2mm}
+\column{.49\textwidth}
+\lead{Position feedback [S7]}\par
+\vspace{1mm}
+\begin{tikzpicture}[x=.95cm,y=.9cm]
+ \useasboundingbox (-.85,-.1) rectangle (7.8,4.15);
+ \node[draw=Ink,minimum width=25mm,minimum height=11mm,align=center,
+       font=\fontsize{9}{11}\selectfont,text=Ink] (hc) at (1.9,3) {Host computer\\(HC)};
+ \node[draw=Ink,minimum width=29mm,minimum height=11mm,align=center,
+       font=\fontsize{9}{11}\selectfont,text=Ink] (rail) at (6.15,3) {Motorized rail\\+ receive antenna};
+ \node[draw=Ink,minimum width=25mm,minimum height=11mm,align=center,
+       font=\fontsize{9}{11}\selectfont,text=Ink] (usrp) at (1.9,.65) {USRP\\RF measurement};
+ \draw[arr] ([yshift=2mm]hc.east)--([yshift=2mm]rail.west);
+ \draw[arr,Teal] ([yshift=-2mm]rail.west)--([yshift=-2mm]hc.east);
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink] at (4.0,3.82) {1. Move command};
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Teal] at (4.0,2.15) {2. Arrival feedback};
+ \draw[arr] ([xshift=-4.5mm]hc.south)--([xshift=-4.5mm]usrp.north);
+ \draw[arr,Teal] ([xshift=4.5mm]usrp.north)--([xshift=4.5mm]hc.south);
+ \node[anchor=east,font=\fontsize{8.5}{11}\selectfont,text=Ink,align=right]
+       at (1.2,1.75) {3. Trigger\\measurement};
+ \node[anchor=west,font=\fontsize{8.5}{11}\selectfont,text=Teal]
+       at (2.65,1.65) {IQ data};
+\end{tikzpicture}\par
+\minor{The HC waits for arrival feedback before triggering a measurement, linking each RF sample to its realized position.}
+\column{.49\textwidth}
+\lead{Move, then transmit [A17]}\par
+\vspace{1mm}
 \begin{tikzpicture}[x=1cm,y=.85cm]
- \useasboundingbox (0,0) rectangle (7.7,2.6);
- \draw[Ink,line width=1.5pt] (.25,.65)--(6.8,.65);
- \draw[Ink,line width=.6pt] (.25,.43)--(6.8,.43);
- \draw[fill=Pale,draw=Ink] (2.5,.43) rectangle (3.5,1.02);
- \draw[Ink,line width=1pt] (3,1.02)--(3,2.1);
- \draw[Ink] (3,1.78)--(2.6,2.12);\draw[Ink] (3,1.78)--(3.4,2.12);
- \draw[<->,Teal] (.65,1.32)--(2.3,1.32);
- \node[font=\fontsize{8.5}{10}\selectfont,text=Ink] at (1.45,1.68) {Position command};
- \node[font=\fontsize{8.5}{10}\selectfont,align=left,anchor=west] at (4.1,1.7) {Antenna + carriage\\Actual $\mathbf r+\delta\mathbf r$};
- \node[font=\fontsize{8.5}{10}\selectfont] at (3.5,.05) {Feedback-controlled positioning stage};
+ \useasboundingbox (0,0) rectangle (8.5,2.65);
+ \draw[Ink,line width=.6pt,fill=Teal!12] (.1,1.05) rectangle (2.35,1.95);
+ \draw[Ink,line width=.6pt] (2.35,1.05) rectangle (8.3,1.95);
+ \node[font=\fontsize{9}{11}\selectfont,text=Ink,align=center] at (1.225,1.5)
+       {Movement\\$t_{\rm move}$};
+ \node[font=\fontsize{9}{11}\selectfont,text=Ink,align=center] at (5.325,1.5)
+       {Information transmission\\$T-t_{\rm move}$};
+ \draw[<->,Ink,line width=.6pt] (.1,2.32)--(8.3,2.32);
+ \node[font=\fontsize{9}{11}\selectfont,text=Ink,fill=white,inner sep=1pt] at (4.2,2.32) {Block duration $T$};
+ \draw[arr] (.1,.75)--(8.3,.75);
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink] at (4.2,.35) {Wang et al.'s two-phase protocol};
 \end{tikzpicture}\par
-\minor{Functional schematic. In S7, power is measured after the commanded position is reached.}
-\par\vspace{2mm}
-\textbf{Evidence boundary:} spatial power variation validates the physical mechanism; it is not an overhead-adjusted throughput measurement.
-\column{.48\textwidth}
-\lead{The control loop}
-\par\vspace{1mm}
-\begin{tikzpicture}[node distance=6mm and 8mm]
- \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont] (m) {Acquire CSI\\and position};
- \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont,right=of m] (s) {Select target\\configuration};
- \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont,below=of s] (a) {Actuate\\and settle};
- \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont,below=of m] (v) {Verify RF\\response};
- \draw[arr] (m)--(s);\draw[arr] (s)--(a);\draw[arr] (a)--(v);\draw[arr] (v)--(m);
-\end{tikzpicture}\par
-\par\vspace{1mm}
 \[
- T_{\rm over}=T_{\rm acq}+T_{\rm move}+T_{\rm settle}.
+ \frac{C_k}{T}=\left(1-\frac{t_{\rm move}}{T}\right)
+       \log_2(1+\gamma_k).
 \]
-\begin{itemize}\setlength\itemsep{3pt}
- \item \textbf{Accuracy:} positioning errors perturb the predicted RF channel, especially at short wavelengths.
- \item \textbf{Timeliness:} CSI can age before motion is complete.
- \item \textbf{Net benefit:} evaluate useful rate and energy after acquisition and control costs.
-\end{itemize}
+\minor{$\gamma_k$: post-move SINR; $C_k/T$: average rate (bit/s/Hz). Fixed BS array; users move concurrently, so $t_{\rm move}$ is the last arrival time.}
 \end{columns}
-\sources{\refid{S7}{2408.08588v1} Dong et al., Prototyping and Experimental Results, 2024.\quad \refid{S1}{2502.17905v1} Zhu et al., tutorial, Sec. V.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Connect a commanded layout to measured RF performance and operating cost.\par\medskip Implementation closes the loop: acquire information, select a layout, move, and verify the RF response. The cited prototype measured position-dependent power at two bands. Accuracy, information aging, training overhead, and motion cost determine whether the optimized configuration delivers a useful operating benefit.}
+\par\vspace{2mm}
+\textbf{Movement-aware selection:} compare post-move SINR with the time left for data. A nearer position can deliver more bits in a short block. Motion also consumes actuator energy; the displayed model quantifies delay.
+\sources{\refid{S7}{2408.08588v1} Dong et al., Fig. 4 and Sec. III-C.\quad\refid{A17}{2411.13785v1} Wang et al., Fig. 1 and Eqs. (5)--(6).\quad\refid{S1}{2502.17905v1} Sec. III-F.3. Diagrams adapted to show control and timing.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 35 seconds}\par \textbf{Main point:} Explain arrival feedback, measurement triggering, and the movement-versus-transmission tradeoff.\par\medskip The controller commands a move, waits for arrival feedback, and then triggers measurement. This associates each RF observation with its actual position. Movement costs time and actuator energy; Wang's model accounts for delay. It moves the user antennas first, then sends data; the last arrival sets the movement phase. A distant, stronger channel can leave too little data time, so a nearer position can be better for a short block. Jinrui will now discuss sensing.}
 \end{frame}
+
 
 % Three-slide sensing/ISAC section for a balanced ten-minute survey.
 \begin{frame}[t]{Sensing: Precision, Ambiguity, and Geometry Design}
@@ -706,6 +684,7 @@ Which feasible geometry is useful for the task, can be learned with affordable i
 [A13] & K. Feng et al. \textit{Deep learning based Channel Estimation and Beamforming in Movable Antenna Systems}. 2026. \href{https://arxiv.org/abs/2602.07870v2}{arXiv:2602.07870v2}.\\[2mm]
 [A14] & X. Shao et al. \textit{Directional Sparsity Based Statistical Channel Estimation for 6D Movable Antenna Communications}. 2025. \href{https://arxiv.org/abs/2505.15947v1}{arXiv:2505.15947v1}.\\[2mm]
 [S7] & Z. Dong et al. \textit{Movable Antenna for Wireless Communications: Prototyping and Experimental Results}. 2024. \href{https://arxiv.org/abs/2408.08588v1}{arXiv:2408.08588v1}.\\[2mm]
+[A17] & H. Wang et al. \textit{Throughput Maximization for Movable Antenna Systems with Movement Delay Consideration}. 2024. \href{https://arxiv.org/abs/2411.13785v1}{arXiv:2411.13785v1}.\\[2mm]
 [S8] & W. Ma, L. Zhu, R. Zhang \textit{Movable Antenna Enhanced Wireless Sensing Via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2405.01215v1}{arXiv:2405.01215v1}.\\[2mm]
 \end{tabularx}
 \end{frame}

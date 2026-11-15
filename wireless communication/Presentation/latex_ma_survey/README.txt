@@ -45,21 +45,35 @@ Slide guide
 3       Position-dependent mechanism and a representative spatial channel model
 4-5     Communication: reliability, MIMO, multiuser QoS, wideband, solution classes
 6       Method intuition: a tractable local lower bound within AO/SCA
-7-8     Acquisition: information needs, recovery/prediction/task design, maps
-9       Method intuition: complex pilot samples to sparse paths to spatial CSI
-10      Implementation: prototypes, control loop, and operating costs
+7       Spatial acquisition: selected measurements and two inference approaches
+8       Original NMSE comparison: 50 measurements per method, 1D receive region
+9       Dong prototype and measured spatial power at 27.5 GHz
+10      Arrival feedback and the move-then-transmit delay tradeoff
 11-13   Sensing/ISAC: precision versus ambiguity, geometry questions, shared
         resources, joint objectives, and three representative method comparisons
 14      Method intuition: geometry and beamforming in full-duplex MA-ISAC
 15-16   Cross-domain method selection and synthesis
 17-20   Fixed primary-source references
 
-The method-intuition pages directly follow the former P5, P7, and P11. Each
-uses an editable conceptual diagram and a focused explanation, not a solver
-derivation. The SCA curve illustrates a tight lower bound, the acquisition
-diagram illustrates shared complex path structure, and the ISAC diagram shows
-both target echoes and direct transmitter-to-receiver leakage. These are
-explanatory schematics rather than numerical results from the cited studies.
+The communication and ISAC method-intuition pages use editable conceptual
+diagrams and focused explanations. The SCA curve illustrates a tight lower
+bound, and the ISAC diagram shows both target echoes and direct leakage.
+These are explanatory schematics, not numerical results from the cited studies.
+
+Zhanwen Zhang's replacement section
+---------------------------------
+Pages 7-10 adapt the content of his supplied wirless(1).pptx. Its first three
+slides contain presentation material; the fourth contains a Chinese speaking
+draft. The dense first source slide is split into acquisition concepts and the
+original NMSE comparison. The remaining topics are the hardware prototype and
+feedback/movement cost. The draft informs the English presenter notes.
+
+Five original sampling/data/photo images are included without pixel changes.
+The source control and movement diagrams are also retained as supporting
+assets; their key relationships are adapted into native, editable TikZ diagrams
+on page 10 to match the deck's typography and dark text. Figure provenance,
+source versions, conditions, and the supplied-file hash are recorded in
+research_maps/zhang_section_sources.json.
 
 Private speaking plan
 ---------------------
@@ -68,8 +82,8 @@ presenter; Hong also delivers the 60-second opening. The final method-selection
 and synthesis slides are shared between Li and Zhang. Presenter assignments,
 slide-level budgets, and main messages are recorded in talk_plan.json and in
 the notes, not on the projected slides. The complete spoken notes contain
-about 1,000 words, leaving time for figures, transitions, and pauses. Method
-overview notes signpost the choices; the three new pages explain mechanisms.
+about 1,000 words, leaving time for figures, transitions, and pauses. The
+replacement section keeps a 150-second budget plus the 30-second closing.
 
 Slides 1-3       Jinrui Hong       60 seconds (opening)
 Slides 4-6       Peide Li         140 seconds
@@ -96,12 +110,19 @@ recorded in generate_figures.py and figures/model_checks.json; slides state
 the relevant limitations of the figures they use. Numerical illustrations
 do not replace measured data.
 
-The three method-intuition diagrams are native TikZ inside the main TeX file;
-no additional graphics package, Python step, or external image is required.
+The SCA, ISAC, control, and movement-protocol diagrams are native TikZ inside
+the main TeX file. The supplied research images are in figures/zhang_*.png.
+They are required for compilation and are included in the source package.
+
+The acquisition comparison is the source's 1D SISO experiment: fixed Tx, one
+receive MA, 50 measurements per method, and SNR 20 dB. Its crossover is not a
+universal ranking. The simulated field and boundary sampling come from separate
+studies. The 23.5 dB measured power span is a scan range, not an optimization or
+throughput gain. Wang's move-then-transmit protocol is explicitly model-specific.
 
 Research provenance
 -------------------
-references.json records 22 course/research sources with fixed versions, author
+references.json records 23 course/research sources with fixed versions, author
 metadata, links, and verified modeling/method statements. Domain research maps
 are retained in research_maps/. The cited studies distinguish analysis,
 simulation, and hardware evidence, and distinguish MA/FAS architecture scopes.
