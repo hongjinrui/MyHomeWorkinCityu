@@ -2,13 +2,16 @@
 
 ## English LaTeX Beamer research survey — ten-minute version
 
-**Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC** is an
-research survey with **13 main slides and four reference slides**. A title page
+**Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC** is a
+research survey with **16 main slides and four reference slides**. A title page
 and research map introduce the connection between communication, channel
 acquisition/control, and sensing/ISAC. Each domain links its research questions
 to method families and representative studies, with supporting equations and
 figures. The ten-minute notes focus on these connections and the main method
-choices rather than individual algorithm derivations.
+choices rather than individual algorithm derivations. Three illustrated method
+explanations follow the communication, acquisition, and ISAC method overviews:
+local lower bounds within AO/SCA (P6), sparse path recovery (P9), and joint
+geometry/beamforming with self-interference in full-duplex ISAC (P14).
 
 - [Presentation PDF](MA_Survey_Beamer.pdf)
 - [LaTeX source](latex_ma_survey/MA_Survey_Beamer.tex)

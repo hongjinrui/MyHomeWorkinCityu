@@ -8,8 +8,8 @@ families and representative studies. Equations, diagrams, and comparisons stay
 on the slides as reference material; the notes select the main spoken argument
 instead of walking through every algorithm or derivation.
 
-The presentation contains 17 slides: 13 main slides, including the cover, and
-four reference slides. The interleaved presenter-notes PDF contains 30 pages.
+The presentation contains 20 slides: 16 main slides, including the cover, and
+four reference slides. The interleaved presenter-notes PDF contains 36 pages.
 English presenter notes are embedded with \note{...}; their target times sum
 to 600 seconds. This is a timing plan, not a claim of a completed rehearsal.
 No speaker names or time allocations appear in the projected footers. All three
@@ -44,12 +44,22 @@ Slide guide
 2       Research landscape: tasks, enabling information, and method families
 3       Position-dependent mechanism and a representative spatial channel model
 4-5     Communication: reliability, MIMO, multiuser QoS, wideband, solution classes
-6-8     Acquisition/control: information needs, recovery/prediction/task design,
-        statistical maps, prototypes, and implementation costs
-9-11    Sensing/ISAC: precision versus ambiguity, geometry questions, shared
+6       Method intuition: a tractable local lower bound within AO/SCA
+7-8     Acquisition: information needs, recovery/prediction/task design, maps
+9       Method intuition: complex pilot samples to sparse paths to spatial CSI
+10      Implementation: prototypes, control loop, and operating costs
+11-13   Sensing/ISAC: precision versus ambiguity, geometry questions, shared
         resources, joint objectives, and three representative method comparisons
-12-13   Cross-domain method selection and synthesis
-14-17   Fixed primary-source references
+14      Method intuition: geometry and beamforming in full-duplex MA-ISAC
+15-16   Cross-domain method selection and synthesis
+17-20   Fixed primary-source references
+
+The method-intuition pages directly follow the former P5, P7, and P11. Each
+uses an editable conceptual diagram and a focused explanation, not a solver
+derivation. The SCA curve illustrates a tight lower bound, the acquisition
+diagram illustrates shared complex path structure, and the ISAC diagram shows
+both target echoes and direct transmitter-to-receiver leakage. These are
+explanatory schematics rather than numerical results from the cited studies.
 
 Private speaking plan
 ---------------------
@@ -58,15 +68,16 @@ presenter; Hong also delivers the 60-second opening. The final method-selection
 and synthesis slides are shared between Li and Zhang. Presenter assignments,
 slide-level budgets, and main messages are recorded in talk_plan.json and in
 the notes, not on the projected slides. The complete spoken notes contain
-about 970 words, leaving time for figures, transitions, and pauses.
+about 1,000 words, leaving time for figures, transitions, and pauses. Method
+overview notes signpost the choices; the three new pages explain mechanisms.
 
 Slides 1-3       Jinrui Hong       60 seconds (opening)
-Slides 4-5       Peide Li         140 seconds
-Slides 6-8       Zhanwen Zhang    150 seconds
-Slides 9-11      Jinrui Hong      180 seconds
-Slide 12         Peide Li          40 seconds
-Slide 13         Zhanwen Zhang     30 seconds
-Slides 14-17     References       supporting material, outside the spoken budget
+Slides 4-6       Peide Li         140 seconds
+Slides 7-10      Zhanwen Zhang    150 seconds
+Slides 11-14     Jinrui Hong      180 seconds
+Slide 15         Peide Li          40 seconds
+Slide 16         Zhanwen Zhang     30 seconds
+Slides 17-20     References       supporting material, outside the spoken budget
 
 Figures and scientific scope
 ----------------------------
@@ -84,6 +95,9 @@ The tradeoff sketch is qualitative. Model definitions and numerical checks are
 recorded in generate_figures.py and figures/model_checks.json; slides state
 the relevant limitations of the figures they use. Numerical illustrations
 do not replace measured data.
+
+The three method-intuition diagrams are native TikZ inside the main TeX file;
+no additional graphics package, Python step, or external image is required.
 
 Research provenance
 -------------------

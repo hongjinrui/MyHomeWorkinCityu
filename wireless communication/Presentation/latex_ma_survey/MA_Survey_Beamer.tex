@@ -144,7 +144,7 @@
 \end{tabularx}
 
 \sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial, Secs. II--V.\qquad\refid{S2}{2602.17977v1} Ma et al., survey, Secs. II--V.}
-\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Use one research map to connect tasks, information, and method families.\par\medskip Movable antennas add controllable geometry. Communication research asks how that geometry improves links and networks. Channel acquisition asks what information is needed before choosing positions. Sensing and ISAC ask how geometry helps observation while meeting communication requirements. We will follow the same logic in each area: the research question, the method family, and its main assumptions.}
+\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Connect tasks, spatial information, and method families.\par\medskip Movable antennas add controllable geometry. Communication research asks how geometry improves links and networks. Channel acquisition asks what information is needed to choose positions. Sensing and ISAC ask how geometry helps observation while meeting communication requirements. In each area, we connect the research question, method family, and main assumptions.}
 \end{frame}
 
 % 1. Introduction: the course model and spatial phase control.
@@ -205,7 +205,7 @@ Position is optimized together with signaling; the movement region and physical 
 \end{columns}
 
 \sources{[C1] EE6603 Lecture 2, p.14.\quad \refid{S1}{2502.17905v1} Zhu et al., A Tutorial on Movable Antennas for Wireless Networks.}
-\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 20 seconds}\par \textbf{Main point:} Explain controllable position and spatial channel variation without a derivation.\par\medskip The key change is that the channel becomes a function of antenna position. Moving the receiver changes the relative phases of arriving paths. Geometry is therefore designed together with signaling, within a feasible region. Orientation, bandwidth, and propagation range determine which model is appropriate.}
+\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 20 seconds}\par \textbf{Main point:} Explain why controllable position changes a multipath channel.\par\medskip The key change is that the channel becomes a function of antenna position. Moving the receiver changes the relative phases of arriving paths. Geometry is designed together with signaling within a feasible region. Orientation, bandwidth, and propagation range determine the appropriate model.}
 \end{frame}
 
 
@@ -225,7 +225,7 @@ Position is optimized together with signaling; the movement region and physical 
 \bottomrule
 \end{tabularx}
 \sources{\refid{S3}{2210.05325v2} Zhu et al.\quad \refid{S4}{2210.05396v1} Ma et al.\quad \refid{S5}{2302.06978v2} Zhu et al.\quad \refid{S11}{2401.08974v1} Zhu et al.\quad \refid{C12}{2408.04951v2} Zeng et al.}
-\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 50 seconds}\par \textbf{Main point:} Compare communication goals before discussing algorithms.\par\medskip Communication is a collection of related objectives. A single link seeks reliability or received gain. MIMO needs useful, separable spatial modes. A multiuser system must control interference while meeting every user's quality target. A wideband system must choose one geometry for many subcarriers. These objectives lead to different joint variables and algorithms. The table is a map of those choices; it does not say that one algorithm solves every setting.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 40 seconds}\par \textbf{Main point:} Compare communication goals before choosing algorithms.\par\medskip Communication includes several objectives. A single link seeks reliability or received gain. MIMO needs separable spatial modes. A multiuser system controls interference while meeting each user's quality target. Wideband operation uses one geometry across many subcarriers. These goals create different joint variables and solution methods. The table maps the choices before we explain one representative mechanism.}
 \end{frame}
 
 \begin{frame}[t]{How Communication Designs Are Computed}
@@ -261,8 +261,59 @@ Zeroth-order (ZO) adaptive updates use measured-power differences without recons
 \par\vspace{0mm}
 \textbf{Wideband coupling [S11]:} the same physical layout serves all subcarriers. Optimize an aggregate band objective and allocate power across tones; a strong single tone does not determine the best layout.
 \sources{\refid{S4}{2210.05396v1} Ma et al., Sec. III.\quad \refid{S5}{2302.06978v2} Zhu et al., Sec. III.\quad \refid{S11}{2401.08974v1} Zhu et al., Sec. IV.\quad \refid{C12}{2408.04951v2} Zeng et al., Sec. IV.}
-\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 90 seconds}\par \textbf{Main point:} Explain joint geometry/signaling and the main solution classes.\par\medskip The capacity expression illustrates the coupling: positions change the channel matrix, while the transmit covariance controls signaling. A common method alternates between the two blocks. With geometry fixed, the radio-resource update is easier; with signaling fixed, gradients or convex approximations update positions. The result is generally local. Multiuser work can instead embed the receiver and power requirements into a position-dependent cost, then search several descent directions. When an explicit channel map is unavailable, zeroth-order methods use measured performance differences. That saves full channel reconstruction, but still requires measurements and motion. Finally, wideband operation couples all tones to the same physical layout. The method must match the actual system objective and information budget.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 50 seconds}\par \textbf{Main point:} Identify the coupling between geometry and signaling and the main solution classes.\par\medskip Positions change the channel matrix, while transmit covariance controls signaling. A common approach alternates their updates. Multiuser methods also account for the receiver and user requirements. When an explicit channel model is unavailable, zeroth-order methods use measured performance differences, which still cost measurements and movement. Wideband design must evaluate the aggregate band because all tones share one physical layout. The next slide explains the core model-based update.}
 \end{frame}
+
+% One-frame intuition insert after the communication solution overview.
+\begin{frame}[t]{Communication Intuition: Improve a Local Bound}
+\framesubtitle{Successive convex approximation (SCA) inside alternating optimization [S4]}
+\dense
+\textbf{Core idea:} replace the difficult position objective by an easier lower bound that touches the current design, improve that bound, and rebuild it.
+\par\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\begin{tikzpicture}[x=1.57cm,y=.89cm]
+ \useasboundingbox (0,-.85) rectangle (4.95,3.65);
+ \draw[arr] (.35,.1)--(4.65,.1);
+ \draw[arr] (.35,.1)--(.35,3.45);
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=south west] at (.42,3.35) {Objective, with signaling fixed};
+ \draw[Ink,line width=1pt,domain=.6:4.2,samples=130,smooth]
+  plot (\x,{2+1.25*(\x-1.5)-.65*(\x-1.5)^2+.13*(\x-1.5)^2*(1+sin(deg(3*\x)))});
+ \draw[Teal,line width=1pt,dashed,domain=.6:4.2,samples=100,smooth]
+  plot (\x,{2+1.25*(\x-1.5)-.65*(\x-1.5)^2});
+ \draw[Ink,dotted] (1.5,.1)--(1.5,2);
+ \draw[Ink,dotted] (2.462,.1)--(2.462,2.601);
+ \node[circle,fill=Ink,inner sep=1.7pt] at (1.5,2) {};
+ \node[circle,fill=Teal,inner sep=1.7pt] at (2.462,2.601) {};
+ \draw[arr,Teal] (1.58,1.85) to[bend right=12] (2.4,2.43);
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (1.5,-.03) {Current $p^k$};
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (2.78,-.03) {Next $p^{k+1}$};
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north east] at (4.62,-.03) {Position};
+ \draw[Ink,line width=1pt] (.55,-.65)--(.98,-.65);
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=west] at (1.05,-.65) {True objective $f$};
+ \draw[Teal,line width=1pt,dashed] (2.68,-.65)--(3.11,-.65);
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=west] at (3.18,-.65) {Local bound $q$};
+\end{tikzpicture}\par
+\minor{Conceptual 1D slice; illustrative curves, not data from [S4].}
+\column{.47\textwidth}
+\lead{1. Freeze the other variables}\par
+Fix covariance $\mathbf Q$ and the other antennas; optimize one position.
+\par\vspace{1mm}
+\lead{2. Solve an easier geometric step}\par
+Maximize a concave lower bound inside a convex inner approximation of spacing constraints.
+\par\vspace{1mm}
+\lead{3. Refit the signal to the new channel}\par
+After the position updates, optimize covariance by water-filling; repeat the geometry/signaling cycle.
+\end{columns}
+\par\vspace{1mm}
+\[
+ f(p^{k+1})\;\geq\;q(p^{k+1}\mid p^k)\;\geq\;q(p^k\mid p^k)=f(p^k).
+\]
+\minor{A valid tight bound and a feasible improving step ensure nondecrease. Initialization still affects the local solution.}
+\sources{\refid{S4}{2210.05396v1} Ma et al., Sec. III: alternating covariance/position design, objective lower bounds, and convexified spacing constraints.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 50 seconds}\par \textbf{Main point:} Explain how a tractable local surrogate guides an alternating geometry update.\par\medskip Think of the solid curve as capacity while signaling is temporarily fixed. Its geometry is difficult, so SCA builds the dashed curve underneath it, touching at the current position. Improving this simpler bound also improves the true objective, as the inequality shows. The position step respects an inner approximation of physical spacing constraints. After the geometry changes, the algorithm refits transmit covariance to the new channel and repeats. The picture explains a feasible local improvement; it does not establish that the final layout is globally best.}
+\end{frame}
+
 
 % Spatial channel acquisition: problem, method families, implementation.
 \begin{frame}[t]{Spatial CSI: What Information Does the System Need?}
@@ -292,7 +343,7 @@ Zeroth-order (ZO) adaptive updates use measured-power differences without recons
 \end{itemize}
 \end{columns}
 \sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial, Sec. IV.\quad \refid{S2}{2602.17977v1} Ma et al., survey.\quad \refid{A12}{2509.10487v1} Ruizhi Zhang et al., 2025.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Distinguish instantaneous, statistical, and task-oriented information.\par\medskip A fixed configuration needs its current channel; an MA system also needs information about alternatives. That information can be instantaneous complex CSI, slower channel statistics, or just enough evidence for a useful decision. The figure illustrates the gap between a spatial response and a few observations. The observations shown are power samples, while practical complex CSI also includes phase. The research questions are where to measure, how much information is enough, and whether it remains valid until the antenna reaches the chosen position.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 35 seconds}\par \textbf{Main point:} Distinguish instantaneous, statistical, and task-oriented spatial information.\par\medskip A fixed configuration needs its current channel; an MA system must also compare alternatives. Useful information can be instantaneous complex CSI, slower statistics, or enough evidence for a good decision. The figure separates a spatial response from a few observed power samples. Practical complex CSI also includes phase. The key questions are what to measure, how much information is enough, and whether it remains valid after movement.}
 \end{frame}
 
 \begin{frame}[t]{Channel Acquisition: Method Families}
@@ -319,8 +370,63 @@ Zeroth-order (ZO) adaptive updates use measured-power differences without recons
 \bottomrule
 \end{tabularx}
 \sources{\refid{S6}{2312.06969v1} Xiao et al.\quad \refid{A16}{2407.18773v2} Ruoyu Zhang et al.\quad \refid{A15}{2312.06551v5} Z. Zhang et al.\quad \refid{A13}{2602.07870v2} Feng et al.\quad \refid{A12}{2509.10487v1} Ruizhi Zhang et al.\quad \refid{A14}{2505.15947v1} Shao et al.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 75 seconds}\par \textbf{Main point:} Group acquisition into structural recovery, prediction, and task-oriented design.\par\medskip The methods can be understood as three broad ideas. First, recover structure: compressed sensing estimates sparse path parameters, while tensor methods exploit structured multi-antenna measurements. Second, predict from prior information or data: Bayesian methods use correlation models, and hybrid networks refine a physics-based reconstruction. Third, learn what the task needs: pilot design, feedback, placement, and precoding can be trained together, or slower statistical maps can support long-term geometry. The five rows show representative variations within these ideas. Their outputs and assumptions differ. A kernel model, a training distribution, an identifiable sampling pattern, and a discrete position grid are different forms of prior information. We should compare both decision quality and acquisition cost, rather than treating every channel prediction as equivalent.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Group acquisition methods by their information and structural assumptions.\par\medskip These methods use different assumptions. Sparse and tensor recovery exploit propagation structure. Bayesian and hybrid learning methods use correlation or training data. Task-oriented learning designs the information for a placement or precoding decision. Statistical maps support slower geometry choices. Their outputs are therefore different, and a fair comparison includes both decision quality and acquisition cost. We will use sparse recovery to illustrate the mechanism.}
 \end{frame}
+
+% Intuition slide inserted after the acquisition method-family overview.
+\begin{frame}[t]{Compressed Sensing: Learn Paths, Then Predict the Channel}
+\framesubtitle{A few shared propagation paths generate channel values at many antenna positions}
+\dense
+\textbf{Core idea:} fit a small set of spatial phase patterns to complex pilot samples, then evaluate the same patterns at unmeasured positions.
+\par\vspace{1mm}
+\begin{tikzpicture}[x=1cm,y=.85cm]
+ \useasboundingbox (0,0) rectangle (17.6,3.35);
+ \node[anchor=north,font=\fontsize{9.5}{12}\selectfont\bfseries,text=Teal] at (2.55,3.32) {1. Sample selected positions};
+ \node[anchor=north,font=\fontsize{9.5}{12}\selectfont\bfseries,text=Teal] at (8.65,3.32) {2. Recover a sparse path model};
+ \node[anchor=north,font=\fontsize{9.5}{12}\selectfont\bfseries,text=Teal] at (14.9,3.32) {3. Predict other positions};
+ % A one-dimensional receive region: filled points are sampled locations.
+ \fill[Pale!65] (.25,.9) rectangle (4.95,1.65);
+ \draw[Ink,line width=.6pt] (.25,1.27)--(4.95,1.27);
+ \foreach \x in {.45,.95,1.45,1.95,2.45,2.95,3.45,3.95,4.45,4.95}
+   {\draw[Ink,fill=white,line width=.55pt] (\x,1.27) circle (1.35pt);}
+ \foreach \x in {.45,1.45,1.95,3.45,4.95}
+   {\fill[Teal] (\x,1.27) circle (2.4pt);}
+ \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (2.6,2.15) {Complex pilot observations};
+ \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (2.6,.4) {Chosen locations $\mathcal S$};
+ \draw[arr,line width=.8pt] (5.25,1.55)--(5.85,1.55);
+ % Illustrative angular dictionary: sparse complex weights; bar heights are magnitudes.
+ \draw[arr] (6.3,.95)--(11.0,.95);
+ \draw[arr] (6.3,.95)--(6.3,2.45);
+ \node[anchor=south,font=\fontsize{8.5}{10}\selectfont,text=Ink] at (6.3,2.45) {$|a_g|$};
+ \foreach \x in {6.65,7.15,7.65,8.15,8.65,9.15,9.65,10.15,10.65}
+   {\draw[Ink,line width=.55pt] (\x,.9)--(\x,1.0);}
+ \foreach \x/\h in {7.15/.8,8.65/1.25,10.15/.55}
+   {\fill[Teal] (\x-.075,.95) rectangle (\x+.075,.95+\h);}
+ \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (8.65,.4) {Few active angular components};
+ \draw[arr,line width=.8pt] (11.35,1.55)--(11.95,1.55);
+ % Qualitative real and imaginary components, not a simulated recovery result.
+ \draw[arr] (12.45,1.5)--(17.3,1.5);
+ \draw[Teal,line width=.9pt,smooth,domain=0:4.5,samples=80]
+   plot ({12.55+\x},{1.5+.2*cos(50*\x)+.3125*cos(120*\x+60)+.1375*cos(210*\x-45)});
+ \draw[Ink,dashed,line width=.75pt,smooth,domain=0:4.5,samples=80]
+   plot ({12.55+\x},{1.5+.2*sin(50*\x)+.3125*sin(120*\x+60)+.1375*sin(210*\x-45)});
+ \node[font=\fontsize{8.5}{10}\selectfont,text=Teal] at (13.7,2.5) {Real part};
+ \node[font=\fontsize{8.5}{10}\selectfont,text=Ink] at (16.0,2.5) {Imaginary part};
+ \node[font=\fontsize{9}{11}\selectfont,text=Ink] at (14.9,.4) {Candidate antenna position};
+\end{tikzpicture}\par
+\minor{Schematic 1D receive example; bars and curves show model structure, not reconstruction results.}
+\[
+ \mathbf y_{\mathcal S}=\boldsymbol{\Phi}_{\mathcal S}\mathbf a+\mathbf n
+ \qquad\Longrightarrow\qquad
+ \widehat h(\mathbf r)=\boldsymbol\phi(\mathbf r)^{\mathsf T}\widehat{\mathbf a}.
+\]
+\minor{$\mathbf a$: sparse complex path weights on an angular grid; $\boldsymbol{\Phi}_{\mathcal S}$: phase patterns at sampled locations; $\boldsymbol\phi(\mathbf r)$: those patterns at a new position; $\mathbf n$: noise.}
+\par\vspace{1mm}
+\lead{Requirements:} informative pilot locations, stable sparse propagation, and a valid angular dictionary.
+\sources{\refid{S6}{2312.06969v1} Xiao et al., compressed-sensing channel estimation. Simplified explanatory model; noise and angular-grid mismatch affect recovery.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Explain why a few path parameters can predict channels at unmeasured positions.\par\medskip The key is that channel values across the movement region share the same propagation paths. We first collect complex pilot samples at selected positions. Each candidate path direction contributes a known spatial phase pattern, and only a few such patterns have significant complex weights. Compressed sensing estimates those weights. Evaluating the recovered patterns at a new position then predicts its channel. The diagram is schematic, not a recovery experiment. The saving comes from the shared path structure; the quality still depends on informative sampling, channel stability, and how well the dictionary matches the propagation.}
+\end{frame}
+
 
 \begin{frame}[t]{Implementation: Reliable Position Control Has a Cost}
 \framesubtitle{An optimized geometry must become a timely, repeatable RF configuration}
@@ -367,7 +473,7 @@ Dong et al. demonstrate feedback-controlled mechanical MA power measurements at 
 \end{itemize}
 \end{columns}
 \sources{\refid{S7}{2408.08588v1} Dong et al., Prototyping and Experimental Results, 2024.\quad \refid{S1}{2502.17905v1} Zhu et al., tutorial, Sec. V.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 30 seconds}\par \textbf{Main point:} Connect a commanded layout to measured RF performance and cost.\par\medskip Implementation closes the loop. The cited prototype measures position-dependent power at two frequency bands after the antenna reaches its commanded position. Practical operation then cycles through acquiring information, selecting a layout, moving, and verifying the response. Accuracy, CSI aging, and motion or training cost determine whether the optimized channel actually delivers a useful operating benefit.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Connect a commanded layout to measured RF performance and operating cost.\par\medskip Implementation closes the loop: acquire information, select a layout, move, and verify the RF response. The cited prototype measured position-dependent power at two bands. Accuracy, information aging, training overhead, and motion cost determine whether the optimized configuration delivers a useful operating benefit.}
 \end{frame}
 
 % Three-slide sensing/ISAC section for a balanced ten-minute survey.
@@ -395,7 +501,7 @@ Dong et al. demonstrate feedback-controlled mechanical MA power measurements at 
 \end{itemize}
 \end{columns}
 \sources{\refid{S8}{2405.01215v1} Ma et al., array sensing.\quad \refid{I14}{2509.14905v2} Ma et al., trajectory design.\quad \refid{I15}{2511.18907v1} Mao et al., multi-target sensing.}
-\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 65 seconds}\par \textbf{Main point:} Explain local precision versus global ambiguity, then name the design questions.\par\medskip Sensing uses geometry to make target responses distinguishable. All three arrays have six elements. Increasing aperture narrows the local response, but sparse uniform spacing can create repeated peaks. A nonuniform layout changes this ambiguity pattern, without automatically becoming optimal. The correlation formula measures response similarity; it is not estimation error. A local CRB and actual MSE answer different questions, especially when ambiguous directions exist. Researchers therefore study several geometry problems: static precision, information accumulated along a trajectory, and performance across multiple targets. Analytical structure solves some special cases, while more general cases use local optimization or statistical sampling.}
+\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 50 seconds}\par \textbf{Main point:} Distinguish sensing precision from ambiguity and identify geometry design questions.\par\medskip Sensing uses geometry to distinguish target directions. All three examples have six elements. A larger aperture narrows the local response, but sparse uniform spacing can also create repeated peaks. Nonuniform placement changes that ambiguity pattern. These curves show steering-vector similarity, rather than estimation error. Local CRB and actual MSE answer different questions. Researchers study static layouts, trajectories, and multiple targets using analytical structure, local optimization, and statistical sampling.}
 \end{frame}
 
 \begin{frame}[t]{ISAC: Joint Objectives and Resource-Sharing Models}
@@ -441,7 +547,7 @@ Minimize sensing CRB under user-SINR constraints, or optimize a weighted communi
 \minor{The optimization is a generic organizing form. CRB, sensing mutual information, and actual MSE are different evaluation metrics.}
 \end{columns}
 \sources{\refid{S9}{2501.07318v2} Ma et al., geometry sharing.\quad \refid{I12}{2407.11875v1} Qin et al., CRB minimization.\quad \refid{I13}{2408.00413v3} Peng et al., same-signal ISAC.}
-\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 65 seconds}\par \textbf{Main point:} State the joint objective and distinguish geometry sharing from signal sharing.\par\medskip ISAC combines a communication objective with a sensing requirement. The displayed formulation is one organizing example: choose positions and signaling to improve the weakest user's rate while keeping a sensing bound acceptable. Researchers can also reverse the priorities or use weighted objectives. Just as important is what the system shares. One model uses the same array geometry but separates communication and sensing in time or frequency. Another reuses the transmitted data signal to illuminate targets, which introduces architecture-specific interference issues. We must state both the optimization goal and the sharing model before comparing algorithms. CRB, sensing mutual information, and measured estimation error remain different metrics.}
+\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 45 seconds}\par \textbf{Main point:} Separate the joint objective from the resource-sharing architecture.\par\medskip ISAC combines communication performance with a sensing requirement. The equation is one organizing example: improve the weakest user's rate while meeting a sensing bound. The sharing model matters too. One architecture reuses geometry with separate time or frequency resources; another uses data signals to illuminate the target. Architecture-specific interference then enters the design. State both the objective and resource model before comparing algorithms or sensing metrics.}
 \end{frame}
 
 \begin{frame}[t]{Representative ISAC Studies: Question, Method, and Scope}
@@ -470,8 +576,56 @@ MA-ISAC is a family of joint geometry-and-signal designs. The objective, sensing
 These studies provide analysis and simulation. Compare matched antenna, power, bandwidth, observation, and motion budgets before attributing a gain to mobility.
 \end{columns}
 \sources{\refid{S9}{2501.07318v2} Ma et al.\quad \refid{I12}{2407.11875v1} Qin et al.\quad \refid{I13}{2408.00413v3} Peng et al.}
-\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 50 seconds}\par \textbf{Main point:} Contrast representative system models rather than deriving three solvers.\par\medskip These examples make the distinction concrete. The first study uses statistical geometry and a zero-forcing-based design with separate resource blocks. The second minimizes a sensing CRB under user-quality constraints while the communication signal also creates target echoes. The third extends shared-signal operation to full duplex and models self-interference. We need the objective, method, and hardware assumptions together to interpret a reported gain. The evidence here is analysis and simulation; it does not establish that all MA-ISAC architectures have the same performance or hardware behavior.}
+\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 35 seconds}\par \textbf{Main point:} Compare representative ISAC studies by objective, method, and hardware assumptions.\par\medskip The studies differ in both objective and architecture. Ma uses statistical geometry and a zero-forcing-based design with separate resource blocks. Qin minimizes sensing CRB under user-quality constraints. Peng considers full-duplex shared-signal operation and self-interference. The table reports analysis and simulation under these distinct assumptions. We will use the last case to explain how geometry changes the interference problem.}
 \end{frame}
+
+% Intuition companion to the representative ISAC comparison; physical paths are schematic.
+\begin{frame}[t]{ISAC Intuition: Geometry Also Controls Interference}
+\framesubtitle{Peng et al. [I13]: co-design movable Tx/Rx arrays and beamforming in full duplex}
+\dense
+\textbf{Core idea:} changing array positions changes both the useful target echo and the direct leakage from the transmitter into its own receiver.
+\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \useasboundingbox (-.1,-.15) rectangle (8.1,4.7);
+ % Linear movement regions at the same base station; element positions are variables.
+ \draw[Ink,line width=.65pt] (.4,3.25)--(2.8,3.25);
+ \draw[Ink,line width=.65pt] (.4,.9)--(2.8,.9);
+ \foreach \x in {.62,1.45,2.6}{\node[antenna,fill=Ink] at (\x,3.25) {};}
+ \foreach \x in {.7,1.8,2.55}{\node[antenna,fill=Ink] at (\x,.9) {};}
+ \draw[<->,draw=Ink,line width=.6pt] (.4,3.58)--(2.8,3.58);
+ \draw[<->,draw=Ink,line width=.6pt] (.4,.55)--(2.8,.55);
+ \node[text=Ink,font=\fontsize{9}{11}\selectfont] at (1.6,3.9) {Movable Tx array};
+ \node[text=Ink,font=\fontsize{9}{11}\selectfont] at (1.6,.2) {Movable Rx array};
+ \node[draw=Ink,circle,inner sep=2.2pt] (user) at (7.1,4.05) {};
+ \node[text=Ink,font=\fontsize{9}{11}\selectfont,anchor=west] at (7.35,4.05) {User};
+ \draw[Teal,line width=.8pt] (7.1,2.25)--(7.32,2.03)--(7.1,1.81)--(6.88,2.03)--cycle;
+ \node[text=Ink,font=\fontsize{9}{11}\selectfont,anchor=west] at (7.38,2.03) {Target};
+ \draw[arr,Ink] (2.9,3.4)--(6.85,4.0);
+ \node[text=Ink,font=\fontsize{8.5}{11}\selectfont,fill=white,inner sep=1pt] at (4.8,4.05) {User data};
+ \draw[arr,Teal,line width=.9pt] (2.9,3.15)--(6.8,2.18);
+ \node[text=Teal,font=\fontsize{8.5}{11}\selectfont,fill=white,inner sep=1pt] at (4.75,3.12) {Same signal};
+ \draw[arr,Teal,line width=.9pt] (6.85,1.91)--(2.9,1.02);
+ \node[text=Teal,font=\fontsize{8.5}{11}\selectfont,fill=white,inner sep=1pt] at (4.85,1.02) {Target echo};
+ \draw[arr,Wine,dashed,line width=.9pt] (2.6,3.08)--(2.6,1.07);
+ \node[text=Wine,font=\fontsize{8.5}{11}\selectfont,align=center,text width=21mm] at (1.35,2.12) {Direct self-\\interference};
+\end{tikzpicture}\par
+\minor{Schematic; clutter omitted. Both arrays have movable elements, with near-field Tx--Rx coupling.}
+\column{.49\textwidth}
+\lead{1. Improve the signals for the current layout}\par
+Fractional programming enables beamformer updates that balance user rates and sensing mutual information (MI).
+\par\vspace{2mm}
+\lead{2. Search geometry with those signals fixed}\par
+A coarse-to-fine position search tests how candidate locations change communication, target returns, and self-interference.
+\par\vspace{2mm}
+\lead{3. Repeat under physical constraints}\par
+Repeat within the movement, spacing, and power limits. Evaluate echo quality relative to interference and noise, alongside user rates.
+\end{columns}
+\sources{\refid{I13}{2408.00413v3} Peng et al., Secs. II--III. Conceptual explanation of the proposed FP/AO method; numerical evidence, with effective SI cancellation assumed.}
+\note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 50 seconds}\par \textbf{Main point:} Explain how geometry and beamforming jointly shape target echoes and self-interference.\par\medskip Peng's full-duplex model gives a concrete reason to optimize positions together with signals. The transmitted data serves the users and illuminates the target, while some energy leaks directly into the base station's receiver. Moving either array changes these paths at the same time. The method first improves beamforming for a fixed layout, then searches positions from coarse to fine with the signals fixed, and repeats. Its weighted objective balances user rates and sensing mutual information. A larger echo alone is insufficient if interference also grows. The result depends on cancellation, propagation assumptions, and the feasible movement region.}
+\end{frame}
+
 
 \begin{frame}[t]{Choosing a Method Starts with Available Information}
 \framesubtitle{A solver is useful only when its channel knowledge, data, and time scale match the system}
@@ -512,7 +666,7 @@ Representative training data or slowly varying statistics & Learned acquisition/
 \lead{The central design question}\par
 Which feasible geometry is useful for the task, can be learned with affordable information, and can be executed accurately while that information remains relevant?
 \sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial.\qquad\refid{S2}{2602.17977v1} Ma et al., survey.}
-\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 30 seconds}\par \textbf{Main point:} Close the loop from geometry to information to useful system performance.\par\medskip The overall message is that MA research joins geometry, spatial information, and signal processing. Communication defines useful transmission goals, acquisition supplies the knowledge to choose positions, and sensing or ISAC adds observation requirements. The useful solution is a geometry that serves the task, can be learned affordably, and can be executed while its information remains relevant.}
+\note{\textbf{Presenter: Zhanwen Zhang}\par \textbf{Time budget: 30 seconds}\par \textbf{Main point:} Connect geometry, spatial information, and useful system performance.\par\medskip The overall message is that MA research joins geometry, spatial information, and signal processing. Communication defines useful transmission goals, acquisition supplies the knowledge to choose positions, and sensing or ISAC adds observation requirements. The useful solution is a geometry that serves the task, can be learned affordably, and can be executed while its information remains relevant.}
 \end{frame}
 
 \pdfstringdefDisableCommands{\def\translate#1{#1}}
