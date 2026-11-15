@@ -1,20 +1,24 @@
 # Wireless Communication Presentation
 
-## English LaTeX Beamer presentation
+## Expanded English LaTeX Beamer research survey
 
-**Movable Antennas: Communication, Channel Acquisition, and ISAC** follows the
-current v3 outline: nine main slides for a ten-minute talk, plus two reference
-slides. Slides, figure labels, and presenter notes are in English.
+**Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC** is an
+expanded research survey: a dedicated title page, field-wide research map,
+MA models/architectures, domain-specific questions and method comparisons,
+representative studies, synthesis, and references. It extends beyond the
+previous nine-slide outline.
 
 - [Presentation PDF](MA_Survey_Beamer.pdf)
 - [LaTeX source](latex_ma_survey/MA_Survey_Beamer.tex)
 - [Complete source package](MA_Survey_LaTeX_Source.zip)
-- [Build instructions](latex_ma_survey/README.txt)
+- [Build instructions and slide guide](latex_ma_survey/README.txt)
 - [PDF with presenter notes](latex_ma_survey/MA_Survey_Notes.pdf)
 - [Slide preview](latex_ma_survey/Preview.png)
+- [Verified literature and method map](latex_ma_survey/references.json)
 
-Compile with **XeLaTeX**. For Overleaf, upload the complete `latex_ma_survey/`
-directory, including `figures/`. Standard Latin Modern fonts are used.
+Slides, figure labels, and notes are in English. Compile with **XeLaTeX**;
+for Overleaf, upload the complete `latex_ma_survey/` directory, including
+`figures/`. Standard Latin Modern fonts are used.
 
 ## CityUHK 学术 PPT 模板（24 页）
 
@@ -47,4 +51,4 @@ directory, including `figures/`. Standard Latin Modern fonts are used.
 - [参考文献与备课资料](Survey_Sources_and_Notes.md)。
 - [原proposal](proposal_V3.pdf)。
 
-v3为当前展示框架；v2逐字稿保留供对照。
+v3为早期展示框架；当前英文综述已按研究问题和方法扩展，见上方LaTeX章节。v2逐字稿保留供对照。

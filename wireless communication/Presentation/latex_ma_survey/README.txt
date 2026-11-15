@@ -1,10 +1,16 @@
-Movable Antennas: Communication, Channel Acquisition, and ISAC
-============================================================
+Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC
+===================================================================
 
-English academic Beamer presentation for EE6603. The nine main slides follow
-Survey_Outline_v3_zh.tex and share its ten-minute allocation. Two reference
-slides follow the main talk. English presenter
-notes are embedded in the main source with \note{...}.
+Expanded English academic research survey for EE6603, presented by Jinrui Hong,
+Peide Li, and Zhanwen Zhang. The earlier v3 outline supplies background; it no
+longer limits the number or organization of slides. The cover and field-wide
+research map precede domain-specific questions, models, method families,
+representative papers, assumptions, and evidence.
+
+The presentation contains 29 slides: 25 cover/content slides and four reference
+slides. English presenter notes are embedded with \note{...}. No speaker names
+or time allocations appear in the projected footers. Notes explain the content
+without enforcing the earlier ten-minute budget.
 
 Build
 -----
@@ -28,42 +34,48 @@ To build slides interleaved with English presenter notes, run make notes or:
 This produces MA_Survey_Notes.pdf. The normal PDF hides presenter notes.
 make clean removes TeX auxiliary files and preserves PDFs and sources.
 
-Timing
-------
-1  0:00-1:00   Jinrui Hong     Course model, MA mechanism, and roadmap
-2  1:00-2:00   Peide Li        Signal enhancement and reliability
-3  2:00-3:00   Peide Li        MIMO spatial multiplexing
-4  3:00-4:00   Peide Li        Multiuser interference management
-5  4:00-5:50   Zhanwen Zhang   Two routes to spatial channel acquisition
-6  5:50-7:00   Zhanwen Zhang   Prototypes and the control loop
-7  7:00-8:10   Jinrui Hong     Array geometry and sensing
-8  8:10-9:15   Jinrui Hong     Integrated sensing and communication
-9  9:15-10:00  Jinrui Hong     Summary
+Slide guide
+-----------
+1       Dedicated cover: title, presenters, affiliation, and larger CityUHK logo
+2       Research landscape: tasks, enabling information, and method families
+3-6     Position-dependent mechanism, architectures, models, optimization
+7-12    Communication: reliability, MIMO, multiuser QoS, wideband, method limits
+13-17   Acquisition/control: CS, tensors, Bayesian/hybrid methods, task design,
+        statistical CSI, prototypes, and implementation costs
+18-23   Sensing/ISAC: questions, precision/ambiguity, static/trajectory/multi-target
+        methods, objective/resource choices, and representative algorithm cases
+24-25   Cross-domain method selection and synthesis
+26-29   Fixed primary-source references
 
-Transitions and pauses are included. Timing and speaker assignments appear
-only in these instructions and presenter notes, not on the projected slides.
-The two reference slides are outside the main talk.
+Figures and scientific scope
+----------------------------
+Equations, comparison tables, and system/algorithm diagrams are editable in the
+main TeX file. Five vector plots are supplied in figures/. To regenerate them,
+run python3 generate_figures.py or make figures. Regeneration requires Python3,
+NumPy, and Matplotlib; it does not require a network or an image-generation API.
 
-Figures
--------
-TikZ diagrams and equations can be edited in MA_Survey_Beamer.tex. The five
-PDF plots can be regenerated with python3 generate_figures.py or make figures.
-Regeneration needs Python 3, NumPy, and Matplotlib; DejaVu Sans is bundled
-with Matplotlib. No CJK fonts, fontconfig, network, or image model are needed.
+The spatial-power and acquisition plots use a deterministic ideal three-path
+field. Seven power samples are shown, with no reconstructed curve. The MIMO
+example isolates two receive spacings with equal channel energy and rank two.
+The sensing figure shows steering-vector similarity, rather than CRB or MSE.
+The tradeoff sketch is qualitative. Their models and limitations are stated
+on the relevant slides. Numerical illustrations do not replace measured data.
 
-The channel plots use a static, ideal, narrowband, far-field three-path model.
-The acquisition plot shows seven noiseless measurements and no reconstruction.
-The MIMO plot compares mode powers for a specified ideal 2-by-2 channel at
-two receive spacings; both channels have rank two and equal total energy.
-The sensing plot compares six-element steering-vector similarities, not CRB
-or estimator MSE. The tradeoff curve is qualitative and has no numerical data.
-Assumptions and interpretation are stated in the slides and presenter notes.
+Research provenance
+-------------------
+references.json records 22 course/research sources with fixed versions, author
+metadata, links, and verified modeling/method statements. Domain research maps
+are retained in research_maps/. The cited studies distinguish analysis,
+simulation, and hardware evidence, and distinguish MA/FAS architecture scopes.
+The opening course equation comes from EE6603 Lecture2, PDFpage14.
 
-Sources and production method
------------------------------
-Content follows the existing v3 outline and S1-S9 source index. The opening
-equation is from EE6603 Lecture 2, PDF page 14. Fixed arXiv versions are cited
-in the appendix; their version years need not equal journal publication years.
+Notable algorithm distinctions retained in the presentation:
+- S4: fixed-geometry water-filling with position AO/SCA.
+- S5: receiver-aware ZF/MMSE and multi-directional descent, rather than WMMSE.
+- S11: parallel greedy ascent; its tap-energy proxy differs from exact OFDM rate.
+- S9: the formal joint problem differs from its proposed ZF-restricted solver.
+- ISAC studies can share geometry with separate resources or reuse a data waveform;
+  these resource models and their sensing objectives must be compared explicitly.
 
 The Beamer and visual-review workflow draws on the scientific-slides skill:
 https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-slides/SKILL.md

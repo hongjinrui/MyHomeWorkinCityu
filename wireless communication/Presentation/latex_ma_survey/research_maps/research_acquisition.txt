@@ -1,0 +1,98 @@
+CHANNEL ACQUISITION AND IMPLEMENTATION: VERIFIED QUESTION-METHOD-SOURCE MATRIX
+All technical literature above was verified on primary arXiv pages/HTML. Source years are version-specific unless a journal year is listed.
+
+Acquisition problem map
+Question: Which spatial channel knowledge is needed, measured, and affordable?
+Methods: Complete-map reconstruction; Direct/statistical prediction; Task-oriented partial information
+Sources: S1, S2, S6, A12, A14
+Limits: Distinguish complex instantaneous CSI from power/statistical maps. Seven displayed power points are not a reconstruction result.
+
+Model-based families and pilot geometry
+Question: How can finitely many samples identify the spatial field?
+Methods: Angular sparse dictionary recovery/SOMP/LS; Joint or successive FRI estimation; CP tensor decomposition and ESPRIT with structured scans; Measurement-position design using mutual coherence
+Sources: S6, A16
+Limits: Finite effective paths, correct field-response model, informative samples, grid mismatch and tensor uniqueness conditions.
+
+Prior-aided and hybrid prediction
+Question: Can prior correlations or learned structures reduce online acquisition?
+Methods: Kernel/Bayesian posterior prediction and successive sampling; Physics-plus-learning CS denoising; Directional-sparse statistical-power reconstruction
+Sources: A15, A13, A14
+Limits: Prior/training dependence; clearly separate related FAS and6DMA architectures; statistical power is not instantaneous CSI.
+
+Task-oriented acquisition and feedback
+Question: Must the system recover every channel entry before choosing positions?
+Methods: Joint pilot/limited-feedback/placement/precoding learning; Optimize downstream communication loss under pilot/feedback budgets; Assess prediction error, staleness, and decision error together
+Sources: A12, S1
+Limits: A12 is simulation-validated under a discretized candidate-region model; task-loss equation is a compact explanatory synthesis.
+
+Prototypes and implementation
+Question: Can a position command become a timely and accurate RF configuration?
+Methods: Feedback-controlled measurement after reaching target; Acquire-select-actuate-settle-verify loop; Account for position-induced phase error and separate acquisition/motion/data resources
+Sources: S7, S1
+Limits: S7 evidence is controlled received-power scans; effective-rate prefactor is illustrative nonoverlapping-overhead accounting, not an S7 throughput measurement.
+
+S1: A Tutorial on Movable Antennas for Wireless Networks
+Lipeng Zhu, Wenyan Ma, Weidong Mei, Yong Zeng, Qingqing Wu, Boyu Ning, Zhenyu Xiao, Xiaodan Shao, Jun Zhang, Rui Zhang
+2025; https://arxiv.org/abs/2502.17905v1
+Review taxonomy, not universal ranking or an assumption-free estimator.
+
+
+
+S2: A Survey on Reconfigurable and Movable Antennas for Wireless Communications and Sensing
+Wenyan Ma, Lipeng Zhu, Yanhua Tan, Beixiong Zheng, Yujie Zhang, Yuchen Zhang, Keke Ying, Zhen Gao, He Sun, Xiaodan Shao, Zhenyu Xiao, Dusit Niyato, Rui Zhang
+2026; https://arxiv.org/abs/2602.17977v1
+10.1109/COMST.2026.3663021
+RA and MA architectures differ; use MA and explicitly identified related FAS cases.
+
+
+
+S6: Channel Estimation for Movable Antenna Communication Systems: A Framework Based on Compressed Sensing
+Zhenyu Xiao, Songqi Cao, Lipeng Zhu, Yanming Liu, Xiang-Gen Xia, Rui Zhang
+2023; https://arxiv.org/abs/2312.06969v1
+Joint AoD/AoA/complex-path recovery from designated Tx/Rx positions; measurement positions determine CS dictionary coherence; simulations. Fixed v1 authors differ from final published author list that adds Boyu Ning.
+
+
+
+S7: Movable Antenna for Wireless Communications: Prototyping and Experimental Results
+Zhenjun Dong, Zhiwen Zhou, Zhiqiang Xiao, Chaoyue Zhang, Xinrui Li, Hongqi Min, Yong Zeng, Shi Jin, Rui Zhang
+2024; https://arxiv.org/abs/2408.08588v1
+Feedback-controlled hardware; measure after reaching commanded positions. 3.5GHz 1D horizontal scans at0.01lambda;27.5GHz 2D square scans at0.05lambda. Received-power spatial variation is not overhead-adjusted throughput gain.
+
+
+
+A12: A Deep Learning Framework for Joint Channel Acquisition and Communication Optimization in Movable Antenna Systems
+Ruizhi Zhang, Yuchen Zhang, Lipeng Zhu, Ying Zhang, Rui Zhang
+2025; https://arxiv.org/abs/2509.10487v1
+End-to-end jointly learned downlink pilots, B-bit user feedback, MA placement, and multiuser precoding; no explicit complete-channel reconstruction required; instantaneous and statistical placement variants.
+Multiuser downlink/FDD-style feedback; discrete candidate positions; trained channel distribution and power/feedback constraints.
+Simulations, not a hardware measurement.
+
+A13: Deep learning based Channel Estimation and Beamforming in Movable Antenna Systems
+Kaijun Feng, Ziwei Wan, Anwen Liao, Wenyan Ma, Lipeng Zhu, Zhenyu Xiao, Zhen Gao, Rui Zhang
+2026; https://arxiv.org/abs/2602.07870v2
+SOMP-based sparse wideband recovery followed by Swin-Transformer denoising; Transformer placement and WMMSE beamforming.
+Multiuser wideband downlink, shared angular support across subcarriers and a trained channel distribution.
+Simulations and linked code; does not establish arbitrary-channel reconstruction or universal gains.
+
+A14: Directional Sparsity Based Statistical Channel Estimation for 6D Movable Antenna Communications
+Xiaodan Shao, Rui Zhang, Jihong Park, Tony Q. S. Quek, Robert Schober, Xuemin Shen
+2025; https://arxiv.org/abs/2505.15947v1
+Covariance-based average-power estimation at sampled position-rotation pairs, then path-power/DOA estimation to reconstruct statistical maps.
+6DMA surface/subarray architecture and directional sparsity; statistical channel powers, not complete instantaneous complex CSI.
+Simulation comparison with exhaustive covariance measurement, AMP, BOMP.
+
+A15: Successive Bayesian Reconstructor for Channel Estimation in Fluid Antenna Systems
+Zijian Zhang, Jieao Zhu, Linglong Dai, Robert W. Heath Jr.
+2024; https://arxiv.org/abs/2312.06551v5
+10.1109/TWC.2024.3515135
+Prior-aided experiential kernels, Bayesian regression, successive uncertainty-guided sampling, posterior mean prediction.
+Related FAS candidate-port setting; covariance/kernel quality is prior information; no assumption-free generalization guarantee.
+Simulations under matched and mismatched channel models.
+
+A16: Channel Estimation for Movable-Antenna MIMO Systems Via Tensor Decomposition
+Ruoyu Zhang, Lei Cheng, Wei Zhang, Xinrong Guan, Yueming Cai, Wen Wu, Rui Zhang
+2024; https://arxiv.org/abs/2407.18773v2
+10.1109/LWC.2024.3450592
+Two-stage Tx/Rx successive movement; form third-order pilot tensors, CP decomposition, angular/gain recovery and field reconstruction.
+MA-MIMO at both ends, structured movement patterns, tensor identifiability/rank conditions; not automatically applicable to single-element arbitrary motion.
+Analysis and simulations.

@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% EE6603, 10-minute survey. Based on Survey_Outline_v3_zh.tex (2026-11-12).
+% EE6603: expanded research survey. The earlier outline is background, not a slide limit.
 % Compile twice: xelatex -interaction=nonstopmode -halt-on-error MA_Survey_Beamer.tex
 % For presenter notes, define \shownotes before inputting this file.
 \documentclass[aspectratio=169,11pt]{beamer}
@@ -34,15 +34,15 @@
 \setbeamersize{text margin left=8mm,text margin right=8mm}
 \setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{2em}
-\newcommand{\currentpresenter}{Jinrui Hong}
-\newcommand{\currenttime}{0:00--1:00}
-\newif\ifbackup
-\backupfalse
-\newcommand{\presenter}[2]{\gdef\currentpresenter{#1}\gdef\currenttime{#2}}
 \setbeamertemplate{headline}{%
   \vspace{2mm}\hspace{8mm}%
-  {\fontsize{7}{9}\selectfont\color{Ink}EE6603\quad Wireless Communication Technologies}%
-  \hfill\raisebox{-1.5mm}{\IfFileExists{figures/cityu_logo.png}{\includegraphics[height=5.7mm]{figures/cityu_logo.png}}{}}\hspace*{8mm}\par
+  {\fontsize{7.5}{9}\selectfont\color{Ink}EE6603\quad Wireless Communication Technologies}%
+  \hfill\hspace*{8mm}\par\vspace{2mm}
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt]
+      at ([xshift=-8mm,yshift=-1.5mm]current page.north east)
+      {\includegraphics[height=10.5mm]{figures/cityu_logo.png}};
+  \end{tikzpicture}%
 }
 \setbeamertemplate{frametitle}{%
   \vspace{2mm}\insertframetitle\par
@@ -71,12 +71,12 @@
   diagramtext/.style={font=\small,align=center,text=Ink},
   stage/.style={draw=Ink,fill=white,line width=.5pt,minimum width=26mm,minimum height=10mm,align=center,font=\small}
 }
-\title{Movable Antennas: Communication, Channel Acquisition, and ISAC}
+\title{Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC}
 \author[J. Hong, P. Li, Z. Zhang]{Jinrui Hong \and Peide Li \and Zhanwen Zhang}
 \institute{City University of Hong Kong}
 \date{EE6603}
 \hypersetup{unicode=true,colorlinks=true,urlcolor=Teal,linkcolor=Ink,
-  pdftitle={Movable Antennas: Communication, Channel Acquisition, and ISAC},
+  pdftitle={Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC},
   pdfauthor={Jinrui Hong; Peide Li; Zhanwen Zhang}}
 \ifdefined\shownotes
   \setbeameroption{show notes}
@@ -85,15 +85,71 @@
   \setbeameroption{hide notes}
 \fi
 
+
+\newcommand{\dense}{%
+  \fontsize{10}{12.5}\selectfont
+  \setlength{\parskip}{1pt}
+  \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
+\newcommand{\refentry}[3]{[#1] & #2\par\href{https://arxiv.org/abs/#3}{arXiv:#3}\\[1.5mm]}
 \begin{document}
-\setlength{\abovedisplayskip}{3pt}
-\setlength{\belowdisplayskip}{3pt}
-\setlength{\abovedisplayshortskip}{2pt}
-\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+% Dedicated title slide; no projected timing or presenter footer.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=north east,inner sep=0pt]
+ at ([xshift=-12mm,yshift=-8mm]current page.north east)
+ {\includegraphics[height=22mm]{figures/cityu_logo.png}};
+ \node[anchor=north west,inner sep=0pt,text=Ink,font=\fontsize{10}{13}\selectfont]
+ at ([xshift=12mm,yshift=-13mm]current page.north west)
+ {EE6603\quad Wireless Communication Technologies};
+ \node[anchor=north west,inner sep=0pt,text=Ink,font=\fontsize{27}{32}\selectfont\bfseries]
+ at ([xshift=12mm,yshift=-34mm]current page.north west) {Movable Antennas};
+ \node[anchor=north west,inner sep=0pt,text=Ink,text width=165mm,align=left,
+ font=\fontsize{18}{23}\selectfont]
+ at ([xshift=12mm,yshift=-48mm]current page.north west)
+ {Communication, Channel Acquisition,\\and Sensing/ISAC};
+ \draw[Wine,line width=.8pt] ([xshift=12mm,yshift=-68mm]current page.north west)
+ --([xshift=40mm,yshift=-68mm]current page.north west);
+ \node[anchor=north west,inner sep=0pt,text=Ink,font=\fontsize{12}{16}\selectfont]
+ at ([xshift=12mm,yshift=-72mm]current page.north west)
+ {Research Problems, Models, and Solution Methods};
+ \node[anchor=north west,inner sep=0pt,text=Ink,font=\fontsize{10}{13}\selectfont\bfseries]
+ at ([xshift=12mm,yshift=-84mm]current page.north west) {Presented by};
+ \node[anchor=north west,inner sep=0pt,text=Ink,font=\fontsize{11}{15}\selectfont]
+ at ([xshift=12mm,yshift=-90mm]current page.north west)
+ {Jinrui Hong\qquad Peide Li\qquad Zhanwen Zhang};
+ \node[anchor=north west,inner sep=0pt,text=Ink,font=\fontsize{10.5}{14}\selectfont]
+ at ([xshift=12mm,yshift=-100mm]current page.north west) {City University of Hong Kong};
+\end{tikzpicture}\mbox{}
+\note{Introduce the report as a research survey of movable antennas. The presenters are Jinrui Hong, Peide Li, and Zhanwen Zhang. Explain that the presentation first builds a research map, then asks which problems arise in communication, channel acquisition, sensing, and ISAC, and how different method families address them. The extended deck supports a fuller survey; it is no longer limited to the earlier nine-slide outline.}
+\end{frame}
+
+\begin{frame}[t]{The MA Research Landscape: Tasks, Information, and Methods}
+\framesubtitle{Antenna geometry is the shared design freedom; the research questions differ}
+\dense
+\textbf{Communication and sensing are application tasks.} Spatial channel acquisition and position control provide the information and execution needed to make geometry useful in either task.
+\par\vspace{3mm}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{66mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Research area} & \textbf{What are researchers asking?} & \textbf{How are these problems approached?}\\
+\midrule
+\textcolor{Teal}{\textbf{Communication}} & Which positions improve reliability, multiplexing, and interference management under power and motion constraints? & Analytical structure; joint placement and signaling; alternating optimization, convex surrogates, and measurement-based search.\\[2mm]
+\textcolor{Wine}{\textbf{Spatial CSI and control}} & How can limited pilots reveal candidate-position channels, and when should the map and antenna configuration be updated? & Sparse recovery, tensor factorization, Bayesian prediction, learned acquisition, and feedback-controlled positioning.\\[2mm]
+\textcolor{Teal}{\textbf{Sensing and ISAC}} & How can geometry improve estimation while controlling directional ambiguity and meeting communication requirements? & Fisher-information/CRB design; geometry optimization; joint beamforming, waveform, and resource allocation.\\
+\bottomrule
+\end{tabularx}
+
+\sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial, Secs. II--V.\qquad\refid{S2}{2602.17977v1} Ma et al., survey, Secs. II--V.}
+\note{Use this slide to establish the whole research map before presenting individual models. Do not describe channel acquisition as another end-user application equivalent to communication or sensing: it enables placement decisions in both. The three columns connect research questions to method families. These are overlapping directions, rather than an exhaustive partition of the field. Each later section will make its assumptions, methods, and evidence explicit.}
+\end{frame}
+
 % 1. Introduction: the course model and spatial phase control.
-\begin{frame}[t]{Movable Antennas: Position as a Design Variable}
+\begin{frame}[t]{MA: Position Changes the Propagation Channel}
 \framesubtitle{Communication, channel acquisition, and integrated sensing and communication}
-{\fontsize{8.5}{11}\selectfont Jinrui Hong\quad Peide Li\quad Zhanwen Zhang\hfill City University of Hong Kong\par}
 \fontsize{10}{13}\selectfont
 \begin{columns}[T,onlytextwidth]
 \column{.54\textwidth}
@@ -147,405 +203,893 @@ The feasible position $\mathbf r\in\mathcal R$ is optimized jointly with signali
  \qquad \Delta\phi_i=-\frac{2\pi}{\lambda}\Delta\ell_i.
 \]
 \end{columns}
-\par\vspace{1mm}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
-\textcolor{Teal}{\textbf{Communication performance}} &
-\textcolor{Teal}{\textbf{Spatial CSI and control}} &
-\textcolor{Teal}{\textbf{Sensing and ISAC}}
-\end{tabular*}
+
 \sources{[C1] EE6603 Lecture 2, p.14.\quad \refid{S1}{2502.17905v1} Zhu et al., A Tutorial on Movable Antennas for Wireless Networks.}
-\note{\textbf{Hong, 60 seconds.} Use the first 15 seconds to identify the channel term in the course equation and the delay-dependent path phase. Spend 25 seconds on the reference and moved positions: a different displacement produces a different phase change on each arrival direction, changing the superposition. The gains are defined at the reference position and the far-field model keeps arrival directions and path gains locally fixed. The sign convention follows unit arrival vectors pointing toward each source, so increasing distance adds negative phase. Use the final 20 seconds for the three research questions. The spatial formula is a narrowband explanatory model; $l$ indexes course delay taps and $i$ indexes paths.}
+\note{Explain the position-dependent channel mechanism. Identify the channel term in the course equation and the delay-dependent path phase. Explain the reference and moved positions: a different displacement produces a different phase change on each arrival direction, changing the superposition. The gains are defined at the reference position and the far-field model keeps arrival directions and path gains locally fixed. The sign convention follows unit arrival vectors pointing toward each source, so increasing distance adds negative phase. Connect the mechanism to the research map. The spatial formula is a narrowband explanatory model; $l$ indexes course delay taps and $i$ indexes paths.}
 \end{frame}
 
-% 2. Reliability: distinguish one realization from outage statistics.
-\begin{frame}[t]{Signal Enhancement and Reliability}
-\framesubtitle{Spatial selection improves a link by exploiting channel variation}
-\fontsize{10}{13}\selectfont
+
+% Optional foundation slides for the expanded research survey.
+% Uses the parent deck's Ink/Teal/Wine, \lead, \minor and \sources macros.
+% All body/caption text is dark; source citations may use the source color.
+
+\begin{frame}[t]{Antenna Reconfiguration: Variables and Architectures}
+\framesubtitle{The physical control determines the feasible system design}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \begin{columns}[T,onlytextwidth]
-\column{.54\textwidth}
-\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{figures/channel_position.pdf}\par
-{\fontsize{8.5}{11}\selectfont A static three-path teaching example, normalized to its regional peak. Marked positions use the same power and noise. $R$ is ideal Gaussian-input spectral efficiency in AWGN, in bit/s/Hz.\par}
-\column{.43\textwidth}
-\lead{Link quality and the selection rule}
+\column{.49\textwidth}
+\lead{Position, orientation, and control scale}
 \[
- \gamma(\mathbf r)=\frac{P|h(\mathbf r)|^2}{\sigma_z^2},
- \qquad R(\mathbf r)=\log_2(1+\gamma(\mathbf r)).
+ \mathbf r_n\in\mathcal R_n\subseteq\mathbb R^{d},
+ \qquad \mathbf R_n\in\mathrm{SO}(3),\quad d\in\{1,2,3\}.
+\]
+\begin{itemize}\setlength\itemsep{4pt}
+ \item Translation changes path geometry and spatial channel phases.
+ \item Rotation changes directional response and polarization alignment.
+ \item Element-wise control offers more independent variables;
+ array-wise motion couples element positions and orientations.
+\end{itemize}
+\minor{6DMA combines three positional and three orientational degrees of freedom. A particular device may support only a subset.}
+\column{.47\textwidth}
+\lead{Implementation families and their costs}
+\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{53mm}@{}}
+\toprule
+\textbf{Hardware} & \textbf{Controlled configuration}\\
+\midrule
+Motor / MEMS & Physical translation or rotation; travel, precision and settling limits.\\
+Liquid-based & Position or shape in a channel; flow, material and RF-loss limits.\\
+Electronic states & Active ports, phase centers or radiation modes; discrete states and circuit constraints.\\
+\bottomrule
+\end{tabular}
+\par\vspace{2mm}
+\minor{RA, FAS and MA terminology overlaps across sources. Specify the hardware and its control variables rather than treating the implementations as interchangeable.}
+\end{columns}
+\sources{[S1] Zhu et al., arXiv:2502.17905v1, Sec. II-D.\quad [S2] Ma et al., arXiv:2602.17977v1, Sec. II.\quad [S10] Shao et al., arXiv:2503.18240v3, Sec. II.}
+\note{Define the controlled variables before listing applications. A positionable rail, a rotated panel, a liquid conductor and electronic port selection differ in feasible states, speed, RF characteristics and energy cost. The SO(3) notation represents physical orientation, not a promise of independent full rotation in every device.}
+\end{frame}
+
+\begin{frame}[t]{Channel Models Determine Which Position Designs Are Valid}
+\framesubtitle{Wideband, near-field, and orientation effects change the design problem}
+\small
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\lead{Local narrowband far-field response}
+\[
+ h(\mathbf r)=\sum_{\ell=1}^{L}\alpha_\ell
+ \exp\!\left(\mathrm j\frac{2\pi}{\lambda}\mathbf u_\ell^{\mathsf T}\mathbf r\right).
+\]
+\minor{$\alpha_\ell$: path coefficient; $\mathbf u_\ell$: direction vector. Parameters remain stable over the movement region.}
+\par\vspace{2mm}
+\lead{Wideband: one layout, many subcarriers}
+\[
+ H_k(\mathbf r)=\sum_{q=0}^{Q-1}h_q(\mathbf r)e^{-\mathrm j2\pi kq/K},
 \]
 \[
- \mathbf r^\star\in\arg\max_{\mathbf r\in\mathcal R}\gamma(\mathbf r),
- \quad \gamma^\star\geq\gamma(\mathbf r_0),\;\mathbf r_0\in\mathcal R.
+ R=\sum_k\log_2\!\left(1+\frac{p_k|H_k|^2}{\sigma^2}\right).
 \]
-\lead{Reliability across channel realizations}
+\minor{One physical layout serves all tones. The illustrative rate sum omits cyclic-prefix normalization.}
+\column{.47\textwidth}
+\lead{Near field: range-dependent wavefronts}
 \[
- P_{\mathrm{out}}=\Pr\!\left\{
- \max_{\mathbf r\in\mathcal R}\gamma(\mathbf r)<\gamma_{\mathrm{th}}
- \right\}.
+ h_{\mathrm{LoS}}(\mathbf r)\propto
+ \frac{e^{-\mathrm j2\pi d(\mathbf r)/\lambda}}{d(\mathbf r)}.
 \]
-\begin{itemize}\setlength\itemsep{2pt}
- \item Diversity depends on path structure and the accessible region.
- \item Ideal selection assumes accurate spatial CSI and successful positioning.
+\minor{A simple free-space spherical-wave term. Exact path lengths, curvature and amplitude variation may matter; fixed direction vectors can become inaccurate.}
+\par\vspace{2mm}
+\lead{6DMA: geometry and radiation response}
+\[
+ h=h(\mathbf r,\mathbf R;
+ \text{pattern, polarization, paths}).
+\]
+\begin{itemize}\setlength\itemsep{3pt}
+ \item Match model complexity to aperture, bandwidth and operating range.
+ \item Validate the model over candidate configurations, not only the current position.
 \end{itemize}
 \end{columns}
-\par\vspace{1mm}
-\textbf{Single-path limit:} $|\alpha e^{\mathrm j\phi(\mathbf r)}|^2=|\alpha|^2$. Constant-amplitude propagation gives phase changes without power gain.
-\sources{\refid{S3}{2210.05325v2} Zhu, Ma \& Zhang, Modeling and Performance Analysis for Movable Antenna Enabled Wireless Communications.}
-\note{\textbf{Li, 60 seconds.} Spend 20 seconds comparing the fixed point and the peak of the same spatial profile. Use the SNR expression to connect received power to rate, then distinguish per-realization selection from outage probability over random channels. The inequality is an ideal optimization fact only when the original point belongs to the feasible region and exact CSI and execution are available; it does not account for movement or training cost. End with the single-path constant-amplitude limit. The displayed profile is a deterministic teaching calculation, not S3 experiment data or an outage curve.}
+\sources{[S1] Zhu et al., arXiv:2502.17905v1, Sec. II-B.\quad [S2] Ma et al., arXiv:2602.17977v1, Sec. III-B.\quad [S10] Shao et al., arXiv:2503.18240v3.\quad [S11] Zhu et al., arXiv:2401.08974v1.}
+\note{The three extensions are cross-cutting modeling conditions, not mutually exclusive application categories. The far-field expression is illustrative and uses one sign convention. The OFDM expression is a compact mechanism statement, not a reproduction of the complete S11 rate definition. The near-field term is an ideal free-space LoS component; scatterers, patterns, polarization and nonstationarity need richer models.}
 \end{frame}
 
-% 3. MIMO: use an explicitly specified two-path example.
-\begin{frame}[t]{MIMO: Channel Strength and Spatial Separability}
-\framesubtitle{Placement changes the channel modes; transmit covariance allocates power among them}
-\fontsize{10}{13}\selectfont
+\begin{frame}[t]{Common Optimization Structure and Method Families}
+\framesubtitle{Geometry and radio resources form a coupled, generally nonconvex problem}
+\small
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\lead{A task-dependent formulation}
+\[
+ \begin{aligned}
+ \max_{\mathbf r,\boldsymbol\omega,\mathbf c}\quad
+  & U(\mathbf r,\boldsymbol\omega,\mathbf c)\\
+ \mathrm{s.t.}\quad
+  & \mathbf r_n\in\mathcal R_n,\quad
+    \boldsymbol\omega\in\mathcal O,\quad\mathbf c\in\mathcal C,\\
+  & \|\mathbf r_n-\mathbf r_m\|\geq d_{\min}\quad(n\ne m).
+ \end{aligned}
+\]
+\minor{$\boldsymbol\omega$: feasible orientation parameters; $\mathbf c$: powers, covariances, beamformers or waveforms. SINR, interference or CRB constraints couple the blocks.}
+\par\vspace{1mm}
+\lead{Why it is difficult}
+\begin{itemize}\setlength\itemsep{3pt}
+ \item Oscillatory channel phases create many local extrema.
+ \item Separation constraints and discrete poses complicate feasibility.
+\end{itemize}
+\column{.49\textwidth}
+\lead{Representative algorithmic routes}
+\par\vspace{1mm}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{28mm}>{\raggedright\arraybackslash}p{54mm}@{}}
+\toprule
+\textbf{Method family} & \textbf{Role and limitation}\\
+\midrule
+Alternating updates & Separate geometry and resources; solve each block locally.\\
+Gradient / SCA & Continuous local updates or convex surrogate subproblems.\\
+Multi-start / greedy search & Compare candidates; S11 uses parallel greedy ascent for OFDM.\\
+Discrete selection & Search supported ports or poses; cost grows with state count.\\
+\bottomrule
+\end{tabular}
+\par\vspace{1mm}
+\minor{Local improvement does not establish a global optimum.}
+\end{columns}
+\sources{[S1] Zhu et al., arXiv:2502.17905v1, Secs. II-E and III.\quad [S10] Shao et al., arXiv:2503.18240v3, Sec. III-A.\quad [S11] Zhu et al., arXiv:2401.08974v1, Sec. IV.}
+\note{This slide organizes the literature by problem structure and method families rather than presenting one universal solver. The spacing constraint is nonconvex in the joint positions. Alternation alone gives no global guarantee, and even local guarantees require assumptions on updates and subproblems. S11 uses parallel greedy ascent, not projected gradient ascent; avoid conflating the two meanings of PGA.}
+\end{frame}
+
+% Communication survey: research questions, representative methods and limits.
+\newcommand{\commstyle}{\fontsize{10}{12}\selectfont\setlength{\parskip}{1pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
+
+\begin{frame}[t]{Communication: Research Questions and Design Variables}
+\framesubtitle{The same position freedom leads to different optimization problems}
+\commstyle
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{35mm}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}p{39mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Research question} & \textbf{Typical objective} & \textbf{Joint design variables} & \textbf{Representative approach}\\
+\midrule
+Avoid deep fading? & Maximize SNR; analyze outage & One Rx position in a finite region & Grid/model-based search; measurement-driven search [S3, C12]\\
+Support parallel streams? & Maximize MIMO capacity & Tx/Rx positions; transmit covariance & Alternating optimization (AO), water-filling, successive convex approximation (SCA) [S4]\\
+Meet every user's QoS? & Minimize total uplink power & User positions; powers; receive combiners & Receiver-aware ZF/MMSE and multi-directional descent (MDD) [S5]\\
+Serve frequency-selective links? & Maximize OFDM rate & Shared Tx/Rx positions; tone powers & Water-filling + parallel greedy ascent (PGA), or an energy surrogate [S11]\\
+\bottomrule
+\end{tabularx}
+\par\vspace{2mm}
+All objectives couple geometry with signaling; available CSI and physical constraints determine which method is useful.
+\sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial, Sec. III.\quad \refid{S2}{2602.17977v1} Ma et al., survey, Sec. III-B.}
+\note{This map organizes communication research by its question, objective, variables, and representative solution class. The listed algorithms belong to specific settings.}
+\end{frame}
+
+\begin{frame}[t]{Reliability: Selecting a Strong Spatial Channel}
+\framesubtitle{How much spatial diversity is available, and how can a good position be found?}
+\commstyle
+\begin{columns}[T,onlytextwidth]
+\column{.52\textwidth}
+\includegraphics[width=\linewidth,height=33mm,keepaspectratio]{figures/channel_position.pdf}\par
+\minor{Three-path teaching profile normalized to its peak. One realization is shown; no outage distribution is plotted.}
+\[
+ \gamma(\mathbf r)=\frac{P|h(\mathbf r)|^2}{\sigma_z^2},\qquad
+ \mathbf r^\star\in\arg\max_{\mathbf r\in\mathcal R}\gamma(\mathbf r).
+\]
+\[
+ P_{\rm out}=\Pr\!\left\{\max_{\mathbf r\in\mathcal R}\gamma(\mathbf r)<\gamma_{\rm th}\right\}.
+\]
+\column{.44\textwidth}
+\lead{A. Channel-aware search}\par
+A finite grid gives a transparent baseline. A reconstructed spatial model enables gradient-based or structured position updates. S3 analyzes gain and outage under stated path models.
+\par\vspace{2mm}
+\lead{B. Measurement-driven search [C12]}\par
+Treat measured power $f(\mathbf r)$ as a black-box objective. A two-sided zeroth-order estimate uses
+\[
+ \widehat{\nabla} f(\mathbf r)=
+ \frac{d\,[\widehat f(\mathbf r+\delta\mathbf v)-\widehat f(\mathbf r-\delta\mathbf v)]}{2\delta}\,\mathbf v.
+\]
+\minor{$d$: search dimension; $\mathbf v$: random unit direction. C12 uses coordinate samples and ZO-AdaMM adaptive updates.}
+\par\vspace{1mm}
+No full complex channel map is required, but measurements, motion, noise, and local-optimum sensitivity remain.
+\end{columns}
+\sources{\refid{S3}{2210.05325v2} Zhu, Ma \& Zhang, modeling/performance.\quad \refid{C12}{2408.04951v2} Zeng et al., CSI-Free Position Optimization, Sec. IV.}
+\note{For a constant-amplitude single far-field path, position changes only phase. Neither a finite spatial scan nor zeroth-order search guarantees global optimality in every environment.}
+\end{frame}
+
+\begin{frame}[t]{MIMO: Co-Designing Geometry and Transmit Covariance}
+\framesubtitle{Research asks how to reshape useful channel modes and allocate power to them}
+\commstyle
 \begin{columns}[T,onlytextwidth]
 \column{.52\textwidth}
 \includegraphics[width=\linewidth,height=42mm,keepaspectratio]{figures/mimo_modes.pdf}\par
-{\fontsize{8.5}{11}\selectfont Ideal uncoupled Rx model: orthogonal Tx path modes, unit path gains, $u_i=\pm0.5$, and Rx positions $[0,d]$. $H_{ni}=e^{\mathrm j2\pi r_nu_i/\lambda}$. Both layouts retain rank two and $\|\mathbf H\|_F^2=4$.\par}
-
+\minor{Ideal uncoupled Rx; orthogonal Tx modes, unit gains, direction cosines $u_i=\pm0.5$, and Rx positions $[0,d]$. The teaching channel is $H_{ni}=e^{\mathrm j2\pi r_nu_i/\lambda}$. Both layouts have rank two and $\|\mathbf H\|_F^2=4$.}
+\par\vspace{1mm}
+With equal power, balanced modes improve multiplexing here. At low SNR, optimized signaling may instead favor one strong mode.
 \column{.44\textwidth}
-\lead{Joint position and covariance design}
+\lead{Question: which geometry and signaling?}
 \[
- \max_{\mathbf t,\mathbf r,\mathbf Q}\;
- C=\log_2\det\!\left(\mathbf I+
- \frac{\mathbf H(\mathbf t,\mathbf r)\mathbf Q
- \mathbf H^{\mathrm H}(\mathbf t,\mathbf r)}{\sigma_z^2}\right)
+ \max_{\mathbf t,\mathbf r,\mathbf Q\succeq0}
+ \log_2\det\!\left(\mathbf I+\sigma_z^{-2}\mathbf H\mathbf Q\mathbf H^{\mathrm H}\right),
 \]
-{\fontsize{8.5}{11}\selectfont
-$\mathbf Q\succeq0$, $\mathrm{tr}(\mathbf Q)\leq P$; Tx/Rx positions lie in their allowed regions, with minimum element spacing.\par}
+\minor{$\mathbf H=\mathbf H(\mathbf t,\mathbf r)$. Constraints: $\mathrm{tr}(\mathbf Q)\leq P$, finite regions, and minimum spacing.}
 \par\vspace{1mm}
-\lead{Interpreting the spatial modes}
-\[
- \mathbf H=\mathbf U\operatorname{diag}(s_\ell)\mathbf V^{\mathrm H},
- \qquad C=\sum_\ell\log_2\!\left(1+
- \frac{p_\ell s_\ell^2}{\sigma_z^2}\right).
-\]
-{\fontsize{8.5}{11}\selectfont Here transmission follows the right singular vectors, $p_\ell\geq0$, and $\sum_\ell p_\ell\leq P$.\par}
-\par\vspace{1mm}
-Geometry changes mode gains and separability; covariance assigns the mode powers. With equal power, balanced modes improve multiplexing here, while both layouts retain rank two.
-\end{columns}
-\sources{\refid{S4}{2210.05396v1} Ma, Zhu \& Zhang, MIMO Capacity Characterization for Movable Antenna Systems.}
-\note{\textbf{Li, 60 seconds.} Use the figure for the first 25 seconds: the same two Rx elements observe the same two unit-gain arrival directions, but their spacing changes. The two channels remain rank two; their squared singular values change from approximately $(3.902,0.098)$ to $(2,2)$ while total channel energy stays four. Balanced modes improve equal-power multiplexing in this example. Avoid saying that balanced modes universally maximize capacity with an optimized covariance: at low SNR a stronger dominant mode may be valuable. Spend 25 seconds on position and covariance as complementary variables and the power/region/spacing constraints. Close by emphasizing channel strength and separability. The toy model assumes orthogonal Tx path modes and is not a reproduction of S4 numerical results.}
-\end{frame}
-
-% 4. Multiuser: label desired/interfering contributions after receive combining.
-\begin{frame}[t]{Position Design for Multiuser Interference}
-\framesubtitle{An uplink example: minimize total power while meeting every user's rate target}
-\fontsize{10}{13}\selectfont
-\begin{columns}[T,onlytextwidth]
-\column{.51\textwidth}
-\begin{tikzpicture}[x=1cm,y=.82cm]
- \useasboundingbox (-.2,-.35) rectangle (8.1,3.85);
- \foreach \y/\k in {2.8/1,.65/2}{
-   \draw[Ink,dashed,line width=.6pt] (0,\y-.35) rectangle (1.7,\y+.35);
-   \node[antenna] at (.7,\y) {};
-   \node[font=\fontsize{8.5}{11}\selectfont,text=Ink] at (.85,\y+.62) {User \k: $\mathbf r_{\k}\in\mathcal R_{\k}$};
- }
- \foreach \y in {1.1,1.6,2.1}{\node[antenna,fill=Ink] at (4.05,\y) {};}
- \draw[Ink,line width=.7pt] (4.05,.85)--(4.05,2.35);
- \draw[arr,Teal,line width=1pt] (1.05,2.8)--(3.75,1.95);
- \draw[arr,Amber,line width=1pt] (1.05,.65)--(3.75,1.25);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Teal,fill=white,inner sep=1pt] at (2.5,2.68) {$\sqrt{p_1}\mathbf h_1s_1$};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Amber,fill=white,inner sep=1pt] at (2.5,.62) {$\sqrt{p_2}\mathbf h_2s_2$};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink] at (4.05,.35) {Fixed BS array};
- \draw[arr] (4.4,1.6)--(5.28,1.6);
- \node[draw=Ink,minimum width=13mm,minimum height=10mm,text=Ink,font=\small] (w) at (5.98,1.6) {$\mathbf w_1^{\mathrm H}$};
- \draw[arr] (6.68,1.6)--(7.65,1.6);
- \node[font=\small,text=Ink,anchor=west] at (7.05,1.95) {$\widehat s_1$};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Teal,anchor=west] at (5.2,2.85) {User 1: desired signal};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Amber,anchor=west] at (5.2,.65) {User 2: interference};
-\end{tikzpicture}\par
-\[
- \mathbf y=\sum_j\sqrt{p_j}\mathbf h_j(\mathbf r_j)s_j+\mathbf z,
- \qquad \widehat s_k=\mathbf w_k^{\mathrm H}\mathbf y.
-\]
-{\fontsize{8.5}{11}\selectfont Unit-power symbols; noise covariance $\sigma_z^2\mathbf I$. The combiner is a vector of receive weights, rather than a separate propagation path.\par}
-
-\column{.45\textwidth}
-\lead{Rate under linear receive combining}
-\[
- \mathrm{SINR}_k=
- \frac{p_k|\mathbf w_k^{\mathrm H}\mathbf h_k(\mathbf r_k)|^2}
- {\sum_{j\ne k}p_j|\mathbf w_k^{\mathrm H}\mathbf h_j(\mathbf r_j)|^2
- +\sigma_z^2\|\mathbf w_k\|^2},
-\]
-\[
- R_k=\log_2(1+\mathrm{SINR}_k).
-\]
-\lead{Representative position--power design}
+\lead{Representative solution: AO + SCA [S4]}
+\begin{enumerate}\setlength\itemsep{1pt}
+ \item Fix geometry: SVD/water-filling for $\mathbf Q$.
+ \item Fix $\mathbf Q$: update one position using SCA.
+ \item Sweep Tx/Rx elements; repeat.
+\end{enumerate}
 \[
  \begin{aligned}
- \min_{\{\mathbf r_k,p_k,\mathbf w_k\}}\;&\sum_k p_k\\
- \text{s.t.}\;&R_k\geq\overline R_k,\quad \forall k,\\
- &\mathbf r_k\in\mathcal R_k,\quad p_k\geq0.
+ C&=\sum_\ell\log_2\!\left(1+\frac{p_\ell s_\ell^2}{\sigma_z^2}\right),\\
+ p_\ell&=\left(\mu-\frac{\sigma_z^2}{s_\ell^2}\right)_{+}.
  \end{aligned}
 \]
-\begin{itemize}\setlength\itemsep{2pt}
- \item Positions reshape the channel vectors.
- \item Powers and combiners adapt to the same user-rate constraints.
-\end{itemize}
+\minor{$s_\ell$: singular values. Local convergence does not certify the global geometry.}
 \end{columns}
-\sources{\refid{S5}{2302.06978v2} Zhu et al., Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization.}
-\note{\textbf{Li, 60 seconds.} The diagram focuses on detecting user 1: user 1 contributes the desired signal, and user 2 is interference after the same receive combiner. Both users transmit to one fixed BS array; each user controls one MA within its own local region. Explain the received-signal model and point to the SINR numerator and interference-plus-noise denominator. Treating the other users as noise gives the displayed rate expression. The representative problem minimizes total transmit power while meeting every user's target rate, jointly choosing locations, powers, and receive combiners. A higher desired-channel magnitude alone need not reduce the required system power. End by handing over to spatial channel acquisition.}
+\sources{\refid{S4}{2210.05396v1} Ma, Zhu \& Zhang, MIMO Capacity Characterization, Sec. III.}
+\note{S4 assumes a known far-field channel, AWGN and position/spacing constraints. Water-filling is exact for fixed geometry; SCA treats nonconvex position subproblems locally.}
 \end{frame}
 
-% 5. Spatial channel acquisition. Zhang, 110 seconds.
-\presenter{Zhanwen Zhang}{4:00--5:50}
-\begin{frame}[t]{Spatial Channel Acquisition: Two Research Routes}
-\framesubtitle{Estimate the channel at candidate positions before optimizing the layout}
-\small
+\begin{frame}[t]{Multiuser Communication: QoS and Interference}
+\framesubtitle{A representative uplink problem minimizes power while meeting every user's rate}
+\commstyle
+\begin{columns}[T,onlytextwidth]
+\column{.50\textwidth}
+\begin{tikzpicture}[x=1cm,y=.72cm]
+ \useasboundingbox (-.1,-.2) rectangle (8.2,3.25);
+ \foreach \y/\k in {2.55/1,.5/2}{
+  \draw[Ink,dashed] (0,\y-.3) rectangle (1.65,\y+.3);
+  \node[antenna] at (.65,\y) {};
+  \node[font=\fontsize{8.5}{11}\selectfont,text=Ink] at (.85,\y+.54) {User \k: $\mathbf r_{\k}$};
+ }
+ \foreach \y in {.9,1.4,1.9}{\node[antenna,fill=Ink] at (4,\y) {};}
+ \draw[Ink] (4,.65)--(4,2.15);
+ \draw[arr,Teal] (1,2.55)--(3.7,1.7);
+ \draw[arr,Amber] (1,.5)--(3.7,1.1);
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Teal,fill=white,inner sep=1pt] at (2.45,2.4) {$\sqrt{p_1}\mathbf h_1s_1$};
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Amber,fill=white,inner sep=1pt] at (2.45,.48) {$\sqrt{p_2}\mathbf h_2s_2$};
+ \node[font=\fontsize{8.5}{11}\selectfont,text=Ink] at (4,.12) {Fixed BS array};
+ \draw[arr] (4.35,1.4)--(5.2,1.4);
+ \node[draw=Ink,minimum width=13mm,minimum height=8mm,font=\small,text=Ink] at (5.9,1.4) {$\mathbf w_k^{\mathrm H}$};
+ \draw[arr] (6.6,1.4)--(7.65,1.4);
+ \node[font=\small,text=Ink] at (7.3,1.95) {$\widehat s_k$};
+\end{tikzpicture}\par
+\[
+ \gamma_k=\frac{p_k|\mathbf w_k^{\mathrm H}\mathbf h_k|^2}
+ {\sum_{j\ne k}p_j|\mathbf w_k^{\mathrm H}\mathbf h_j|^2+\sigma_z^2\|\mathbf w_k\|^2}.
+\]
+\[
+ \min_{\{\mathbf r_k,p_k,\mathbf w_k\}}\sum_kp_k
+ \quad\text{s.t.}\quad \log_2(1+\gamma_k)\geq\overline R_k.
+\]
+\minor{Each user controls one MA in its own region. Powers are nonnegative; the BS array is fixed. Channel vectors depend on user positions.}
+\column{.46\textwidth}
+\lead{Receiver-aware methods in S5}\par
+\textbf{ZF route.} For a full-column-rank channel,
+\[
+ \begin{aligned}
+ \mathbf W_{\rm ZF}&=\mathbf H(\mathbf H^{\mathrm H}\mathbf H)^{-1},\\
+ p_k&=\eta_k\sigma_z^2[(\mathbf H^{\mathrm H}\mathbf H)^{-1}]_{kk}.
+ \end{aligned}
+\]
+$\eta_k=2^{\overline R_k}-1$. \textbf{MMSE route:} adapt the combiner with power,
+\[
+ \mathbf W_{\rm MMSE}=(\mathbf H\mathbf P\mathbf H^{\mathrm H}+\sigma_z^2\mathbf I)^{-1}\mathbf H.
+\]
+\lead{Multi-directional descent (MDD)}\par
+Express the receiver-dependent power cost as a function of positions; test several descent directions with backtracking. The MMSE route also updates powers and combiners iteratively.
+\par\vspace{1mm}
+Jointly balancing channel gain, correlation, and noise amplification requires known field-response information in S5.
+\end{columns}
+\sources{\refid{S5}{2302.06978v2} Zhu et al., Movable-Antenna Enhanced Multiuser Communication, Sec. III-A/B.}
+\note{ZF requires sufficient array dimensions and full column rank. The MMSE matrix is defined up to per-column scaling for SINR. These are receiver-aware MDD methods, not WMMSE.}
+\end{frame}
+
+\begin{frame}[t]{Wideband: One Geometry, Many Subcarriers}
+\framesubtitle{The physical position is shared across frequencies, so the objective must aggregate them}
+\commstyle
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[font=\small,align=center,text=Ink] (a) at (2.5,0) {Position-dependent taps\\$h_\tau(\mathbf t,\mathbf r)$};
+ \node[font=\small,align=center,text=Ink] (b) at (8.2,0) {DFT across delay\\$\mathbf c=\mathbf D_M\mathbf h$};
+ \node[font=\small,align=center,text=Ink] (c) at (14.1,0) {Subcarrier channels\\$c_m(\mathbf t,\mathbf r)$};
+ \draw[arr] (4.05,0)--(6.4,0);\draw[arr] (10,0)--(12.45,0);
+\end{tikzpicture}\par
+\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.50\textwidth}
+\lead{Question: which position helps the full band?}
+\[
+ c_m(\mathbf t,\mathbf r)=\sum_{\tau=0}^{T-1}
+ h_\tau(\mathbf t,\mathbf r)e^{-\mathrm j2\pi m\tau/M}.
+\]
+\[
+ \max_{\mathbf t,\mathbf r,\mathbf p}\;
+ \frac{1}{M+M_{\rm CP}}\sum_{m=0}^{M-1}
+ \log_2\!\left(1+\frac{p_m|c_m(\mathbf t,\mathbf r)|^2}{\sigma_z^2}\right).
+\]
+\minor{Finite Tx/Rx regions; $p_m\geq0$, $\sum_mp_m\leq P$. $M_{\rm CP}$ accounts for cyclic-prefix overhead in the normalized rate.}
+\par\vspace{1mm}
+A position preferred by one tone need not maximize the full-band rate. Optimizing one tap or one subcarrier alone can misrepresent the system objective.
+\column{.46\textwidth}
+\lead{Representative methods in S11}\par
+\textbf{Fixed positions:} water-fill across tones,
+\[
+ p_m^\star=\left(\mu-\frac{\sigma_z^2}{|c_m|^2}\right)_+.
+\]
+\textbf{PGA:} keep several candidates, explore gradient search segments, and retain promising local maxima. Reallocate power during the search.
+\par\vspace{2mm}
+\textbf{Simplified PGA:} maximize tap energy $\|\mathbf h(\mathbf t,\mathbf r)\|_2^2$ as a cheaper proxy, avoiding repeated power allocation. This is not exact OFDM-rate maximization.
+\par\vspace{1mm}
+Convergent best-so-far search does not certify a global optimum.
+\end{columns}
+\sources{\refid{S11}{2401.08974v1} Zhu, Ma, Xiao \& Zhang, Performance Analysis and Optimization for MA Aided Wideband Communications, Sec. IV.}
+\note{S11 uses a known multi-tap far-field channel with one movable Tx and one movable Rx. The finite-region objective shares positions across all OFDM tones.}
+\end{frame}
+
+\begin{frame}[t]{Communication Methods: Capabilities and Limits}
+\framesubtitle{Choose a method together with its information assumptions and feasible control model}
+\commstyle
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Method class} & \textbf{What it exploits} & \textbf{Main limitation or qualification}\\
+\midrule
+Discrete search, graphs, branch-and-bound & A finite set of feasible locations & Guarantees concern the discretized problem; fine grids and joint array configurations can be expensive.\\
+AO, gradients, SCA & Analytic channel structure and tractable variable blocks & Usually local solutions; initialization, spacing feasibility and model accuracy matter.\\
+Measurement-driven zeroth-order search & Objective values instead of an explicit channel map & Noisy function evaluations and physical movement still cost resources; no universal global guarantee.\\
+Population search or learned policies & Multiple candidates or amortized decisions & Search cost or training/distribution dependence; no generic reliability guarantee.\\
+\bottomrule
+\end{tabularx}
+\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\lead{Model question: near-field operation}\par
+Near-field channels depend on angle and range; spherical distances replace locally planar phases.
+\column{.48\textwidth}
+\lead{Information question: imperfect CSI}\par
+Robust designs address CSI error, aging, and positioning uncertainty. Motion costs affect when geometry should be updated.
+\end{columns}
+\sources{\refid{S1}{2502.17905v1} Tutorial, Sec. III-F.\quad \refid{S2}{2602.17977v1} Survey, Sec. III-B and V-C.\quad \refid{C12}{2408.04951v2} Zeng et al.}
+\note{This method comparison is a survey synthesis. It does not attribute every class to every representative paper or assert universal dominance of one algorithm.}
+\end{frame}
+
+% Channel acquisition and implementation: problem, methods, representative work.
+\begin{frame}[t]{Channel Acquisition: What Must Be Learned?}
+\framesubtitle{Observed pilot samples, unobserved spatial channels, and the decisions they support}
+\fontsize{10}{12.5}\selectfont
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
 \includegraphics[width=\linewidth,height=28mm,keepaspectratio]{figures/acquisition.pdf}\par
-\minor{Seven noiseless power samples; complex CSI also requires phase.}
-\vspace{1mm}
+\minor{Synthetic three-path power map and seven samples. No reconstruction is plotted; practical CSI includes phase.}
 \[
- \widetilde h_m=h(\mathbf r_m)+e_m,\qquad m=1,\ldots,M
+ \mathbf y_{\mathcal S}=\sqrt P\,\mathbf h_{\mathcal S}+\mathbf e,
+ \qquad \mathcal S=\{\mathbf r_1,\ldots,\mathbf r_M\}.
 \]
-\minor{Complex samples: $e_m$ is error; $\mathcal V$ contains held-out positions.}
-\vspace{1mm}
+\minor{The sample set $\mathcal S$ is a design choice. MA operation also needs information about alternative configurations.}
+\column{.47\textwidth}
+\lead{Research questions}
+\begin{itemize}\setlength\itemsep{3pt}
+ \item \textbf{Representation:} reconstruct instantaneous complex CSI, a statistical map, or only a useful position decision?
+ \item \textbf{Sample efficiency:} which pilot locations, waveforms, and feedback bits are informative?
+ \item \textbf{Validity:} how do noise, model error, and channel aging affect the chosen position?
+\end{itemize}
 \[
  \mathrm{NMSE}=\frac{\sum_{\mathbf r\in\mathcal V}|\widehat h(\mathbf r)-h(\mathbf r)|^2}
- {\sum_{\mathbf r\in\mathcal V}|h(\mathbf r)|^2}
+ {\sum_{\mathbf r\in\mathcal V}|h(\mathbf r)|^2}.
 \]
-\column{.47\textwidth}
-\lead{A\quad Reconstruct a propagation model}
-\[
- \widehat h(\mathbf r)=\sum_{i=1}^{\widehat L}\widehat\alpha_i
- e^{\mathrm j(2\pi/\lambda)\widehat{\mathbf u}_i^{\mathsf T}\mathbf r}
-\]
-\begin{itemize}\setlength\itemsep{2pt}
- \item Estimate dominant path directions and complex gains, as in compressed sensing [S6].
- \item Requires a valid path model, informative sampling, and adequate measurement quality.
-\end{itemize}
-\vspace{1mm}
-\lead{B\quad Predict from correlations or data}
-\[
- \widehat h(\mathbf r)=f_{\mathcal D}
- \bigl(\mathbf r;\{\mathbf r_m,\widetilde h_m\}_{m=1}^{M}\bigr)
-\]
-\minor{Interpolation, regression, or learning uses spatial data $\mathcal D$; revalidate after environment changes.}
-\vspace{1mm}
-\textbf{Tradeoff:} CSI quality versus acquisition cost.
+\minor{Validate on held-out positions $\mathcal V$; account for pilots, feedback, computation, and motion.}
 \end{columns}
-\sources{\refid{S1}{2502.17905v1} Zhu et al., A Tutorial on Movable Antennas, Sec. IV.\qquad \refid{S6}{2312.06969v1} Xiao et al., compressed-sensing channel-estimation framework.}
-\note{\textbf{Zhang, 110 seconds.} Start with the two panels: selecting a good position is easy only when the spatial response is known, whereas an actual system starts with measurements at a limited number of locations. The plotted samples show power for visibility. Channel acquisition normally needs complex samples, including phase. The measurement equation is a narrowband pilot observation with an error term.\par Explain the propagation-model route first. Under a far-field model, estimate a limited set of path directions and complex gains, then synthesize the field at new positions. S6 uses compressed sensing and also studies measurement-position design. Next explain the statistical or data route, which uses correlations, interpolation, regression, or learning rather than explicitly recovering every path. Both routes have assumptions and costs.\par NMSE is a generic validation metric added to explain prediction quality; no NMSE result or reconstructed curve is claimed on this slide. The seven plotted noiseless power samples do not prove recovery of any arbitrary complex channel. Close by linking prediction error and measurement cost to the reliability of the selected position.}
+\par\vspace{1mm}
+\textcolor{Teal}{\textbf{Structural recovery}}\hfill
+\textcolor{Wine}{\textbf{Prior-aided prediction}}\hfill
+\textcolor{Teal}{\textbf{Task-oriented acquisition}}\par
+\sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial, Sec. IV.\quad \refid{S2}{2602.17977v1} Ma et al., survey.\quad \refid{A12}{2509.10487v1} R. Zhang et al., 2025.}
+\note{The acquisition problem is broader than channel estimation at a fixed configuration. A system must decide what spatial knowledge is needed, how to collect it, and whether that knowledge remains valid when the antenna reaches its selected position. The illustration contains seven power samples for visibility, not an estimator output or a recovery guarantee. The pilot equation and NMSE are generic explanatory definitions for complex channels. Separate full instantaneous CSI, statistical knowledge, and task-oriented information throughout the survey.}
 \end{frame}
 
-% 6. Hardware and control. Zhang, 70 seconds.
-\presenter{Zhanwen Zhang}{5:50--7:00}
-\begin{frame}[t]{Prototypes and Closed-Loop Position Control}
-\framesubtitle{Translate an optimized position into a measured, repeatable antenna configuration}
-\small
+\begin{frame}[t]{Model-Based Acquisition: Recover the Spatial Structure}
+\framesubtitle{Sparse angular dictionaries and tensor factors offer two routes beyond exhaustive scanning}
+\fontsize{10}{12.5}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\textbf{Measurement design}\quad$\longrightarrow$\quad
+\textbf{Path recovery}\quad$\longrightarrow$\quad
+\textbf{Spatial channel synthesis}\par
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\lead{Angular sparse recovery: Xiao et al. [S6]}
+\[
+ h(\mathbf r)=\sum_{\ell=1}^{L}\alpha_\ell
+ e^{\mathrm j(2\pi/\lambda)\mathbf u_\ell^{\mathsf T}\mathbf r},
+ \qquad \mathbf y\approx\boldsymbol\Phi(\mathcal S)\mathbf x+\mathbf e.
+\]
+\minor{A discrete AoD/AoA dictionary yields a sparse coefficient vector $\mathbf x$. Recover path support and gains, then reconstruct the field.}
+\par\vspace{1mm}
+\textbf{Measurement design is part of estimation.}
+\[
+ \mu(\boldsymbol\Phi)=\max_{i\ne j}
+ \frac{|\boldsymbol\phi_i^{\mathrm H}\boldsymbol\phi_j|}
+ {\|\boldsymbol\phi_i\|\,\|\boldsymbol\phi_j\|}.
+\]
+\minor{S6 analyzes how Tx/Rx sample locations change dictionary coherence and recovery conditions. A finer angular grid trades computation against quantization error.}
+\column{.48\textwidth}
+\lead{Tensor recovery: Ruoyu Zhang et al. [A16]}
+\[
+ \mathcal Y\approx\sum_{q=1}^{R}
+ \mathbf a_q\circ\mathbf b_q\circ\mathbf c_q.
+\]
+\minor{Structured Tx/Rx scans produce third-order pilot tensors. CP factorization yields angular factors and path gains; the field model then predicts arbitrary candidate pairs.}
+\par\vspace{1mm}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{20mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Opportunity & Grid-free angular estimation with structured measurements.\\[1mm]
+Condition & Identifiable tensor and structured Tx/Rx scans.\\[1mm]
+Limitation & Limited by antenna counts, scan geometry, and model mismatch.\\
+\bottomrule
+\end{tabularx}
+\end{columns}
+\sources{\refid{S6}{2312.06969v1} Xiao et al., compressed-sensing framework.\quad \refid{A16}{2407.18773v2} R. Zhang et al., tensor decomposition, IEEE WCL 2024.}
+\note{This page compares two verified model-based families. S6 jointly estimates departure and arrival directions and complex gains from designated transmitter and receiver positions. The measurement matrix is determined by those positions; mutual coherence is therefore a useful design diagnostic, rather than an incidental property. The sparse vector and field expressions are compact explanations of the general framework.\par A16 instead uses two-stage successive transmitter/receiver movement, third-order pilot tensors, CP decomposition, and angular/gain recovery. The symbol R denotes a tensor-component rank in the schematic CP expression, not an unconditional equality to the physical path count. Structured movement and identifiability conditions matter. Both approaches use a finite-dimensional propagation structure and may suffer when it is inaccurate.}
+\end{frame}
+
+\begin{frame}[t]{Prior-Aided and Hybrid Acquisition Methods}
+\framesubtitle{Correlation, learned denoisers, and statistical maps reduce different parts of the acquisition burden}
+\fontsize{10}{12.5}\selectfont
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
-\lead{Communication prototype evidence [S7]}
-\par
-S7 reports feedback-controlled motion and received-power scans at \textbf{3.5 / 27.5 GHz}.
-\vspace{1mm}
-\begin{tikzpicture}[x=1cm,y=.75cm]
- \useasboundingbox (0,-.05) rectangle (7.9,2.7);
- \draw[Ink,line width=1.6pt] (.25,.65)--(6.8,.65);
+\lead{Kernel/Bayesian prediction: S-BAR [A15]}
+\[
+ \widehat{\mathbf h}_{\mathcal U}=
+ \mathbf K_{\mathcal U\mathcal S}
+ (\mathbf K_{\mathcal S\mathcal S}+\sigma_e^2\mathbf I)^{-1}
+ \widetilde{\mathbf h}_{\mathcal S}.
+\]
+\minor{Illustrative zero-mean Gaussian-prior predictor, with normalized pilot samples and prior covariance $\mathbf K$.}
+\begin{itemize}\setlength\itemsep{3pt}
+ \item S-BAR combines an experiential kernel, successive sampling, and Bayesian regression.
+ \item Posterior uncertainty guides additional observations; the posterior mean predicts unobserved ports.
+ \item This representative is a \textbf{related FAS port setting}; its kernel is useful prior information.
+\end{itemize}
+\column{.48\textwidth}
+\lead{Physics plus learning: Feng et al. [A13]}
+\begin{tikzpicture}[node distance=4mm]
+ \node[stage,minimum width=65mm,minimum height=8mm,font=\fontsize{9}{11}\selectfont] (cs) {SOMP sparse wideband reconstruction};
+ \node[stage,minimum width=65mm,minimum height=8mm,font=\fontsize{9}{11}\selectfont,below=of cs] (dl) {Swin-Transformer channel denoising};
+ \node[stage,minimum width=65mm,minimum height=8mm,font=\fontsize{9}{11}\selectfont,below=of dl] (bf) {Transformer placement + WMMSE};
+ \draw[arr] (cs)--(dl);\draw[arr] (dl)--(bf);
+\end{tikzpicture}\par
+\minor{A 2026 multiuser wideband example: learning refines a physics-based estimate and supports later design. Training distribution and shared angular structure remain relevant assumptions.}
+\end{columns}
+\par\vspace{2mm}
+\lead{Statistical CSI for 6DMA [A14]:}\quad $\overline p(\mathbf r,\boldsymbol\Omega)=\mathbb E\{|h(\mathbf r,\boldsymbol\Omega)|^2\}$.\par
+\minor{Shao et al. estimate average powers from received-signal covariances at sampled position--rotation pairs, then reconstruct a statistical map using directional sparsity and path information. This is not full instantaneous complex CSI.}
+\sources{\refid{A15}{2312.06551v5} Z. Zhang et al., S-BAR, 2024.\quad \refid{A13}{2602.07870v2} Feng et al., 2026.\quad \refid{A14}{2505.15947v1} Shao et al., 2025.}
+\note{The generic posterior-mean equation illustrates correlation-based prediction; it assumes the covariance/kernel and sample-noise variance are available or learned. It does not reproduce every S-BAR implementation detail. S-BAR is prior-aided Bayesian regression for a related fluid-antenna port setting, not an assumption-free continuous MA estimator.\par A13 is a separate, current hybrid example. It uses simultaneous orthogonal matching pursuit for initial wideband reconstruction, Swin-Transformer denoising, and subsequent Transformer placement with WMMSE beamforming. It is not evidence that a purely data-driven network universally replaces propagation models.\par A14 targets average channel power over six-dimensional position--rotation configurations using covariance-based measurements and directional sparsity. Its statistical output and architecture differ from both instantaneous complex-channel estimation and simple translational MA examples. All three cited works report simulation evidence.}
+\end{frame}
+
+\begin{frame}[t]{Task-Oriented Acquisition: Learn What the System Uses}
+\framesubtitle{Pilot design, feedback, placement, and precoding can be optimized together}
+\fontsize{10}{12.5}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\begin{tikzpicture}[node distance=5mm]
+ \node[stage,minimum width=36mm,minimum height=10mm,font=\fontsize{9}{11}\selectfont] (p) {Learned downlink\\pilots $\mathbf X$};
+ \node[stage,minimum width=36mm,minimum height=10mm,font=\fontsize{9}{11}\selectfont,right=of p] (q) {User encoder\\$B$-bit feedback};
+ \node[stage,minimum width=36mm,minimum height=10mm,font=\fontsize{9}{11}\selectfont,right=of q] (r) {MA position\\selection};
+ \node[stage,minimum width=36mm,minimum height=10mm,font=\fontsize{9}{11}\selectfont,right=of r] (w) {Multiuser\\precoding};
+ \draw[arr] (p)--(q);\draw[arr] (q)--(r);\draw[arr] (r)--(w);
+\end{tikzpicture}\par
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\lead{Joint learning: Ruizhi Zhang et al. [A12]}
+\[
+ \max_{\mathbf X,\{\mathcal F_k\},f_{\rm pos},f_{\rm bf}}
+ \mathbb E\!\left[\sum_k R_k\right].
+\]
+\minor{Compact joint-training view; pilot power, feedback length, candidate positions, and transmission constraints apply.}
+\begin{itemize}\setlength\itemsep{3pt}
+ \item Users compress pilot observations into feedback features.
+ \item The BS maps feedback to positions and precoders without requiring an explicit complete CSI estimate.
+ \item Instantaneous and slower statistical placement variants address different overhead regimes.
+\end{itemize}
+\column{.48\textwidth}
+\lead{Research question: accuracy for which decision?}
+\[
+ \Delta J=J(\mathbf H,\mathbf r^\star)
+       -J(\mathbf H,\widehat{\mathbf r}).
+\]
+\minor{Illustrative decision loss under the true channel: low global reconstruction error need not imply the best layout decision.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{22mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Budget & Pilots, feedback bits, movement, and online inference.\\[1mm]
+Errors & Measurement noise, quantization, stale CSI, and position mismatch.\\[1mm]
+Validation & Downstream rate or reliability on new channel conditions, with matched budgets.\\
+\bottomrule
+\end{tabularx}
+\end{columns}
+\sources{\refid{A12}{2509.10487v1} R. Zhang et al., joint channel acquisition and communication optimization, 2025.\quad \refid{S1}{2502.17905v1} Zhu et al., Sec. IV-D.}
+\note{This page changes the objective from recovering every channel entry to collecting the information required by communication decisions. The A12 framework jointly trains downlink pilots, limited-bit feedback, antenna-position selection, and multiuser precoding. It discretizes the candidate region and uses simulated training distributions. Its received-pilot-to-feedback pathway does not require a separate explicit complete-channel reconstruction stage.\par The objective is a compact explanation of the joint design, not a transcription of every paper constraint. Delta J is an explanatory decision-quality metric, not a reported numerical result from A12. A fair comparison must account for pilot energy/length, feedback bits, movement, inference, and channel aging. A low NMSE estimator can still make an unfavorable position decision if its errors occur at critical candidates. Training and distribution dependence remain costs even when online inference is fast.}
+\end{frame}
+
+\begin{frame}[t]{Implementation: From Position Commands to RF Evidence}
+\framesubtitle{Hardware feedback closes the gap between an optimized layout and a usable channel}
+\fontsize{10}{12.5}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\lead{Measured prototype: Dong et al. [S7]}
+\par\vspace{1mm}
+\begin{tabularx}{\linewidth}{@{}p{19mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Carrier} & \textbf{Verified scan configuration}\\
+\midrule
+3.5 GHz & 1D horizontal motion; step $0.01\lambda$.\\[1mm]
+27.5 GHz & 2D square scan; step $0.05\lambda$.\\
+\bottomrule
+\end{tabularx}
+\par\vspace{1mm}
+\begin{tikzpicture}[x=1cm,y=.72cm]
+ \useasboundingbox (0,0) rectangle (7.7,2.6);
+ \draw[Ink,line width=1.5pt] (.25,.65)--(6.8,.65);
  \draw[Ink,line width=.6pt] (.25,.43)--(6.8,.43);
  \draw[fill=Pale,draw=Ink] (2.5,.43) rectangle (3.5,1.02);
  \draw[Ink,line width=1pt] (3,1.02)--(3,2.1);
  \draw[Ink] (3,1.78)--(2.6,2.12);\draw[Ink] (3,1.78)--(3.4,2.12);
- \draw[<->,Wine,line width=.8pt] (.65,1.32)--(2.3,1.32);
- \node[font=\fontsize{8.5}{10}\selectfont,text=Wine] at (1.45,1.67) {Commanded motion};
- \node[font=\fontsize{8.5}{10}\selectfont,align=left,anchor=west] at (4.1,1.72) {Antenna and carriage\\Actual position $\mathbf r+\delta\mathbf r$};
- \draw[lightarr] (4.05,1.45)--(3.25,1.05);
- \node[font=\fontsize{8.5}{10}\selectfont,text=Ink] at (3.5,.05) {Finite travel; position feedback and settling};
+ \draw[<->,Wine] (.65,1.32)--(2.3,1.32);
+ \node[font=\fontsize{8.5}{10}\selectfont,text=Wine] at (1.45,1.68) {Position command};
+ \node[font=\fontsize{8.5}{10}\selectfont,align=left,anchor=west] at (4.1,1.7) {Antenna + carriage\\Actual $\mathbf r+\delta\mathbf r$};
+ \node[font=\fontsize{8.5}{10}\selectfont] at (3.5,.05) {Feedback-controlled positioning stage};
 \end{tikzpicture}\par
-\minor{Positioning-stage schematic; communication measurements.}
+\minor{S7 measures received power after the commanded position is reached. The drawing is a functional schematic.}
+\par\vspace{1mm}
+\textbf{Evidence:} scan power variation. Net throughput also requires overhead accounting.
+\column{.48\textwidth}
+\lead{Control and system-level research questions}
+\begin{tikzpicture}[node distance=6mm and 8mm]
+ \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont] (m) {Acquire CSI\\and position};
+ \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont,right=of m] (s) {Select target\\configuration};
+ \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont,below=of s] (a) {Actuate\\and settle};
+ \node[stage,minimum width=31mm,minimum height=8mm,font=\fontsize{8.5}{10}\selectfont,below=of m] (v) {Verify RF\\response};
+ \draw[arr] (m)--(s);\draw[arr] (s)--(a);\draw[arr] (a)--(v);\draw[arr] (v)--(m);
+\end{tikzpicture}\par
 \vspace{1mm}
-\lead{Position accuracy is also phase accuracy}
 \[
  \delta\phi_i=\frac{2\pi}{\lambda}\mathbf u_i^{\mathsf T}\delta\mathbf r,
- \qquad |\delta\phi_i|\leq\frac{2\pi}{\lambda}\|\delta\mathbf r\|
+ \qquad T_{\rm over}=T_{\rm acq}+T_{\rm move}+T_{\rm settle}.
 \]
-\minor{Far-field path model with $\|\mathbf u_i\|\leq1$. For a fixed error in metres, shorter wavelengths are more sensitive. Timely CSI is also required.}
-\column{.48\textwidth}
-\lead{Closed-loop operation}
-\par\vspace{2mm}
-\begin{tikzpicture}[node distance=8mm and 10mm]
- \node[stage,minimum width=31mm,font=\fontsize{9}{11}\selectfont] (measure) {Acquire channel\\and position};
- \node[stage,minimum width=31mm,font=\fontsize{9}{11}\selectfont,right=of measure] (select) {Optimize target\\position};
- \node[stage,minimum width=31mm,font=\fontsize{9}{11}\selectfont,below=of select] (move) {Actuate and\\settle};
- \node[stage,minimum width=31mm,font=\fontsize{9}{11}\selectfont,below=of measure] (update) {Verify response\\and update};
- \draw[arr] (measure)--(select);\draw[arr] (select)--(move);
- \draw[arr] (move)--(update);\draw[arr] (update)--(measure);
-\end{tikzpicture}\par
-\vspace{2mm}
-\[
- T_{\mathrm{over}}=T_{\mathrm{acq}}+T_{\mathrm{move}}+T_{\mathrm{settle}}
-\]
-\[
- R_{\mathrm{eff}}=\left(1-\frac{T_{\mathrm{over}}}{T}\right)_{+}R_{\mathrm{data}}
-\]
-\minor{Illustrative block of duration $T$, with nonoverlapping overhead and data at rate $R_{\mathrm{data}}$.}
-\vspace{1mm}
-
+\begin{itemize}\setlength\itemsep{3pt}
+ \item \textbf{Accuracy:} wavelength-scale phase sensitivity couples positioning error to RF performance.
+ \item \textbf{Timeliness:} channel information must remain useful through acquisition and motion.
+ \item \textbf{Net benefit:} rate after time/energy overhead.
+\end{itemize}
 \end{columns}
-\sources{\refid{S7}{2408.08588v1} Dong et al., Movable Antenna for Wireless Communications: Prototyping and Experimental Results.}
-\note{\textbf{Zhang, 70 seconds.} First describe the actual evidence: feedback-controlled mechanical prototypes, scans at 3.5 and 27.5 GHz, and received-power measurements compared with models. The rail drawing is a functional schematic, not a reconstruction of the published hardware.\par Use the phase-error expression to explain why a given positioning error becomes more important at shorter wavelengths. It follows directly from the far-field path-response phase and does not establish a particular hardware error value. Then trace acquisition, target selection, actuation and settling, and verification.\par The effective-rate equation is illustrative accounting under explicitly nonoverlapping overhead and data periods; it is not an S7 throughput result and is not a universal scheduling formula. Explain why motion time, acquisition time, settling, and environment variation must be considered together. Transition to the further tasks made possible by geometry control.}
+\sources{\refid{S7}{2408.08588v1} Dong et al., Prototyping and Experimental Results, 2024.\quad \refid{S1}{2502.17905v1} Zhu et al., tutorial, Sec. V.}
+\note{The primary prototype uses feedback control to ensure that power measurements occur after the movable antenna reaches its designated position. The two verified scan settings are 3.5 GHz with one-dimensional horizontal steps of 0.01 wavelength and 27.5 GHz with two-dimensional square scans at 0.05 wavelength. The schematic indicates functional motion and position feedback, not unverified sensor specifications.\par The phase-error relation follows from the far-field path-response model. It explains wavelength sensitivity but does not claim a particular measured positioning error. The timing expression lists serial overhead components; actual protocols may overlap some operations. Evaluation should therefore use the implemented protocol, RF measurements, total motion/measurement cost, and information validity, rather than interpreting power peak-to-trough contrast as net throughput.}
 \end{frame}
 
-% 7. Sensing geometry. Hong, 70 seconds.
-\presenter{Jinrui Hong}{7:00--8:10}
-\begin{frame}[t]{Array Geometry, Angular Resolution, and Ambiguity}
-\framesubtitle{A larger aperture can improve local sensitivity while introducing ambiguous directions}
-\small
+% Expanded sensing / ISAC research section. Six slides; no timing bound.
+% Standard macros supplied by main: \lead, \minor, \sources, \refid.
+\begin{frame}[t]{Sensing Research: What Should the Geometry Optimize?}
+\framesubtitle{The research question changes the information metric, variables, and method}
+\fontsize{10}{12.5}\selectfont
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
-\includegraphics[width=\textwidth,height=36mm,keepaspectratio]{figures/sensing.pdf}\par
-\minor{Six isotropic, uncoupled elements in every layout. Both large apertures are $8\lambda$; the nonuniform example is not optimized.}
-\vspace{1mm}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{35mm}>{\raggedright\arraybackslash}p{61mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Research question} & \textbf{Geometry and performance metric} & \textbf{Representative route}\\
+\midrule
+Single-target precision & Static layout; angle CRB and actual MSE & Closed-form 1D; coordinate optimization in 2D [S8]\\
+Multi-target coverage & Common layout; coverage over random target angles & Sample-average matrix-CRB objective [I15]\\
+Sensing during motion & Trajectory; information across time and space & Closed-form 1D; 2D coordinate alternation [I14]\\
+Deployment robustness & Position error, clutter, uncertain angles & Open deployment question: calibration and uncertainty-aware design [S1,S2]\\
+\bottomrule
+\end{tabularx}\par
+\par\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\lead{Local information is a model-based quantity}
+\[
+ \mathbf J_{\mathrm{eff}}
+ =\mathbf J_{\xi\xi}-\mathbf J_{\xi\nu}
+ \mathbf J_{\nu\nu}^{-1}\mathbf J_{\nu\xi},
+ \qquad \mathrm{CRB}_{\xi}=\mathbf J_{\mathrm{eff}}^{-1}.
+\]
+\minor{$\xi$: target parameters; $\nu$: nuisance amplitudes. Relevant information blocks must be invertible.}
+\column{.45\textwidth}
+\lead{Evidence must match the claim}\par
+A local CRB describes precision near the true angle. Actual MSE must also capture ambiguity and model mismatch.
+\end{columns}
+\sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial.\quad \refid{S2}{2602.17977v1} Ma et al., survey.\quad \refid{S8}{2405.01215v1} Ma et al.\quad \refid{I14}{2509.14905v2} Ma et al.\quad \refid{I15}{2511.18907v1} Mao et al.}
+\note{This slide maps research questions, rather than treating sensing as a single CRB minimization problem. The first three rows identify concrete studies. The deployment row collects model and implementation questions from the tutorial and survey; it is not a claim of a validated robust prototype. The Fisher-information expression is the standard nuisance-parameter elimination principle. Local CRB and actual error are different evaluation levels.}
+\end{frame}
+
+\begin{frame}[t]{Local Angular Precision and Global Ambiguity}
+\framesubtitle{Aperture and spatial sampling must be considered together}
+\fontsize{10}{12.5}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\includegraphics[width=\textwidth,height=31mm,keepaspectratio]{figures/sensing.pdf}\par
+\minor{Original ideal-array calculation: six isotropic, uncoupled elements. The two large apertures are both $8\lambda$; the nonuniform example is not optimized.}
+\par\vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
-\lead{Directional similarity}
+\lead{Which directions produce similar observations?}
 \[
  a_n(\theta)=e^{\mathrm j(2\pi/\lambda)r_n\sin\theta},\qquad
- \rho(\theta,0)=\frac{|\mathbf a^{\mathrm H}(0)\mathbf a(\theta)|^2}{N^2}
+ \rho(\theta,0)=\frac{|\mathbf a^{\mathrm H}(0)\mathbf a(\theta)|^2}{N^2}.
 \]
-\minor{Angles are measured from broadside. $\rho\approx1$ means similar responses. For uniform spacing $d=1.6\lambda$, $\sin\theta=\pm\lambda/d$ creates repeated peaks near $\pm38.7^\circ$.}
+Angles are measured from broadside. With $d=1.6\lambda$, repeated peaks occur at $\sin\theta=\pm\lambda/d$, near $\pm38.7^\circ$.
 \column{.47\textwidth}
-\lead{Local angle-estimation sensitivity}
+\lead{What controls local angle sensitivity?}
 \[
- \mathrm{CRB}_{\theta}\ \propto\
- \frac{1}{\mathrm{SNR}\,\cos^2\theta
- \sum_n(x_n-\bar x)^2},\quad x_n=\frac{r_n}{\lambda}
+ \mathrm{CRB}_{\theta}\propto
+ \frac{1}{\mathrm{SNR}\cos^2\theta\sum_n(x_n-\bar x)^2},
+ \quad x_n=r_n/\lambda.
 \]
-\minor{Single far-field source, white noise, unknown complex amplitude. Geometry helps locally; ambiguity still affects MSE. Curves show similarity, not CRB.}
+\minor{Single far-field source, white noise, unknown complex amplitude, and fixed observation budget. Larger position variance helps locally; the plotted similarity is neither CRB nor estimator MSE.}
 \end{columns}
-\sources{\refid{S8}{2405.01215v1} Ma, Zhu \& Zhang, Movable Antenna Enhanced Wireless Sensing Via Antenna Position Optimization.}
-\note{\textbf{Hong, 70 seconds.} Each layout uses six isotropic, uncoupled elements. The compact uniform array has aperture 2.5 wavelengths; the sparse uniform and nonuniform examples both have aperture eight wavelengths. Compare the response around broadside and at the repeated peaks. For spacing 1.6 wavelengths, the first repeated direction satisfies sin(theta)=1/1.6, giving approximately 38.682 degrees. The irregular example alters sidelobes and removes these exact replicas, without establishing universal optimality.\par Define the steering vector and squared normalized inner product. Next distinguish local information from global ambiguity. The CRB proportionality is the standard single-source far-field white-noise setting with unknown complex amplitude; $x_n$ are positions normalized by wavelength. It explains why the variance of element positions matters locally. Constants, snapshots, and amplitude factors are absorbed into the proportionality and SNR.\par Similarity curves are not CRBs or estimator MSE. Larger aperture alone is not a guarantee of globally accurate estimation, and angular estimation error is not automatically a position or range error.}
+\sources{\refid{S8}{2405.01215v1} Ma, Zhu and Zhang, Movable Antenna Enhanced Wireless Sensing Via Antenna Position Optimization.}
+\note{Use the three arrays to separate local resolution from repeated directional responses. The displayed correlation is a deterministic steering-vector calculation. The local proportionality follows the single-source far-field model after eliminating the unknown complex amplitude. Global alias errors and low-SNR estimator behavior are not represented by this local bound.}
 \end{frame}
 
-% 8. ISAC. Hong, 65 seconds.
-\presenter{Jinrui Hong}{8:10--9:15}
-\begin{frame}[t]{ISAC with a Shared Array Layout}
-\framesubtitle{Choose a common geometry for user-rate and angle-estimation requirements}
-\small
+\begin{frame}[t]{Sensing Methods Depend on the Geometry Model}
+\framesubtitle{Closed-form structure, local surrogates, trajectories, and statistical coverage}
+\fontsize{10}{12.5}\selectfont
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
-\begin{columns}[T,onlytextwidth]
-\column{.45\textwidth}
-\begin{tikzpicture}[x=1cm,y=.70cm]
- \useasboundingbox (0,0) rectangle (7.3,3.3);
- \foreach \y in {.7,1.2,1.7,2.2}{\node[antenna,fill=Ink] at (.7,\y) {};}
- \draw[Ink,line width=.6pt] (.7,.45)--(.7,2.45);
- \node[font=\fontsize{8.5}{10}\selectfont] at (1.0,.1) {Shared MA array};
- \node[font=\small,align=center] at (6.1,2.65) {Users};
- \node[font=\small,align=center] at (6.1,.8) {Target};
- \draw[arr,Teal,line width=1pt] (1.15,2.05)--(5.35,2.65);
- \draw[arr,Wine,line width=1pt] (1.15,1.05)--(5.35,.8);
- \draw[arr,Wine,dashed] (5.35,.45)--(1.15,.7);
- \node[font=\fontsize{8.5}{10}\selectfont,text=Teal] at (3.25,2.65) {Downlink rate};
- \node[font=\fontsize{8.5}{10}\selectfont,text=Wine] at (3.25,1.35) {Sensing illumination};
- \node[font=\fontsize{8.5}{10}\selectfont,text=Wine] at (3.8,.12) {Echo};
-\end{tikzpicture}\par
-\includegraphics[width=\linewidth,height=25mm,keepaspectratio]{figures/tradeoff.pdf}\par
-\minor{Conceptual feasible-set illustration. Relaxing a CRB upper bound can admit more communication-oriented layouts; the curve has no numerical data.}
-\column{.51\textwidth}
-\lead{Representative formulation in [S9]}
-\[
- \max_{\mathbf r\in\mathcal R}\ \bar R(\mathbf r)
- \quad\mathrm{s.t.}\quad
- \begin{cases}
- \overline{\mathrm{CRB}}_u(\mathbf r)\leq\eta,\\
- \overline{\mathrm{CRB}}_v(\mathbf r)\leq\eta.
- \end{cases}
-\]
-\[
- \bar R(\mathbf r)=\mathbb E_{\mathbf q}
- \bigl[R^{\star}_{\min}(\mathbf r,\mathbf q)\bigr],\qquad
- \|\mathbf r_n-\mathbf r_m\|\geq d_{\min},\ n\ne m
-\]
-\minor{$R^{\star}_{\min}$ includes instantaneous precoding optimization; $\mathbf q$ describes user locations. Using S9's angular convention, $u=\sin\theta\cos\phi$ and $v=\cos\theta$.}
-\vspace{1mm}
-\begin{itemize}\setlength\itemsep{3pt}
- \item \textbf{Slow geometry:} place using statistical CSI.
- \item \textbf{Fast precoding:} adapt to instantaneous CSI.
- \item \textbf{Resource sharing:} separate time/frequency slots.
-\end{itemize}
-\minor{CRB is a model-based precision bound. S9 reports numerical comparisons; this curve is qualitative.}
-\end{columns}
-\sources{\refid{S9}{2501.07318v2} Ma, Zhu \& Zhang, Movable Antenna Enhanced Integrated Sensing and Communication Via Antenna Position Optimization.}
-\note{\textbf{Hong, 65 seconds.} A common array layout influences both downlink channels and the angular information in target echoes. The two requirements can favor different element positions. Describe the two time scales in S9: statistical CSI guides slower placement, while instantaneous CSI guides precoding. The compact optimization maximizes expected minimum-user rate under the paper's two sensing-CRB constraints and geometry constraints. The direction parameters are u=sin(theta)cos(phi) and v=cos(theta), rather than theta and phi themselves.\par $R_{\min}^{\star}$ includes instantaneous precoding optimization and the expectation averages over random user locations. The notation is a compact explanation rather than a transcription of every constraint in the paper. The overlined CRBs refer to the sensing bounds used in S9. Communication and sensing share array hardware but occupy separate time or frequency resources.\par The plotted increasing curve illustrates the feasible-set logic of relaxing an upper-bound constraint. It has no numerical scale and does not reproduce a paper result, identify a specific optimum, or guarantee a strict gain. CRB is a statistical accuracy bound, not the observed error of a particular estimator.}
-\end{frame}
-
-% 9. Summary. Hong, 45 seconds.
-\presenter{Jinrui Hong}{9:15--10:00}
-\begin{frame}[t]{Position Design Connects Performance and Implementation}
-\framesubtitle{The same spatial channel model supports several distinct research objectives}
-\small
-\setlength{\parskip}{1pt}
-\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
-\[
- y[m]=\sum_lh_l[m;\mathbf r]s[m-l]+z[m],
- \qquad \mathbf r\in\mathcal R
-\]
-\vspace{1mm}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{35mm}>{\raggedright\arraybackslash}p{57mm}>{\raggedright\arraybackslash}p{74mm}@{}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{56mm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Research area} & \textbf{Performance objective} & \textbf{Information and design variables}\\
+\textbf{Setting} & \textbf{Method} & \textbf{Scope and evidence}\\
 \midrule
-\textcolor{Teal}{\textbf{Communication}} & Reliability, capacity, or minimum user power & Candidate-layout CSI; positions with covariance, powers, and receive combiners\\
-\textcolor{Wine}{\textbf{Acquisition and control}} & Prediction accuracy with practical overhead & Spatial samples and structure; pilot positions, feedback, and update policy\\
-\textcolor{Teal}{\textbf{Sensing and ISAC}} & Angular precision and communication--sensing tradeoffs & Steering responses and user statistics; a shared geometry and transmission strategy\\
+Static 1D / special 2D [S8] & Angle CRB; closed-form geometry & Interval or specified circular cases; analytical optimum\\
+General 2D [S8] & Coordinate AO with SCA subproblems & Convex region and spacing; local CRB/MSE simulations\\
+Moving receiver [I14] & 1D closed form; 2D coordinate AO & Time and travel constraints; analysis and simulation\\
+Several targets [I15] & Expected trace CRB; Monte Carlo and swarm gradient & Specified angle distribution; CRB/MSE simulations\\
 \bottomrule
-\end{tabular}\par
-\vspace{2mm}
+\end{tabularx}\par
+\par\vspace{2mm}
+\lead{A distribution-aware objective introduces a sampling problem}
+\[
+ \min_{\mathbf p\in\mathcal P}\;
+ \mathbb E_{\boldsymbol\theta}\!\left[\operatorname{tr}
+ \mathbf C(\mathbf p,\boldsymbol\theta)\right]
+ \;\approx\;
+ \min_{\mathbf p\in\mathcal P}\frac1Q\sum_{q=1}^{Q}
+ \operatorname{tr}\mathbf C(\mathbf p,\boldsymbol\theta^{(q)}).
+\]
+\minor{$\mathbf C$ is the CRB matrix. Validate on fresh target draws and with an actual estimator; numerical improvements do not establish a hardware guarantee.}
+\sources{\refid{S8}{2405.01215v1} Ma et al., Secs. II--IV.\quad \refid{I14}{2509.14905v2} Ma et al., trajectory optimization.\quad \refid{I15}{2511.18907v1} Mao et al., multi-target sensing.}
+\note{Explain why there is no universal best geometry algorithm. Symmetry and a simple interval can allow closed-form analysis. General 2D coordinates lead to nonconvex constraints and local convex approximations. A moving receiver optimizes a trajectory instead of a static snapshot. A multi-target distribution changes the objective to a matrix-valued, statistical coverage criterion. The final validation recommendation is a methodological interpretation; it does not attribute an unreported experiment to any paper.}
+\end{frame}
+
+\begin{frame}[t]{ISAC Objectives and Resource Sharing Are Separate Choices}
+\framesubtitle{Identify the sensing metric and the sharing architecture before comparing methods}
+\fontsize{10}{12.5}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}
-\lead{Performance objectives choose the geometry}\par
-Signal strength, MIMO separability, interference, and sensing may favor different layouts.
-\column{.48\textwidth}
-\lead{Information and control determine feasibility}\par
-Useful designs tolerate CSI and positioning errors, remain timely, and justify measurement and motion costs.
+\column{.49\textwidth}
+\lead{Communication with a sensing requirement}
+\[
+ \max_{\mathbf p,\mathbf W} R_{\mathrm c}(\mathbf p,\mathbf W)
+ \quad\text{s.t.}\quad D_{\mathrm s}(\mathbf p,\mathbf W)\leq\eta.
+\]
+\lead{Sensing with user-quality requirements}
+\[
+ \min_{\mathbf p,\mathbf W} D_{\mathrm s}(\mathbf p,\mathbf W)
+ \quad\text{s.t.}\quad \mathrm{SINR}_k\geq\gamma_k,\ \forall k.
+\]
+\lead{Weighted communication--sensing utility}
+\[
+ \max_{\mathbf p,\mathbf W}\;
+ \omega\widetilde R_{\mathrm c}+(1-\omega)\widetilde U_{\mathrm s},
+ \quad 0\leq\omega\leq1.
+\]
+\minor{$\mathbf p$: antenna coordinates; $\mathbf W$: signal design. $D_{\mathrm s}$ is a sensing loss (e.g., CRB); $U_{\mathrm s}$ is a sensing benefit (e.g., MI). Normalize metrics; threshold and weight sweeps may cover different nonconvex boundaries.}
+\column{.47\textwidth}
+\lead{Shared geometry, orthogonal resources [S9]}\par
+The array layout is shared; communication and sensing occupy separate time or frequency blocks.
+\par\vspace{2mm}
+\lead{A shared transmit signal [I12,I13]}
+\[
+ \mathbf x(t)=\mathbf W\mathbf s(t),\quad
+ y_k(t)=\mathbf h_k^{\mathrm H}(\mathbf p)\mathbf x(t)+n_k(t),
+\]
+\[
+ \mathbf Y_{\mathrm e}=\mathbf G(\mathbf p,\boldsymbol\xi)\mathbf X+\mathbf N.
+\]
+The data signal also illuminates the target; clutter and self-interference require model-specific treatment [I13].
+\par\vspace{2mm}
+\textbf{Comparison rule:} report sharing, design variables, and the sensing metric. MI, CRB, and MSE are distinct.
 \end{columns}
-\sources{\refid{S1}{2502.17905v1} Zhu et al., A Tutorial on Movable Antennas for Wireless Networks.\qquad \refid{S2}{2602.17977v1} Ma et al., survey.}
-\note{\textbf{Hong, 45 seconds.} Return to the course model, now with position dependence made explicit. The table summarizes the links among the three sections rather than adding a new application. Communication sets objectives such as reliability, capacity, or user power. Acquisition and control supply candidate-position knowledge and reliable execution. Sensing and ISAC use geometry to shape angular information while meeting communication requirements.\par A useful system-level comparison matches hardware, training, bandwidth, and motion resources. Mention CSI error, positioning error, and timeliness as the conditions already developed in the talk. Close without opening a separate discussion section or introducing a new research direction.}
+\sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial, sensing/ISAC survey.\quad \refid{S9}{2501.07318v2} Ma et al.\quad \refid{I12}{2407.11875v1} Qin et al.\quad \refid{I13}{2408.00413v3} Peng et al.}
+\note{The three mathematical forms are generic organizing formulations, not verbatim reconstructions of every cited optimization problem. The first two use a sensing loss $D_s$, while the weighted form uses a sensing benefit $U_s$. Normalize metrics before choosing a weight. Separate architectural sharing from objective choice: S9 shares geometry but orthogonalizes resources; Qin and Peng reuse a communication data signal for sensing. The last echo equation omits architecture-specific interference terms for clarity.}
+\end{frame}
+
+\begin{frame}[t]{A Statistical-CSI ISAC Design: Shared Geometry in [S9]}
+\framesubtitle{Slow array placement and fast user-dependent precoding are different design layers}
+\fontsize{10}{12.5}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{columns}[T,onlytextwidth]
+\column{.50\textwidth}
+\lead{Sample-average joint formulation}
+\[
+ \max_{\mathbf p\in\mathcal P}\;
+ \frac1Q\sum_{q=1}^{Q}\max_{\mathbf W^{(q)}}\min_k
+ R_k(\mathbf p,\mathbf W^{(q)},\mathbf u_k^{(q)})
+\]
+\[
+ \text{s.t.}\quad
+ \overline{\mathrm{CRB}}_u(\mathbf p)\leq\eta,\qquad
+ \overline{\mathrm{CRB}}_v(\mathbf p)\leq\eta.
+\]
+\minor{$Q$ samples approximate the expectation. $\mathcal P$ enforces region/spacing constraints; precoders obey a power bound. Users occupy known 3D zones with LoS links.}
+\par\vspace{1mm}
+\lead{Geometry couples the two angular coordinates}
+\[
+ G_y=\operatorname{var}(\mathbf y)
+ -\frac{\operatorname{cov}(\mathbf y,\mathbf z)^2}
+ {\operatorname{var}(\mathbf z)},\qquad
+ \overline{\mathrm{CRB}}_u=\frac{\zeta}{G_y}.
+\]
+\minor{The second bound swaps $y,z$. S9 uses $u=\sin\theta\cos\phi$, $v=\cos\theta$; $\zeta$ collects fixed sensing parameters.}
+\column{.46\textwidth}
+\lead{The proposed method restricts signaling to ZF}
+\[
+ \gamma_q(\mathbf p)=
+ \frac{P}{\sigma_z^2\operatorname{tr}
+ [ (\mathbf H_q^{\mathrm H}\mathbf H_q)^{-1}]},
+ \qquad R_q=\log_2(1+\gamma_q).
+\]
+\minor{ZF requires enough BS antennas and full-column-rank $\mathbf H_q$. It restricts the formal joint problem.}
+\par\vspace{1mm}
+\begin{enumerate}\setlength\itemsep{3pt}
+ \item Sample user locations to average the ZF rate.
+ \item Alternate horizontal and vertical array coordinates.
+ \item Solve a convex feasible-direction subproblem and line search.
+\end{enumerate}
+\par\vspace{1mm}
+\textbf{Scope:} shared hardware with separate time/frequency blocks; the communication--sensing gains are numerical results under the stated model.
+\end{columns}
+\sources{\refid{S9}{2501.07318v2} Ma, Zhu and Zhang, Movable Antenna Enhanced Integrated Sensing and Communication Via Antenna Position Optimization, Secs. II--IV.}
+\note{Distinguish the formal objective from its ZF restriction before explaining the layout updates. The presentation claims neither global optimality nor experimental validation.}
+\end{frame}
+
+\begin{frame}[t]{Representative ISAC Methods Use Different System Models}
+\framesubtitle{The same label does not imply the same hardware, resource sharing, or sensing metric}
+\fontsize{10}{12.5}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{34mm}>{\raggedright\arraybackslash}p{69mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Study and sharing} & \textbf{Objective and method} & \textbf{Hardware and model assumptions}\\
+\midrule
+\textbf{Ma et al. [S9]}\par Shared geometry; separate blocks & Expected minimum rate under CRB limits; ZF and coordinate AO & Statistical-CSI BS geometry; separate resource blocks\\
+\textbf{Qin et al. [I12]}\par Same data-bearing signal & Minimize angle CRB under user SINR; AO with semidefinite relaxation and successive convex approximation & Fixed BS Tx; movable BS Rx and user antennas; the transmitted data signal also creates target echoes\\
+\textbf{Peng et al. [I13]}\par Same signal, full duplex & Weighted user rates and sensing MI; fractional programming, AO, KKT beam updates and coarse-to-fine position search & Movable Tx/Rx arrays; target, clutter, and near-field self-interference are modeled\\
+\bottomrule
+\end{tabularx}\par
+\par\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\lead{What the evidence supports}\par
+These studies provide model-based analysis and numerical comparisons. Their objective values and baselines must be interpreted within each paper's model.
+\column{.47\textwidth}
+\lead{What a fair comparison must control}\par
+Array size, power, bandwidth, observation time, channel knowledge, motion costs, and self-interference treatment can change the apparent advantage.
+\end{columns}
+\sources{\refid{S9}{2501.07318v2} Ma et al.\quad \refid{I12}{2407.11875v1} Qin et al., CRB minimization.\quad \refid{I13}{2408.00413v3} Peng et al., self-interference-aware joint optimization.}
+\note{Use this comparison to prevent overgeneralizing S9's orthogonal-resource architecture to all MA-ISAC. Qin uses a fixed transmit array with movable receive and user antennas. Peng models same-signal full-duplex sensing with clutter and direct self-interference. Its sensing metric is mutual information, not CRB. The listed evidence is analytical or simulated rather than hardware validation. The fairness checklist is a methodological synthesis.}
+\end{frame}
+
+\begin{frame}[t]{Choosing a Method Starts with Available Information}
+\framesubtitle{A solver is useful only when its channel knowledge, data, and time scale match the system}
+\dense
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{61mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Available information} & \textbf{Representative method families} & \textbf{What must be checked?}\\
+\midrule
+Accurate parametric CSI and a feasible movement region & Analytical subproblems; alternating geometry/signaling updates; SCA and line search & Model validity, initialization, local convergence, and geometry constraints.\\[2mm]
+No explicit CSI, but measurable objective values & Zeroth-order search using repeated power or performance measurements & Measurement count, noise, exploration travel, and channel stability.\\[2mm]
+Limited pilots with path or covariance structure & Compressed sensing, tensor decomposition, and Bayesian reconstruction & Identifiability, spatial sampling, model mismatch, and complex-CSI error.\\[2mm]
+Representative training data or slowly varying statistics & Learned acquisition/design, hybrid inference, and statistical placement & Distribution shift, feedback cost, fast adaptation, and physical feasibility.\\
+\bottomrule
+\end{tabularx}
+\par\vspace{3mm}
+\textbf{Fair evaluation:} compare complete systems under matched information, hardware, and resource budgets.
+\sources{\refid{S4}{2210.05396v1} MIMO.\quad\refid{C12}{2408.04951v2} CSI-free search.\quad\refid{S6}{2312.06969v1} sparse acquisition.\quad\refid{S7}{2408.08588v1} prototype.}
+\note{Summarize the algorithmic choices across the preceding sections. A method should be selected around the information that is actually available. Parametric optimization assumes trustworthy channel models; black-box methods trade model knowledge for repeated measurements; structured reconstruction trades pilots against model assumptions; learning and statistical design trade online effort against training and generalization. Emphasize fair system-level comparisons rather than ranking all algorithms with one simulated objective value.}
+\end{frame}
+
+\begin{frame}[t]{Summary: What MA Adds and What Its Methods Require}
+\framesubtitle{Geometry, spatial information, and signal processing must be designed together}
+\dense
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{70mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Research direction} & \textbf{Main result of the research map} & \textbf{Evidence and practical conditions}\\
+\midrule
+\textcolor{Teal}{\textbf{Communication}} & Position changes channel gain and spatial relationships. Methods jointly design positions with power, covariance, or receive processing. & Analytical and numerical studies, with communication prototypes; CSI and movement costs shape operating gains.\\[2mm]
+\textcolor{Wine}{\textbf{Channel acquisition}} & Candidate-position channels must be inferred. Sparse, tensor, Bayesian, and learned methods use different structural or data assumptions. & Validate complex CSI, decision quality, pilot/feedback overhead, and robustness to environment changes.\\[2mm]
+\textcolor{Teal}{\textbf{Sensing and ISAC}} & Geometry changes local angular information and ambiguity. Joint designs impose sensing bounds and communication requirements. & Resource sharing and target models differ across studies; CRBs, estimation error, and hardware evidence must be distinguished.\\
+\bottomrule
+\end{tabularx}
+\par\vspace{3mm}
+\lead{The central design question}\par
+Which feasible geometry is useful for the task, can be learned with affordable information, and can be executed accurately while that information remains relevant?
+\sources{\refid{S1}{2502.17905v1} Zhu et al., tutorial.\qquad\refid{S2}{2602.17977v1} Ma et al., survey.}
+\note{Close the research survey by connecting the three areas. Communication selects performance objectives, acquisition supplies candidate-position information, and sensing/ISAC introduces additional geometry-dependent objectives and constraints. The literature contains several method families rather than one universal optimizer. Stress the distinction between analysis, simulation, and prototype evidence, and finish with the joint requirement of useful geometry, affordable information, and reliable execution. No separate discussion slide is included.}
 \end{frame}
 
 \pdfstringdefDisableCommands{\def\translate#1{#1}}
 \appendix
-\backuptrue
-\presenter{References}{Appendix}
-\begin{frame}[t,noframenumbering]{References I: Course, Surveys, and Communication}
-\framesubtitle{Course material and representative MA studies}
-\fontsize{9}{12}\selectfont
-\renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{7mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
- [C1] & EE6603, Lecture 2, p.14, \textit{Discrete-time Input/Output Model}.  \href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/materials/02_lectures/6603_Lecture2.pdf}{Course lecture PDF}\\[2mm]
- [S1] & L. Zhu et al. \textit{A Tutorial on Movable Antennas for Wireless Networks}. 2025. \href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}.\\[2mm]
- [S2] & W. Ma et al. \textit{A Survey on Reconfigurable and Movable Antennas for Wireless Communications and Sensing}. 2026. \href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}.\\[2mm]
- [S3] & L. Zhu, W. Ma, R. Zhang. \textit{Modeling and Performance Analysis for Movable Antenna Enabled Wireless Communications}. v2, 2024. \href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}.\\[2mm]
- [S4] & W. Ma, L. Zhu, R. Zhang. \textit{MIMO Capacity Characterization for Movable Antenna Systems}. 2022. \href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}.\\[2mm]
- [S5] & L. Zhu et al. \textit{Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization}. v2, 2024. \href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}.\\[2mm]
+\begin{frame}[t,noframenumbering]{References I: Foundations and Communication}
+\framesubtitle{Primary sources for research questions, models, and solution methods}
+\fontsize{9}{11.5}\selectfont
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
+[C1] & EE6603, Lecture 2, p.14, \textit{Discrete-time Input/Output Model}. \href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/materials/02_lectures/6603_Lecture2.pdf}{Course lecture PDF}.\\[2mm]
+[S1] & L. Zhu et al. \textit{A Tutorial on Movable Antennas for Wireless Networks}. 2025. \href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}.\\[2mm]
+[S2] & W. Ma et al. \textit{A Survey on Reconfigurable and Movable Antennas for Wireless Communications and Sensing}. 2026. \href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}.\\[2mm]
+[S10] & X. Shao et al. \textit{A Tutorial on Six-Dimensional Movable Antenna for 6G Networks: Synergizing Positionable and Rotatable Antennas}. 2025. \href{https://arxiv.org/abs/2503.18240v3}{arXiv:2503.18240v3}.\\[2mm]
+[S3] & L. Zhu, W. Ma, R. Zhang \textit{Modeling and Performance Analysis for Movable Antenna Enabled Wireless Communications}. 2024. \href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}.\\[2mm]
+[S4] & W. Ma, L. Zhu, R. Zhang \textit{MIMO Capacity Characterization for Movable Antenna Systems}. 2022. \href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}.\\[2mm]
 \end{tabularx}
 \end{frame}
-
-\begin{frame}[t,noframenumbering]{References II: Acquisition, Prototypes, and Sensing}
-\fontsize{9}{12}\selectfont
-\renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{7mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
- [S6] & Z. Xiao et al. \textit{Channel Estimation for Movable Antenna Communication Systems: A Framework Based on Compressed Sensing}. 2023. \href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}.\\[2mm]
- [S7] & Z. Dong et al. \textit{Movable Antenna for Wireless Communications: Prototyping and Experimental Results}. 2024. \href{https://arxiv.org/abs/2408.08588v1}{arXiv:2408.08588v1}.\\[2mm]
- [S8] & W. Ma, L. Zhu, R. Zhang. \textit{Movable Antenna Enhanced Wireless Sensing Via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2405.01215v1}{arXiv:2405.01215v1}.\\[2mm]
- [S9] & W. Ma, L. Zhu, R. Zhang. \textit{Movable Antenna Enhanced Integrated Sensing and Communication Via Antenna Position Optimization}. 2025. \href{https://arxiv.org/abs/2501.07318v2}{arXiv:2501.07318v2}.\\[2mm]
+\begin{frame}[t,noframenumbering]{References II: Communication and Structured Acquisition}
+\framesubtitle{Primary sources for research questions, models, and solution methods}
+\fontsize{9}{11.5}\selectfont
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
+[S5] & L. Zhu et al. \textit{Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}.\\[2mm]
+[S11] & L. Zhu et al. \textit{Performance Analysis and Optimization for Movable Antenna Aided Wideband Communications}. 2024. \href{https://arxiv.org/abs/2401.08974v1}{arXiv:2401.08974v1}.\\[2mm]
+[C12] & X. Zeng et al. \textit{CSI-Free Position Optimization for Movable Antenna Communication Systems: A Black-Box Optimization Approach}. 2024. \href{https://arxiv.org/abs/2408.04951v2}{arXiv:2408.04951v2}.\\[2mm]
+[S6] & Z. Xiao et al. \textit{Channel Estimation for Movable Antenna Communication Systems: A Framework Based on Compressed Sensing}. 2023. \href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}.\\[2mm]
+[A16] & R. Zhang et al. \textit{Channel Estimation for Movable-Antenna MIMO Systems Via Tensor Decomposition}. IEEE Wireless Communications Letters, 2024 (linked preprint revision: 2025). \href{https://arxiv.org/abs/2407.18773v2}{arXiv:2407.18773v2}.\\[2mm]
+[A15] & Z. Zhang et al. \textit{Successive Bayesian Reconstructor for Channel Estimation in Fluid Antenna Systems}. 2024. \href{https://arxiv.org/abs/2312.06551v5}{arXiv:2312.06551v5}.\\[2mm]
 \end{tabularx}
-\vspace{2mm}
-\minor{Years refer to the cited arXiv versions. Original illustrative calculations and schematics are identified on their respective slides.}
 \end{frame}
-
-
+\begin{frame}[t,noframenumbering]{References III: Acquisition, Implementation, and Sensing}
+\framesubtitle{Primary sources for research questions, models, and solution methods}
+\fontsize{9}{11.5}\selectfont
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
+[A12] & R. Zhang et al. \textit{A Deep Learning Framework for Joint Channel Acquisition and Communication Optimization in Movable Antenna Systems}. 2025. \href{https://arxiv.org/abs/2509.10487v1}{arXiv:2509.10487v1}.\\[2mm]
+[A13] & K. Feng et al. \textit{Deep learning based Channel Estimation and Beamforming in Movable Antenna Systems}. 2026. \href{https://arxiv.org/abs/2602.07870v2}{arXiv:2602.07870v2}.\\[2mm]
+[A14] & X. Shao et al. \textit{Directional Sparsity Based Statistical Channel Estimation for 6D Movable Antenna Communications}. 2025. \href{https://arxiv.org/abs/2505.15947v1}{arXiv:2505.15947v1}.\\[2mm]
+[S7] & Z. Dong et al. \textit{Movable Antenna for Wireless Communications: Prototyping and Experimental Results}. 2024. \href{https://arxiv.org/abs/2408.08588v1}{arXiv:2408.08588v1}.\\[2mm]
+[S8] & W. Ma, L. Zhu, R. Zhang \textit{Movable Antenna Enhanced Wireless Sensing Via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2405.01215v1}{arXiv:2405.01215v1}.\\[2mm]
+\end{tabularx}
+\end{frame}
+\begin{frame}[t,noframenumbering]{References IV: Sensing and ISAC}
+\framesubtitle{Primary sources for research questions, models, and solution methods}
+\fontsize{9}{11.5}\selectfont
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
+[S9] & W. Ma, L. Zhu, R. Zhang \textit{Movable Antenna Enhanced Integrated Sensing and Communication Via Antenna Position Optimization}. 2025. \href{https://arxiv.org/abs/2501.07318v2}{arXiv:2501.07318v2}.\\[2mm]
+[I12] & H. Qin et al. \textit{Cramer-Rao Bound Minimization for Movable Antenna-Assisted Multiuser Integrated Sensing and Communications}. 2024. \href{https://arxiv.org/abs/2407.11875v1}{arXiv:2407.11875v1}.\\[2mm]
+[I13] & S. Peng et al. \textit{Joint Antenna Position and Beamforming Optimization with Self-Interference Mitigation in MA-ISAC System}. 2025. \href{https://arxiv.org/abs/2408.00413v3}{arXiv:2408.00413v3}.\\[2mm]
+[I14] & W. Ma, L. Zhu, R. Zhang \textit{Movable-Antenna Trajectory Optimization for Wireless Sensing: CRB Scaling Laws over Time and Space}. 2025. \href{https://arxiv.org/abs/2509.14905v2}{arXiv:2509.14905v2}.\\[2mm]
+[I15] & H. Mao et al. \textit{Movable-Antenna Array Enhanced Multi-Target Sensing: CRB Characterization and Optimization}. 2025. \href{https://arxiv.org/abs/2511.18907v1}{arXiv:2511.18907v1}.\\[2mm]
+\end{tabularx}
+\end{frame}
 \end{document}

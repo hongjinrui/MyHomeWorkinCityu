@@ -1,0 +1,81 @@
+PRIMARY-SOURCE FOUNDATIONS MAP
+Verified 2026-11-15 from the fixed arXiv HTML versions below. Version dates are
+not journal publication dates. These notes map questions and methods, not a
+claim that all implementations have identical capabilities.
+
+S1. Lipeng Zhu, Wenyan Ma, Weidong Mei, Yong Zeng, Qingqing Wu, Boyu Ning,
+Zhenyu Xiao, Xiaodan Shao, Jun Zhang, Rui Zhang.
+A Tutorial on Movable Antennas for Wireless Networks.
+arXiv:2502.17905v1, 25 February 2025.
+https://arxiv.org/html/2502.17905v1
+Useful sections: II-B channel extensions; II-D architectures; II-E framework;
+III-F practical challenges; IV channel acquisition.
+The common problem couples geometry with power, beamformers/waveforms, and
+other resources. Feasibility includes movement region, spacing, speed, and
+quality-of-service requirements. Local field-response models assume paths
+remain meaningful across the movement region; CSI acquisition is a distinct
+research problem, not an automatic input to an optimizer.
+
+S2. Wenyan Ma, Lipeng Zhu, Yanhua Tan, Beixiong Zheng, Yujie Zhang, Yuchen Zhang,
+Keke Ying, Zhen Gao, He Sun, Xiaodan Shao, Zhenyu Xiao, Dusit Niyato, Rui Zhang.
+A Survey on Reconfigurable and Movable Antennas for Wireless Communications
+and Sensing. arXiv:2602.17977v1, 20 February 2026.
+https://arxiv.org/html/2602.17977v1
+Useful sections: II-B architecture; III-B modeling/acquisition/optimization;
+IV-B sensing and ISAC; V open work.
+Separate the physical control from the terminology: mechanical drives move
+an element or array; liquids move/change a conductor; electronic modes,
+switches or selected ports change the active radiation configuration.
+Fluid-antenna usage can be broader than liquid-metal hardware. S1 includes
+phase-center reconfiguration as equivalent movement; S2 distinguishes RA
+and physical MA more explicitly. State the actual control, constraints and
+channel assumptions instead of claiming categorical equivalence.
+
+S10. Xiaodan Shao, Weidong Mei, Changsheng You, Qingqing Wu, Beixiong Zheng,
+Cheng-Xiang Wang, Junling Li, Rui Zhang, Robert Schober, Lipeng Zhu,
+Weihua Zhuang, Xuemin (Sherman) Shen.
+A Tutorial on Six-Dimensional Movable Antenna for 6G Networks: Synergizing
+Positionable and Rotatable Antennas. arXiv:2503.18240v3, 7 May 2025.
+https://arxiv.org/html/2503.18240v3
+Useful sections: II-A model; II-B constraints; III-A continuous/discrete design.
+6DMA jointly controls three-dimensional position and orientation. Orientation
+affects directional gain and polarization. Array-wise movement reduces control
+hardware while coupling element motions. Surface spacing, orientation against
+reflection/blockage and feasible poses are architecture-specific. Statistical
+CSI can support slower-timescale layouts; finite pose sets lead to discrete
+selection problems. Continuous local linearization/feasible-direction updates
+do not establish global optimality.
+
+S11. Lipeng Zhu, Wenyan Ma, Zhenyu Xiao, Rui Zhang.
+Performance Analysis and Optimization for Movable Antenna Aided Wideband
+Communications. arXiv:2401.08974v1, 17 January 2024.
+https://arxiv.org/html/2401.08974v1
+Useful sections: II multi-tap model/problem; IV PGA and simplified PGA.
+One physical layout must balance several delay taps and OFDM subcarriers.
+The fixed-position power subproblem uses water-filling. Parallel greedy ascent
+searches several local position candidates; its simplified variant reduces
+computation. The paper's local solutions and asymptotic upper bound are
+separate objects: a finite-region search is not guaranteed to attain the bound.
+
+CROSS-CUTTING RESEARCH QUESTIONS
+- Near field: use spherical path lengths and possibly spatially varying
+  amplitudes when a plane-wave model is inadequate. This changes geometry
+  sensitivity, CSI parameters and optimization, not merely the numerical SNR.
+- Wideband: optimize aggregate frequency-selective performance with shared
+  geometry; the best location for one tone need not serve all tones.
+- 6DMA: estimate/design position, orientation, element patterns and possibly
+  polarization together, under mechanically feasible poses.
+- Solvers: alternate geometry and resource blocks, using problem-specific
+  projected gradients, SCA or feasible-direction steps. State initialization,
+  complexity, CSI quality and stopping rules. Monotone objective improvement
+  alone proves neither global optimality nor practical net throughput gain.
+
+FIGURES FOR THE EXPANDED DECK
+Reuse channel_position.pdf for mechanism, acquisition.pdf for information
+states, sensing.pdf for aperture/ambiguity, mimo_modes.pdf for a controlled
+singular-value example, and tradeoff.pdf for qualitative constraint tradeoffs.
+All are teaching calculations/schematics. The MIMO example assumes uncoupled
+ideal elements and two orthogonal transmit modes; both layouts have rank two.
+A separate framework diagram can show geometry/resource updates and a channel
+acquisition feedback path. Root can draw it directly in TikZ, avoiding another
+external graphic and keeping labels/editing consistent.
