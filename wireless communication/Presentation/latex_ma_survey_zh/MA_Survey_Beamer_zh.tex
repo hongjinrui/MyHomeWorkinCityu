@@ -96,6 +96,10 @@
   \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
   \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
 \newcommand{\refentry}[3]{[#1] & #2\par\href{https://arxiv.org/abs/#3}{arXiv:#3}\\[1.5mm]}
+\newcommand{\bibblock}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{8mm}@{\hspace{1.2mm}}>{\raggedright\arraybackslash}X@{}}
+  {\color{Teal}[#1]} & #2
+  \end{tabularx}\par\vspace{1.4mm}}
 \begin{document}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
@@ -130,28 +134,6 @@
 \note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：15 秒}\par \textbf{要点：}介绍团队与综述目的。\par\medskip 大家好，我们是 Jinrui Hong、Peide Li 和 Zhanwen Zhang。今天，我们从研究者优化什么、采用哪些方法，以及这些方法需要什么条件三个问题出发，综述可移动天线。}
 \end{frame}
 
-\begin{frame}[t]{可移动天线研究概览：任务、信息与方法}
-\framesubtitle{天线几何是共同的设计自由度，各方向的研究问题有所不同}
-\dense
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{\textbf{通信与感知是应用任务。}空间信道获取和位置控制提供所需的信息与执行能力，使几何设计在这两类任务中发挥作用。}\vphantom{\parbox[t]{\linewidth}{\textbf{Communication and sensing are application tasks.} Spatial channel acquisition and position control provide the information and execution needed to make geometry useful in either task.}}}
-\par\vspace{3mm}
-\renewcommand{\arraystretch}{1.25}
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{66mm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textbf{Research area}}\parbox[t]{66.0000000mm}{\raggedright \textbf{What are researchers asking?}}\parbox[t]{74.7824824mm}{\raggedright \textbf{How are these problems approached?}}}\parbox[t]{\linewidth}{\textbf{研究领域}} & \textbf{研究者在探讨什么？} & \textbf{如何求解这些问题？}\\
-\midrule
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Communication}}}\parbox[t]{66.0000000mm}{\raggedright Which positions improve reliability, multiplexing, and interference management under power and motion constraints?}\parbox[t]{74.7824824mm}{\raggedright Analytical structure; joint placement and signaling; alternating optimization, convex surrogates, and measurement-based search.}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{通信}}} & 在功率与移动约束下，哪些位置能改善可靠性、复用和干扰管理？ & 解析结构；位置与信号的联合设计；交替优化、凸替代模型及基于测量的搜索。\\[2mm]
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Spatial CSI and control}}}\parbox[t]{66.0000000mm}{\raggedright How can limited pilots reveal candidate-position channels, and when should the map and antenna configuration be updated?}\parbox[t]{74.7824824mm}{\raggedright Sparse recovery, tensor factorization, Bayesian prediction, learned acquisition, and feedback-controlled positioning.}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{空间 CSI 与控制}}} & 如何用有限导频推断候选位置的信道？何时更新信道图和天线配置？ & 稀疏恢复、张量分解、贝叶斯预测、基于学习的信道获取，以及反馈控制定位。\\[2mm]
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Sensing and ISAC}}}\parbox[t]{66.0000000mm}{\raggedright How can geometry improve estimation while controlling directional ambiguity and meeting communication requirements?}\parbox[t]{74.7824824mm}{\raggedright Fisher-information/CRB design; geometry optimization; joint beamforming, waveform, and resource allocation.}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{感知与通感一体化}}} & 如何通过几何设计改善估计，同时控制方向模糊并满足通信要求？ & 基于费舍尔信息/CRB 的设计；几何优化；波束成形、波形与资源分配的联合设计。\\
-\bottomrule
-\end{tabularx}
-
-\sources{\refid{S1}{2502.17905v1} Zhu 等，教程，第 II--V 节。\qquad\refid{S2}{2602.17977v1} Ma 等，综述，第 II--V 节。}
-\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：25 秒}\par \textbf{要点：}串联任务、空间信息与方法类别。\par\medskip 可移动天线增加了可控的几何自由度。通信研究关注几何如何改善链路与网络；信道获取关注选择位置需要哪些信息；感知与通感一体化关注几何如何在满足通信要求的同时帮助观测。在每个领域，我们都会把研究问题、方法类别和主要假设联系起来。}
-\end{frame}
-
-% 1. Introduction: the course model and spatial phase control.
 \begin{frame}[t]{可移动天线：位置改变传播信道}
 \framesubtitle{通信、信道获取与通感一体化}
 \fontsize{10}{13}\selectfont
@@ -161,7 +143,7 @@
 \[
  y[m]=\sum_l\alert{h_l[m]}s[m-l]+z[m].
 \]
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{路径时延以 $e^{-\mathrm j2\pi f_c\tau_i}$ 的形式进入模型；位移改变各到达路径的相对相位。}\vphantom{\parbox[t]{\linewidth}{Path delays enter as $e^{-\mathrm j2\pi f_c\tau_i}$; displacement changes the relative phases of arriving paths.}}}
+路径时延以 $e^{-\mathrm j2\pi f_c\tau_i}$ 的形式进入模型；位移改变各到达路径的相对相位。
 \par\vspace{1mm}
 \lead{窄带远场空间模型}
 \[
@@ -171,7 +153,7 @@
 {\fontsize{8.5}{11}\selectfont
 $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：指向路径 $i$ 信号源的单位到达方向；$\lambda$：波长。\par}
 \par\vspace{1mm}
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{将可行位置 $\mathbf r\in\mathcal R$ 与信号设计联合优化。}\vphantom{\parbox[t]{\linewidth}{The feasible position $\mathbf r\in\mathcal R$ is optimized jointly with signaling.}}}
+
 \column{.43\textwidth}
 \begin{tikzpicture}[x=.9cm,y=.8cm]
  \useasboundingbox (-.3,-.2) rectangle (7.0,3.7);
@@ -201,39 +183,58 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
  \node[font=\fontsize{8.5}{11}\selectfont,text=Teal,fill=white,inner sep=1pt] at (3.42,2.6) {路径 1};
  \node[font=\fontsize{8.5}{11}\selectfont,text=Amber,fill=white,inner sep=1pt] at (3.45,.55) {路径 2};
 \end{tikzpicture}\par
-{\fontsize{8.5}{11}\selectfont 实线：参考位置 $\mathbf r_0$。虚线：移动后的位置 $\mathbf r$。此为几何示意，包含两个不同的到达方向。\par}
+{\fontsize{8.5}{11}\selectfont 实线路径：参考位置 $\mathbf r_0$。虚线路径：移动后的位置 $\mathbf r$。\par}
 \par\vspace{2mm}
-\lead{设计发生了什么变化？}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{位置与信号设计联合优化；移动区域和物理约束仍是问题的一部分。}\vphantom{\parbox[t]{\linewidth}{Position is optimized together with signaling; the movement region and physical constraints remain part of the problem.}}}
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{朝向、近场传播和宽带信道需要更丰富的模型。此图仅说明局部平移。}\vphantom{\parbox[t]{\linewidth}{Orientation, near-field propagation, and wideband channels require richer models. This diagram illustrates local translation.}}}}
+\lead{联合设计变量}\par
+单链路优化接收位置 $\mathbf r$；MIMO 联合优化收发位置与发射协方差 $\mathbf Q$。
+
 \end{columns}
 
 \sources{[C1] EE6603 第 2 讲，第 14 页。\quad \refid{S1}{2502.17905v1} Zhu 等，《无线网络可移动天线教程》。}
-\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：20 秒}\par \textbf{要点：}解释可控位置为何会改变多径信道。\par\medskip 关键变化是信道成为天线位置的函数。移动接收端会改变到达路径间的相对相位。我们在可行区域内联合设计几何与信号。朝向、带宽和传播距离决定应采用什么模型。}
+\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：20 秒}\par \textbf{要点：}解释位置如何改变多径信道。\par\medskip 在课程模型中，各条路径贡献具有时延和相移的信号。移动天线会改变路径之间的相对相位，因此信道成为位置的函数。空间模型将各条路径的贡献相加。对于 MIMO，设计变量包括发射位置、接收位置和发射协方差。}
 \end{frame}
 
+\begin{frame}[t]{可移动天线研究：通信、信道获取与感知}
+\framesubtitle{天线位置控制信道与阵列响应}
+\dense
+可移动天线将位置控制与信道获取、信号处理联合设计。
+\par\vspace{3mm}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{66mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{研究领域} & \textbf{研究问题} & \textbf{求解方法}\\
+\midrule
+\textcolor{Teal}{\textbf{通信}} & 功率与移动约束下的可靠性、空间复用与干扰控制。 & 解析模型；位置与信号联合设计；AO/SCA；基于测量的搜索。\\[2mm]
+\textcolor{Teal}{\textbf{空间 CSI 与控制}} & 如何用有限导频推断候选位置的信道？何时更新信道图和天线配置？ & 稀疏恢复、张量分解、贝叶斯预测、基于学习的信道获取，以及反馈控制定位。\\[2mm]
+\textcolor{Teal}{\textbf{感知与通感一体化}} & 共享阵列几何下的角度估计、方向模糊与通信速率。 & 基于费舍尔信息/CRB 的设计；几何优化；波束成形、波形与资源分配的联合设计。\\
+\bottomrule
+\end{tabularx}
 
-% Balanced communication overview: two slides, approximately two minutes.
-\begin{frame}[t]{通信：问题、目标与方法}
-\framesubtitle{位置控制服务于不同的链路和网络目标}
+\sources{\refid{S1}{2502.17905v1} Zhu 等，教程，第 II--V 节。\qquad\refid{S2}{2602.17977v1} Ma 等，综述，第 II--V 节。}
+\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：25 秒}\par \textbf{要点：}串联三个研究方向。\par\medskip 可移动天线让信道相位和阵列几何成为可控变量。通信利用这些变量改善可靠性、复用和干扰管理；信道获取提供选择位置所需的空间信息；感知利用几何区分目标方向，通感一体化则联合设计通信与感知功能。}
+\end{frame}
+
+\begin{frame}[t]{通信：链路与网络设计}
+\framesubtitle{可靠性、MIMO 容量、多用户功率控制与 OFDM 速率}
 \dense
 \renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{55mm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\vphantom{\parbox[t]{43.0000000mm}{\raggedright \textbf{Research question}}\parbox[t]{55.0000000mm}{\raggedright \textbf{Objective and joint variables}}\parbox[t]{69.5649647mm}{\raggedright \textbf{Representative method classes}}}\parbox[t]{\linewidth}{\textbf{研究问题}} & \textbf{目标与联合变量} & \textbf{代表性方法类别}\\
+\textbf{研究问题} & \textbf{目标与联合变量} & \textbf{代表性方法类别}\\
 \midrule
-\vphantom{\parbox[t]{43.0000000mm}{\raggedright \textbf{Link reliability}\endgraf Avoid deep fading?}\parbox[t]{55.0000000mm}{\raggedright Maximize SNR or analyze outage; choose a position within a finite region.}\parbox[t]{69.5649647mm}{\raggedright Grid/model-based spatial search; direct measured-power optimization [S3, C12].}}\parbox[t]{\linewidth}{\textbf{链路可靠性}\par 如何避免深衰落？} & 最大化 SNR 或分析中断概率；在有限区域内选择位置。 & 基于网格/模型的空间搜索；直接优化实测功率 [S3, C12]。\\
-\vphantom{\parbox[t]{43.0000000mm}{\raggedright \textbf{MIMO transmission}\endgraf Support parallel streams?}\parbox[t]{55.0000000mm}{\raggedright Maximize capacity by co-designing Tx/Rx positions and transmit covariance.}\parbox[t]{69.5649647mm}{\raggedright Alternating optimization (AO), with convex surrogates for position updates [S4].}}\parbox[t]{\linewidth}{\textbf{MIMO 传输}\par 如何支持并行数据流？} & 联合设计发射/接收位置与发射协方差，以最大化容量。 & 交替优化（AO），并以凸替代模型更新位置 [S4]。\\
-\vphantom{\parbox[t]{43.0000000mm}{\raggedright \textbf{Multiuser QoS}\endgraf Meet all user-rate targets?}\parbox[t]{55.0000000mm}{\raggedright Minimize total uplink power; jointly choose positions, powers, and BS combiners.}\parbox[t]{69.5649647mm}{\raggedright Receiver-aware ZF/MMSE processing with multi-directional descent (MDD) [S5].}}\parbox[t]{\linewidth}{\textbf{多用户 QoS}\par 如何满足所有用户的速率目标？} & 最小化上行总功率；联合选择位置、功率与基站合并器。 & 考虑接收器的 ZF/MMSE 处理，结合多方向下降（MDD）[S5]。\\
-\vphantom{\parbox[t]{43.0000000mm}{\raggedright \textbf{Wideband links}\endgraf Serve the whole band?}\parbox[t]{55.0000000mm}{\raggedright Maximize aggregate OFDM rate using shared positions and per-tone powers.}\parbox[t]{69.5649647mm}{\raggedright Power allocation combined with parallel greedy ascent or a cheaper surrogate [S11].}}\parbox[t]{\linewidth}{\textbf{宽带链路}\par 如何服务整个频带？} & 用共享位置和逐子载波功率最大化 OFDM 总速率。 & 功率分配结合并行贪婪上升，或计算成本更低的替代方法 [S11]。\\
+\textbf{链路可靠性}\par 如何避免深衰落？ & 最大化 SNR 或分析中断概率；在有限区域内选择位置。 & 基于网格/模型的空间搜索；直接优化实测功率 [S3, C12]。\\
+\textbf{MIMO 传输}\par 如何支持并行数据流？ & 联合设计发射/接收位置与发射协方差，以最大化容量。 & 交替优化（AO），并以凸替代模型更新位置 [S4]。\\
+\textbf{多用户 QoS}\par 如何满足所有用户的速率目标？ & 最小化上行总功率；联合选择位置、功率与基站合并器。 & 考虑接收器的 ZF/MMSE 处理，结合多方向下降（MDD）[S5]。\\
+\textbf{宽带链路}\par 如何服务整个频带？ & 用共享位置和逐子载波功率最大化 OFDM 总速率。 & 功率分配结合并行贪婪上升，或计算成本更低的替代方法 [S11]。\\
 \bottomrule
 \end{tabularx}
 \sources{\refid{S3}{2210.05325v2} Zhu 等\quad \refid{S4}{2210.05396v1} Ma 等\quad \refid{S5}{2302.06978v2} Zhu 等\quad \refid{S11}{2401.08974v1} Zhu 等\quad \refid{C12}{2408.04951v2} Zeng 等}
-\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：40 秒}\par \textbf{要点：}选择算法前，先比较通信目标。\par\medskip 通信包含多种目标。单链路追求可靠性或接收增益；MIMO 需要可分离的空间模式；多用户系统在满足各用户服务质量目标的同时控制干扰；宽带系统则在多个子载波上使用同一几何布局。这些目标带来不同的联合变量与求解方法。表格先梳理这些选择，随后解释一个代表性机制。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：50 秒}\par \textbf{要点：}说明通信目标与联合设计变量。\par\medskip 单链路寻找接收功率较强的位置。MIMO 需要支持并行数据流的空间模式，因此联合设计收发阵列与发射协方差。多用户系统联合选择位置、功率和接收合并器，以满足各用户速率。OFDM 的所有子载波共用同一物理布局，使位置选择与逐子载波功率分配相互耦合。}
 \end{frame}
 
 \begin{frame}[t]{通信设计如何求解}
-\framesubtitle{有模型时利用其结构，也可直接依据测量进行优化}
+\framesubtitle{位置、协方差与功率的联合优化}
 \dense
 \lead{代表性的 MIMO 目标}
 \[
@@ -242,7 +243,7 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
  \mathbf Q\mathbf H^{\mathrm H}(\mathbf t,\mathbf r)\right),
  \qquad \mathrm{tr}(\mathbf Q)\leq P.
 \]
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{位置重塑信道矩阵；协方差 $\mathbf Q$ 控制信号设计。有限移动区域和最小阵元间距约束几何布局。}\vphantom{\parbox[t]{\linewidth}{Positions reshape the channel matrix; covariance $\mathbf Q$ controls signaling. Finite regions and minimum inter-element spacing constrain geometry.}}}}
+\minor{位置重塑信道矩阵；协方差 $\mathbf Q$ 控制信号设计。有限移动区域和最小阵元间距约束几何布局。}
 \par\vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
@@ -254,25 +255,24 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
  \draw[arr] ([yshift=2mm]a.east)--([yshift=2mm]b.west);
  \draw[arr] ([yshift=-2mm]b.west)--([yshift=-2mm]a.east);
 \end{tikzpicture}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{固定一组变量，改进另一组，并反复迭代。使用梯度或逐次凸近似（SCA）处理非凸几何子问题。所得解通常是局部解。}\vphantom{\parbox[t]{\linewidth}{Fix one block, improve the other, and repeat. Gradients or successive convex approximation (SCA) handle the nonconvex geometric block. Solutions are generally local.}}}
+AO 交替更新信号与位置；梯度法或逐次凸近似（SCA）求解位置子问题。
 \column{.48\textwidth}
 \lead{考虑接收器的下降方法 [S5]}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{ZF/MMSE 将依赖接收器的功率成本表示为位置的函数。MDD 在用户速率要求下测试多个下降方向。}\vphantom{\parbox[t]{\linewidth}{ZF/MMSE express the receiver-dependent power cost through the positions. MDD tests several descent directions under user-rate requirements.}}}
+ZF/MMSE 将依赖接收器的功率成本表示为位置的函数。MDD 在用户速率要求下测试多个下降方向。
 \par\vspace{2mm}
 \lead{测量驱动的搜索 [C12]}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{零阶（ZO）自适应更新利用实测功率差，无需重建完整的复信道图。测量和物理移动仍有成本。}\vphantom{\parbox[t]{\linewidth}{Zeroth-order (ZO) adaptive updates use measured-power differences without reconstructing the full complex channel map. Measurements and physical movement still have a cost.}}}
+零阶（ZO）搜索利用实测功率差直接更新位置。
 \end{columns}
 \par\vspace{0mm}
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{\textbf{宽带耦合 [S11]：}所有子载波共享同一物理布局。需优化全频带目标并在子载波间分配功率；单个子载波信号强，并不能决定最优布局。}\vphantom{\parbox[t]{\linewidth}{\textbf{Wideband coupling [S11]:} the same physical layout serves all subcarriers. Optimize an aggregate band objective and allocate power across tones; a strong single tone does not determine the best layout.}}}
+\textbf{宽带耦合 [S11]：}所有子载波共享同一布局。联合更新位置与逐子载波功率，以最大化 OFDM 总速率。
 \sources{\refid{S4}{2210.05396v1} Ma 等, 第 III 节。\quad \refid{S5}{2302.06978v2} Zhu 等, 第 III 节。\quad \refid{S11}{2401.08974v1} Zhu 等, 第 IV 节。\quad \refid{C12}{2408.04951v2} Zeng 等, 第 IV 节。}
-\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：50 秒}\par \textbf{要点：}识别几何与信号的耦合，以及主要求解类别。\par\medskip 位置改变信道矩阵，发射协方差则控制信号设计。常见方法是交替更新两者。多用户方法还需考虑接收器和用户要求。没有显式信道模型时，零阶方法利用实测性能差，但仍需付出测量与移动成本。宽带设计必须评估全频带目标，因为所有子载波共享同一物理布局。下一页解释基于模型的核心更新步骤。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：65 秒}\par \textbf{要点：}解释通信设计的主要求解方法。\par\medskip 位置更新改变信道矩阵，协方差更新则使发射信号适配新信道，交替优化不断重复这两个步骤。SCA 用凸近似处理位置子问题。多用户上行设计中，ZF 或 MMSE 接收处理使所需功率依赖于天线位置，MDD 沿多个方向搜索下降步骤。零阶方法直接利用实测功率差更新位置。宽带设计优化共享同一布局的各子载波总速率。}
 \end{frame}
 
-% One-frame intuition insert after the communication solution overview.
-\begin{frame}[t]{通信方法直观解释：改进局部下界}
+\begin{frame}[t]{通信方法：改进局部下界}
 \framesubtitle{交替优化中的逐次凸近似（SCA）[S4]}
 \dense
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{\textbf{核心思想：}用一个更易求解、且在当前设计处与原目标相切的下界替代困难的位置目标；改进下界后再重新构造。}\vphantom{\parbox[t]{\linewidth}{\textbf{Core idea:} replace the difficult position objective by an easier lower bound that touches the current design, improve that bound, and rebuild it.}}}
+SCA 在当前位置构造凹下界，最大化该下界，并在每次更新后重新构造。
 \par\vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
@@ -298,29 +298,26 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
  \draw[Teal,line width=1pt,dashed] (2.68,-.65)--(3.11,-.65);
  \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=west] at (3.18,-.65) {局部下界 $q$};
 \end{tikzpicture}\par
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{概念性一维截面；曲线仅作示意，并非 [S4] 的数据。}\vphantom{\parbox[t]{\linewidth}{Conceptual 1D slice; illustrative curves, not data from [S4].}}}}
+\minor{一维容量截面与局部下界示意。}
 \column{.47\textwidth}
 \lead{1. 固定其他变量}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{固定协方差 $\mathbf Q$ 和其他天线，优化一个位置。}\vphantom{\parbox[t]{\linewidth}{Fix covariance $\mathbf Q$ and the other antennas; optimize one position.}}}
+固定协方差 $\mathbf Q$ 和其他天线，优化一个位置。
 \par\vspace{1mm}
 \lead{2. 求解更简单的几何更新}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{在间距约束的凸内近似区域中，最大化凹下界。}\vphantom{\parbox[t]{\linewidth}{Maximize a concave lower bound inside a convex inner approximation of spacing constraints.}}}
+在间距约束的凸内近似区域中，最大化凹下界。
 \par\vspace{1mm}
 \lead{3. 使信号重新适配新信道}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{位置更新后，用注水法优化协方差；重复几何/信号更新循环。}\vphantom{\parbox[t]{\linewidth}{After the position updates, optimize covariance by water-filling; repeat the geometry/signaling cycle.}}}
+位置更新后，用注水法优化协方差；重复几何/信号更新循环。
 \end{columns}
 \par\vspace{1mm}
 \[
  f(p^{k+1})\;\geq\;q(p^{k+1}\mid p^k)\;\geq\;q(p^k\mid p^k)=f(p^k).
 \]
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{有效的紧下界与可行的改进步骤保证目标不下降。初始化仍会影响局部解。}\vphantom{\parbox[t]{\linewidth}{A valid tight bound and a feasible improving step ensure nondecrease. Initialization still affects the local solution.}}}}
-\sources{\refid{S4}{2210.05396v1} Ma 等，第 III 节：协方差/位置交替设计、目标下界与凸化间距约束。}
-\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：50 秒}\par \textbf{要点：}解释可求解的局部替代模型如何引导交替几何更新。\par\medskip 可以把实线看作信号设计暂时固定时的容量曲线。其几何优化较难，因此 SCA 在下方构造虚线，并在当前位置与实线相切。改进这个更简单的下界，也就改进真实目标，公式中的不等式给出了这一点。位置更新满足物理间距约束的内近似。几何改变后，算法重新优化发射协方差，使其适配新信道，再重复迭代。这幅图解释的是可行的局部改进，并不能证明最终布局是全局最优。}
+\minor{紧下界与可行的改进步骤保证目标不下降；初始化影响最终布局。}
+\sources{\refid{S4}{2210.05396v1} Ma 等，第 III 节：协方差/位置 AO 与 SCA。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：65 秒}\par \textbf{要点：}解释 SCA 的位置更新。\par\medskip 实线表示其他变量固定时的容量。SCA 构造一个与当前位置相切的凹下界。最大化该下界，可以得到可行的位置更新，并提高原目标，公式中的不等式说明了这一关系。间距约束通过凸内近似处理。随后用注水法更新发射协方差，再重复迭代。这些更新是局部的，因此初始化会影响最终布局。}
 \end{frame}
 
-
-% Spatial channel acquisition: problem, method families, implementation.
-% Zhanwen Zhang's acquisition content, restyled from the uploaded contribution.
 \begin{frame}[t]{如何知道该移到哪里？}
 \framesubtitle{从选定位置的信道测量中推断有利位置}
 \dense
@@ -374,8 +371,6 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
 \note{\textbf{讲者：Zhanwen Zhang}\par \textbf{时间预算：45 秒}\par \textbf{要点：}在给定一维设置下，解读 50 次测量的 NMSE 比较。\par\medskip 这里 NMSE 越低，信道重建越准确。这项一维比较为每种方法提供 50 次测量，SNR 为 20 dB。基于测量关系的方法在小区域内表现较好。区域增大时，同样数量观测的空间密度下降，而路径模型对方向的分辨更准确，因此在此设置下基于模型的方法表现更好。这是有条件的比较，并非普遍排名。信道估计让我们能比较候选位置，随后硬件必须执行选定的移动。}
 \end{frame}
 
-
-% Zhang's supplied prototype evidence, restyled in the shared Beamer theme.
 \begin{frame}[t]{原型系统与实测空间变化}
 \framesubtitle{Dong 等 [S7]：电动接收天线定位，以及 27.5 GHz 的 TX1 扫描}
 \dense
@@ -401,7 +396,6 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
 \note{\textbf{讲者：Zhanwen Zhang}\par \textbf{时间预算：25 秒}\par \textbf{要点：}将物理原型与 27.5 GHz 实测空间功率变化联系起来。\par\medskip Dong 及其同事搭建了这个原型，接收天线安装在电动滑轨上。在这次 27.5 GHz 扫描中，最强与最弱测量位置相差约 23.5 dB。这是一次实验中的空间变化范围。准确到达目标位置十分关键，因为停在别处可能得到更弱的信号。}
 \end{frame}
 
-% Control path and transmission protocol adapted as editable diagrams.
 \begin{frame}[t]{位置反馈与移动的时间成本}
 \framesubtitle{到位后再测量；评估所选位置时计入移动时间}
 \dense
@@ -457,23 +451,21 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
 \note{\textbf{讲者：Zhanwen Zhang}\par \textbf{时间预算：35 秒}\par \textbf{要点：}解释到位反馈、测量触发，以及移动和传输的权衡。\par\medskip 控制器先发出移动指令，等待到位反馈，再触发测量。这样，每次射频观测都能对应其实际位置。移动消耗时间和执行器能量；Wang 的模型考虑其中的时延。模型先移动用户天线，再发送数据；最晚到位时间决定移动阶段时长。远处更强的信道可能使数据传输时间所剩无几，因此短时块内较近的位置可能更好。接下来由 Jinrui 介绍感知。}
 \end{frame}
 
-
-% Three-slide sensing/ISAC section for a balanced ten-minute survey.
-\begin{frame}[t]{感知：精度、模糊性与几何设计}
-\framesubtitle{在固定天线预算下，哪种布局能使目标方向更易区分？}
+\begin{frame}[t]{感知：孔径、模糊性与几何设计}
+\framesubtitle{孔径影响主瓣宽度，阵元间距决定角度模糊}
 \fontsize{10}{12.5}\selectfont
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \includegraphics[width=\textwidth,height=33mm,keepaspectratio]{figures/sensing_zh.pdf}\par
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{每种布局均有六个阵元；大孔径为 $8\lambda$。角度以阵列法线方向为参考。假设理想无耦合远场阵列；非均匀示例未经优化。}\vphantom{\parbox[t]{\linewidth}{Six elements per layout; large apertures $8\lambda$. Angles from broadside. Ideal uncoupled far-field arrays; nonuniform example not optimized.}}}}
+\minor{$N=6$，大孔径为 $D=8\lambda$；远场、各向同性阵元，无互耦；角度以阵列法线方向为参考。}
 \par\vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
-\lead{区分局部精度与模糊性}
+\lead{角度响应与估计精度}
 \[
  \rho(\theta,0)=\frac{|\mathbf a^{\mathrm H}(0)\mathbf a(\theta)|^2}{N^2}.
 \]
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{局部 CRB 描述邻近区域的精度。实际 MSE 还须体现模糊性；图中曲线表示相似度。}\vphantom{\parbox[t]{\linewidth}{A local CRB describes nearby precision. Actual MSE must also reveal ambiguity; the plotted curves are similarity.}}}}
+\minor{CRB 描述局部角度精度；重复响应峰可能造成较大的估计误差。}
 \column{.47\textwidth}
 \lead{研究问题与方法类别}
 \begin{itemize}\setlength\itemsep{1pt}
@@ -483,18 +475,18 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
 \end{itemize}
 \end{columns}
 \sources{\refid{S8}{2405.01215v1} Ma 等，阵列感知。\quad \refid{I14}{2509.14905v2} Ma 等，轨迹设计。\quad \refid{I15}{2511.18907v1} Mao 等，多目标感知。}
-\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：50 秒}\par \textbf{要点：}区分感知精度与模糊性，并识别几何设计问题。\par\medskip 感知通过几何布局区分目标方向。三个示例都使用六个阵元。更大孔径使局部响应更窄，但稀疏均匀间距也会产生重复峰。非均匀布局会改变这种模糊模式。这些曲线表示导向矢量相似度，而非估计误差。局部 CRB 与实际 MSE 回答不同的问题。研究者利用解析结构、局部优化和统计采样，研究静态布局、轨迹及多目标问题。}
+\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：50 秒}\par \textbf{要点：}解释孔径、模糊性与几何优化方法。\par\medskip 三个布局都使用六个阵元。较大孔径使主响应变窄；稀疏均匀间距还会在正负约 38.7 度产生重复峰。非均匀间距改变了这些旁瓣。图中画的是导向矢量相似度。基于 CRB 的设计改善局部角度精度，完整响应则揭示模糊方向。静态布局、轨迹和多目标问题分别采用闭式设计、AO/SCA 与样本平均梯度等方法。}
 \end{frame}
 
-\begin{frame}[t]{通感一体化：联合目标与资源共享模型}
-\framesubtitle{明确共享什么，以及将哪种感知统计量用于设计}
+\begin{frame}[t]{通感一体化：联合目标与资源共享}
+\framesubtitle{感知约束下的位置与预编码联合设计}
 \fontsize{10}{12.5}\selectfont
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
-\lead{一个代表性的研究问题}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{如何通过阵列位置与传输设计，在满足感知要求的同时改善用户服务质量？}\vphantom{\parbox[t]{\linewidth}{How should array positions and transmission improve user quality while meeting a sensing requirement?}}}
+\lead{最大化最弱用户的速率}\par
+
 \[
  \begin{aligned}
  \max_{\mathbf p,\mathbf W}\;& R_{\min}(\mathbf p,\mathbf W)\\
@@ -502,10 +494,10 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
  &\mathbf p\in\mathcal P,\quad\|\mathbf W\|_F^2\leq P_{\mathrm{tx}}.
  \end{aligned}
 \]
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{$\mathbf p$：天线位置；$\mathbf W$：预编码器。$\mathcal P$ 包含移动区域与间距约束。$D_{\mathrm{CRB}}$ 是选定的感知界，$R_{\min}$ 是最小用户速率。}\vphantom{\parbox[t]{\linewidth}{$\mathbf p$: antenna positions; $\mathbf W$: precoder. $\mathcal P$ includes the movement region and spacing constraints. $D_{\mathrm{CRB}}$ is the selected sensing bound, and $R_{\min}$ is the minimum user rate.}}}}
+\minor{$\mathbf p$：天线位置；$\mathbf W$：预编码器。$\mathcal P$ 包含移动区域与间距约束。$D_{\mathrm{CRB}}$ 是选定的感知界，$R_{\min}$ 是最小用户速率。}
 \par\vspace{2mm}
 \lead{其他目标选择}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{在用户 SINR 约束下最小化感知 CRB，或优化通信与感知的加权效用。指标及其归一化方式决定所研究的权衡。}\vphantom{\parbox[t]{\linewidth}{Minimize sensing CRB under user-SINR constraints, or optimize a weighted communication--sensing utility. The metric and normalization determine the tradeoff being studied.}}}
+在用户 SINR 约束下最小化感知 CRB，或优化通信与感知的加权效用。
 \column{.47\textwidth}
 \begin{tikzpicture}[x=1cm,y=.75cm]
  \useasboundingbox (0,0) rectangle (7.5,3.2);
@@ -524,48 +516,40 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
 \lead{两种不同的共享模型}
 \begin{itemize}\setlength\itemsep{3pt}
  \item \textbf{几何共享 [S9]：}同一阵列在不同时间块或频率块内运行。
- \item \textbf{信号共享 [I12,I13]：}数据传输同时照射目标；干扰处理取决于系统架构。
+ \item \textbf{信号共享 [I12,I13]：}数据传输同时照射目标；全双工设计还需控制自干扰。
 \end{itemize}
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{该优化式是通用的组织形式。CRB、感知互信息与实际 MSE 是不同的评价指标。}\vphantom{\parbox[t]{\linewidth}{The optimization is a generic organizing form. CRB, sensing mutual information, and actual MSE are different evaluation metrics.}}}}
+
 \end{columns}
 \sources{\refid{S9}{2501.07318v2} Ma 等，几何共享。\quad \refid{I12}{2407.11875v1} Qin 等，CRB 最小化。\quad \refid{I13}{2408.00413v3} Peng 等，同信号通感一体化。}
-\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：45 秒}\par \textbf{要点：}区分联合目标与资源共享架构。\par\medskip 通感一体化将通信性能与感知要求结合起来。公式给出了一个组织示例：在满足感知界的同时，改善最弱用户的速率。共享模型同样重要。一种架构在不同时间或频率资源上复用几何布局；另一种用数据信号照射目标，随后将架构特定的干扰纳入设计。比较算法或感知指标前，应说明目标与资源模型。}
+\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：45 秒}\par \textbf{要点：}解释联合目标与两种共享模型。\par\medskip 该优化在满足感知 CRB 上限的同时，最大化最弱用户的速率。位置与预编码器在功率、移动区域和间距约束下联合优化。几何共享让同一阵列在不同时间块或频率块服务通信与感知；信号共享则让数据信号同时照射目标。全双工接收端还需处理目标回波和自干扰。}
 \end{frame}
 
-\begin{frame}[t]{代表性通感一体化研究：问题、方法与范围}
-\framesubtitle{比较算法时，同时考察其资源与硬件假设}
-\fontsize{10}{12.5}\selectfont
+\begin{frame}[t]{三类通感一体化设计：目标、方法与硬件}
+\framesubtitle{统计布局、CRB 最小化与全双工信号共享}
+\fontsize{10.5}{13.5}\selectfont
 \setlength{\parskip}{1pt}
 \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.16}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{28mm}>{\raggedright\arraybackslash}p{68mm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\vphantom{\parbox[t]{28.0000000mm}{\raggedright \textbf{Study}}\parbox[t]{68.0000000mm}{\raggedright \textbf{Question and method}}\parbox[t]{75.7824824mm}{\raggedright \textbf{Resource and hardware scope}}}\parbox[t]{\linewidth}{\textbf{研究}} & \textbf{问题与方法} & \textbf{资源与硬件范围}\\
+\textbf{研究} & \textbf{问题与方法} & \textbf{资源与硬件范围}\\
 \midrule
-\vphantom{\parbox[t]{28.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Ma et al. [S9]}}}\parbox[t]{68.0000000mm}{\raggedright Expected minimum rate under CRB limits; ZF restriction and coordinate AO with feasible-direction updates}\parbox[t]{75.7824824mm}{\raggedright Statistical-CSI BS layout; separate time/frequency blocks; instantaneous precoding}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{Ma 等 [S9]}}} & CRB 约束下的期望最小速率；ZF 限制，以及采用可行方向更新的坐标 AO & 基于统计 CSI 的基站布局；独立时间/频率块；瞬时预编码\\
-\vphantom{\parbox[t]{28.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Qin et al. [I12]}}}\parbox[t]{68.0000000mm}{\raggedright Minimize angle CRB under user SINR; AO, semidefinite relaxation, and SCA}\parbox[t]{75.7824824mm}{\raggedright Same data signal; fixed BS Tx, movable BS Rx and user antennas}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{Qin 等 [I12]}}} & 用户 SINR 约束下最小化角度 CRB；AO、半正定松弛与 SCA & 共享数据信号；基站发射天线固定，基站接收天线与用户天线可移动\\
-\vphantom{\parbox[t]{28.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Peng et al. [I13]}}}\parbox[t]{68.0000000mm}{\raggedright Weighted rates and sensing MI; fractional programming, AO, beam updates and position search}\parbox[t]{75.7824824mm}{\raggedright Same signal in full duplex; movable Tx/Rx, clutter and near-field self-interference}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{Peng 等 [I13]}}} & 加权速率与感知互信息；分式规划、AO、波束更新与位置搜索 & 全双工同信号；可移动收发阵列、杂波与近场自干扰\\
+\textcolor{Teal}{\textbf{Ma 等 [S9]}} & CRB 约束下的期望最小速率；ZF 限制，以及采用可行方向更新的坐标 AO & 基于统计 CSI 的基站布局；独立时间/频率块；瞬时预编码\\
+\textcolor{Teal}{\textbf{Qin 等 [I12]}} & 用户 SINR 约束下最小化角度 CRB；AO、半正定松弛与 SCA & 共享数据信号；基站发射天线固定，基站接收天线与用户天线可移动\\
+\textcolor{Teal}{\textbf{Peng 等 [I13]}} & 加权速率与感知互信息；分式规划、AO、波束更新与位置搜索 & 全双工同信号；可移动收发阵列、杂波与近场自干扰\\
 \bottomrule
 \end{tabularx}\par
 \vspace{3mm}
-\begin{columns}[T,onlytextwidth]
-\column{.49\textwidth}
-\lead{这些示例说明什么}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{MA-ISAC 是一类几何与信号联合设计。目标、感知统计量与共享模型的变化，会改变优化问题。}\vphantom{\parbox[t]{\linewidth}{MA-ISAC is a family of joint geometry-and-signal designs. The objective, sensing statistic, and sharing model change the optimization problem.}}}
-\column{.47\textwidth}
-\lead{如何理解这些证据}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{这些研究提供理论分析与仿真证据。在将增益归因于移动性前，应匹配天线、功率、带宽、观测与移动预算。}\vphantom{\parbox[t]{\linewidth}{These studies provide analysis and simulation. Compare matched antenna, power, bandwidth, observation, and motion budgets before attributing a gain to mobility.}}}
-\end{columns}
+\minor{位置改变用户信道、角度信息，以及全双工收发端之间的泄漏。}
 \sources{\refid{S9}{2501.07318v2} Ma 等\quad \refid{I12}{2407.11875v1} Qin 等\quad \refid{I13}{2408.00413v3} Peng 等}
-\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：35 秒}\par \textbf{要点：}按目标、方法与硬件假设比较代表性通感一体化研究。\par\medskip 这些研究的目标与架构均有不同。Ma 采用统计几何布局、基于迫零的设计，以及独立资源块。Qin 在用户服务质量约束下最小化感知 CRB。Peng 考虑全双工同信号运行与自干扰。表格给出了不同假设下的理论分析与仿真。我们用最后一种情况解释几何如何改变干扰问题。}
+\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：35 秒}\par \textbf{要点：}比较三类通感一体化问题与算法。\par\medskip Ma 优化基于统计信息的基站布局，采用 ZF 限制与坐标交替更新。Qin 在用户 SINR 约束下最小化角度 CRB，采用交替优化、半正定松弛和 SCA。Peng 在全双工模式下，联合更新可移动收发阵列与波束成形；目标结合用户速率和感知互信息，信道模型包含自干扰。}
 \end{frame}
 
-% Intuition companion to the representative ISAC comparison; physical paths are schematic.
-\begin{frame}[t]{通感一体化直观解释：几何也控制干扰}
+\begin{frame}[t]{通感一体化：几何控制回波与自干扰}
 \framesubtitle{Peng 等 [I13]：全双工下联合设计可移动收发阵列与波束成形}
 \dense
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{\textbf{核心思想：}改变阵列位置，会同时改变有效目标回波和发射端向自身接收端的直接泄漏。}\vphantom{\parbox[t]{\linewidth}{\textbf{Core idea:} changing array positions changes both the useful target echo and the direct leakage from the transmitter into its own receiver.}}}
+移动任一阵列，都会改变目标信道与收发端之间的直接泄漏。位置与波束更新共同优化这两类路径。
 \par\vspace{2mm}
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
@@ -593,115 +577,83 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
  \draw[arr,Wine,dashed,line width=.9pt] (2.6,3.08)--(2.6,1.07);
  \node[text=Wine,font=\fontsize{8.5}{11}\selectfont,align=center,text width=21mm] at (1.35,2.12) {直接自干扰};
 \end{tikzpicture}\par
-\minor{\makebox[\linewidth][l]{\parbox[t]{\linewidth}{示意图省略杂波。两阵列的阵元均可移动，收发阵列间存在近场耦合。}\vphantom{\parbox[t]{\linewidth}{Schematic; clutter omitted. Both arrays have movable elements, with near-field Tx--Rx coupling.}}}}
+\minor{可移动收发阵列及其近场自干扰。}
 \column{.49\textwidth}
-\lead{1. 针对当前布局改进信号}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{通过分式规划更新波束成形，在用户速率与感知互信息（MI）之间取得平衡。}\vphantom{\parbox[t]{\linewidth}{Fractional programming enables beamformer updates that balance user rates and sensing mutual information (MI).}}}
+\lead{1. 更新波束成形}\par
+通过分式规划更新波束成形，在用户速率与感知互信息（MI）之间取得平衡。
 \par\vspace{2mm}
-\lead{2. 固定信号，搜索几何布局}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{由粗到细搜索位置，测试候选位置如何改变通信、目标回波与自干扰。}\vphantom{\parbox[t]{\linewidth}{A coarse-to-fine position search tests how candidate locations change communication, target returns, and self-interference.}}}
+\lead{2. 固定信号，搜索位置}\par
+由粗到细搜索位置，测试候选位置如何改变通信、目标回波与自干扰。
 \par\vspace{2mm}
-\lead{3. 在物理约束下重复迭代}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{在移动范围、间距和功率限制内重复迭代。同时评估用户速率，以及相对于干扰和噪声的回波质量。}\vphantom{\parbox[t]{\linewidth}{Repeat within the movement, spacing, and power limits. Evaluate echo quality relative to interference and noise, alongside user rates.}}}
+\lead{3. 交替更新}\par
+在移动范围、阵元间距和功率限制内，交替更新波束与位置。
 \end{columns}
-\sources{\refid{I13}{2408.00413v3} Peng 等，第 II--III 节。对所提 FP/AO 方法的概念解释；证据为数值结果，并假设有效的自干扰消除。}
-\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：50 秒}\par \textbf{要点：}解释几何与波束成形如何共同塑造目标回波和自干扰。\par\medskip Peng 的全双工模型提供了联合优化位置与信号的具体原因。发射数据既服务用户，也照射目标，同时部分能量直接泄漏到基站自身的接收端。移动任一阵列都会同时改变这些路径。方法先在固定布局下改进波束成形，再固定信号，由粗到细搜索位置，如此反复。加权目标平衡用户速率与感知互信息。如果干扰也增强，仅有更大的回波并不足够。结果依赖于干扰消除、传播假设与可行移动区域。}
+\sources{\refid{I13}{2408.00413v3} Peng 等，第 II--III 节。模型假设有效的自干扰消除。}
+\note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：50 秒}\par \textbf{要点：}解释全双工中的几何与波束联合设计。\par\medskip 数据信号既服务用户，也照射目标，同时一部分发射能量直接泄漏到基站接收端。移动任一阵列都会同时改变期望路径与干扰路径。该方法先通过分式规划更新波束成形，再固定信号，由粗到细搜索位置，并在移动、间距和功率约束下重复迭代。目标平衡用户速率和感知互信息，模型假设有效的自干扰消除。}
 \end{frame}
 
-
-\begin{frame}[t]{方法选择始于可用信息}
-\framesubtitle{只有信道知识、数据与时间尺度匹配系统，求解器才有用}
-\dense
-\renewcommand{\arraystretch}{1.25}
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{61mm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\vphantom{\parbox[t]{42.0000000mm}{\raggedright \textbf{Available information}}\parbox[t]{61.0000000mm}{\raggedright \textbf{Representative method families}}\parbox[t]{68.7824824mm}{\raggedright \textbf{What must be checked?}}}\parbox[t]{\linewidth}{\textbf{可用信息}} & \textbf{代表性方法类别} & \textbf{必须检查什么？}\\
-\midrule
-\vphantom{\parbox[t]{42.0000000mm}{\raggedright Accurate parametric CSI and a feasible movement region}\parbox[t]{61.0000000mm}{\raggedright Analytical subproblems; alternating geometry/signaling updates; SCA and line search}\parbox[t]{68.7824824mm}{\raggedright Model validity, initialization, local convergence, and geometry constraints.}}\parbox[t]{\linewidth}{准确的参数化 CSI 与可行移动区域} & 解析子问题；几何/信号交替更新；SCA 与线搜索 & 模型有效性、初始化、局部收敛与几何约束。\\[2mm]
-\vphantom{\parbox[t]{42.0000000mm}{\raggedright No explicit CSI, but measurable objective values}\parbox[t]{61.0000000mm}{\raggedright Zeroth-order search using repeated power or performance measurements}\parbox[t]{68.7824824mm}{\raggedright Measurement count, noise, exploration travel, and channel stability.}}\parbox[t]{\linewidth}{没有显式 CSI，但目标值可测量} & 利用重复功率或性能测量的零阶搜索 & 测量次数、噪声、探索移动距离与信道稳定性。\\[2mm]
-\vphantom{\parbox[t]{42.0000000mm}{\raggedright Limited pilots with path or covariance structure}\parbox[t]{61.0000000mm}{\raggedright Compressed sensing, tensor decomposition, and Bayesian reconstruction}\parbox[t]{68.7824824mm}{\raggedright Identifiability, spatial sampling, model mismatch, and complex-CSI error.}}\parbox[t]{\linewidth}{有限导频，且具有路径或协方差结构} & 压缩感知、张量分解与贝叶斯重建 & 可辨识性、空间采样、模型失配与复 CSI 误差。\\[2mm]
-\vphantom{\parbox[t]{42.0000000mm}{\raggedright Representative training data or slowly varying statistics}\parbox[t]{61.0000000mm}{\raggedright Learned acquisition/design, hybrid inference, and statistical placement}\parbox[t]{68.7824824mm}{\raggedright Distribution shift, feedback cost, fast adaptation, and physical feasibility.}}\parbox[t]{\linewidth}{有代表性的训练数据或缓慢变化的统计量} & 基于学习的信道获取/设计、混合推断与统计布局 & 分布偏移、反馈成本、快速自适应与物理可行性。\\
-\bottomrule
-\end{tabularx}
-\par\vspace{3mm}
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{\textbf{公平评估：}在匹配信息、硬件和资源预算的条件下，比较完整系统。}\vphantom{\parbox[t]{\linewidth}{\textbf{Fair evaluation:} compare complete systems under matched information, hardware, and resource budgets.}}}
-\sources{\refid{S4}{2210.05396v1} MIMO。\quad\refid{C12}{2408.04951v2} 无 CSI 搜索。\quad\refid{S6}{2312.06969v1} 稀疏信道获取。\quad\refid{S7}{2408.08588v1} 原型。}
-\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：40 秒}\par \textbf{要点：}依据可用信息与实现假设选择方法。\par\medskip 贯穿各领域的一个原则是：可用信息指导方法选择。准确信道模型支持结构化联合优化；带有路径或统计结构的有限样本支持重建与预测；实测目标值支持黑盒搜索；有代表性的训练数据可以支持基于学习的决策。每种选择都会改变成本与假设。公平比较需要保持信息、天线与运行资源一致。}
-\end{frame}
-
-\begin{frame}[t]{总结：可移动天线带来什么，方法又需要什么}
-\framesubtitle{几何、空间信息与信号处理必须联合设计}
+\begin{frame}[t]{总结：几何连接通信与感知}
+\framesubtitle{位置塑造多径、空间分离与阵列响应}
 \dense
 \renewcommand{\arraystretch}{1.25}
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{70mm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textbf{Research direction}}\parbox[t]{70.0000000mm}{\raggedright \textbf{Main result of the research map}}\parbox[t]{70.7824824mm}{\raggedright \textbf{Evidence and practical conditions}}}\parbox[t]{\linewidth}{\textbf{研究方向}} & \textbf{研究概览的主要结论} & \textbf{证据与实际条件}\\
+\textbf{研究方向} & \textbf{主要结论} & \textbf{设计重点}\\
 \midrule
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Communication}}}\parbox[t]{70.0000000mm}{\raggedright Position changes channel gain and spatial relationships. Methods jointly design positions with power, covariance, or receive processing.}\parbox[t]{70.7824824mm}{\raggedright Analytical and numerical studies, with communication prototypes; CSI and movement costs shape operating gains.}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{通信}}} & 位置改变信道增益与空间关系。方法将位置与功率、协方差或接收处理联合设计。 & 有理论、数值研究与通信原型；CSI 和移动成本影响实际运行增益。\\[2mm]
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Channel acquisition}}}\parbox[t]{70.0000000mm}{\raggedright Useful spatial information must be acquired. Sparse, tensor, Bayesian, and learned methods use different structural or data assumptions.}\parbox[t]{70.7824824mm}{\raggedright Validate complex CSI, decision quality, pilot/feedback overhead, and robustness to environment changes.}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{信道获取}}} & 必须获取有用的空间信息。稀疏、张量、贝叶斯和学习方法依赖不同的结构或数据假设。 & 验证复 CSI、决策质量、导频/反馈开销，以及对环境变化的鲁棒性。\\[2mm]
-\vphantom{\parbox[t]{31.0000000mm}{\raggedright \textcolor{Teal}{\textbf{Sensing and ISAC}}}\parbox[t]{70.0000000mm}{\raggedright Geometry changes local angular information and ambiguity. Joint designs impose sensing bounds and communication requirements.}\parbox[t]{70.7824824mm}{\raggedright Resource sharing and target models differ across studies; CRBs, estimation error, and hardware evidence must be distinguished.}}\parbox[t]{\linewidth}{\textcolor{Teal}{\textbf{感知与通感一体化}}} & 几何改变局部角度信息与模糊性。联合设计施加感知界和通信要求。 & 不同研究的资源共享与目标模型各异；需区分 CRB、估计误差与硬件证据。\\
+\textcolor{Teal}{\textbf{通信}} & 位置改变信道增益、空间复用与用户间干扰。 & 联合设计位置、功率、协方差与接收器；采用 AO/SCA、MDD 或实测功率搜索。\\[2mm]
+\textcolor{Teal}{\textbf{信道获取}} & 必须获取有用的空间信息。稀疏、张量、贝叶斯和学习方法依赖不同的结构或数据假设。 & 验证复 CSI、决策质量、导频/反馈开销，以及对环境变化的鲁棒性。\\[2mm]
+\textcolor{Teal}{\textbf{感知与通感一体化}} & 孔径与间距决定角度精度和模糊性；通感一体化中，几何还控制干扰。 & 感知优化静态布局与轨迹；通感一体化联合更新位置与波束成形。\\
 \bottomrule
 \end{tabularx}
 \par\vspace{3mm}
-\lead{核心设计问题}\par
-\noindent\makebox[\linewidth][l]{\parbox[t]{\linewidth}{哪种可行几何布局有助于完成任务，能以可承受的信息成本学习，并在这些信息仍然有效时被准确执行？}\vphantom{\parbox[t]{\linewidth}{Which feasible geometry is useful for the task, can be learned with affordable information, and can be executed accurately while that information remains relevant?}}}
+
 \sources{\refid{S1}{2502.17905v1} Zhu 等，教程。\qquad\refid{S2}{2602.17977v1} Ma 等，综述。}
-\note{\textbf{讲者：Zhanwen Zhang}\par \textbf{时间预算：30 秒}\par \textbf{要点：}串联几何、空间信息与有用的系统性能。\par\medskip 总体而言，可移动天线研究将几何、空间信息和信号处理联系起来。通信定义有用的传输目标；信道获取提供选择位置所需的知识；感知或通感一体化增加观测要求。有用的解是一种服务任务、能够以可承受的成本学习，并在信息仍然有效时被执行的几何布局。}
+\note{\textbf{讲者：Zhanwen Zhang}\par \textbf{时间预算：30 秒}\par \textbf{要点：}总结物理作用与设计方法。\par\medskip 通信中，位置控制改变信道增益、空间复用和干扰；信道获取提供选择位置所需的空间信息。感知中，孔径与间距影响精度和模糊性。通感一体化进一步引入共享信号和自干扰，因此需要联合优化位置与波束成形。}
 \end{frame}
 
 \pdfstringdefDisableCommands{\def\translate#1{#1}}
 \appendix
-\begin{frame}[t,noframenumbering]{参考文献 I：基础与通信}
-\framesubtitle{研究问题、模型与求解方法的一手文献}
-\fontsize{9}{11.5}\selectfont
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [C1]}\parbox[t]{166.0000000mm}{\raggedright EE6603, Lecture 2, p.14, \textit{Discrete-time Input/Output Model}. \href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/materials/02_lectures/6603_Lecture2.pdf}{Course lecture PDF}.}}\parbox[t]{\linewidth}{[C1]} & EE6603，第 2 讲，第 14 页，\textit{离散时间输入/输出模型}。\href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/materials/02_lectures/6603_Lecture2.pdf}{课程讲义 PDF}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S1]}\parbox[t]{166.0000000mm}{\raggedright L. Zhu et al. \textit{A Tutorial on Movable Antennas for Wireless Networks}. 2025. \href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}.}}\parbox[t]{\linewidth}{[S1]} & L. Zhu 等。\textit{无线网络可移动天线教程}。2025。\href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S2]}\parbox[t]{166.0000000mm}{\raggedright W. Ma et al. \textit{A Survey on Reconfigurable and Movable Antennas for Wireless Communications and Sensing}. 2026. \href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}.}}\parbox[t]{\linewidth}{[S2]} & W. Ma 等。\textit{面向无线通信与感知的可重构及可移动天线综述}。2026。\href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S10]}\parbox[t]{166.0000000mm}{\raggedright X. Shao et al. \textit{A Tutorial on Six-Dimensional Movable Antenna for 6G Networks: Synergizing Positionable and Rotatable Antennas}. 2025. \href{https://arxiv.org/abs/2503.18240v3}{arXiv:2503.18240v3}.}}\parbox[t]{\linewidth}{[S10]} & X. Shao 等。\textit{面向 6G 网络的六维可移动天线教程：可定位与可旋转天线的协同}。2025。\href{https://arxiv.org/abs/2503.18240v3}{arXiv:2503.18240v3}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S3]}\parbox[t]{166.0000000mm}{\raggedright L. Zhu, W. Ma, R. Zhang \textit{Modeling and Performance Analysis for Movable Antenna Enabled Wireless Communications}. 2024. \href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}.}}\parbox[t]{\linewidth}{[S3]} & L. Zhu, W. Ma, R. Zhang。\textit{可移动天线赋能无线通信的建模与性能分析}。2024。\href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S4]}\parbox[t]{166.0000000mm}{\raggedright W. Ma, L. Zhu, R. Zhang \textit{MIMO Capacity Characterization for Movable Antenna Systems}. 2022. \href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}.}}\parbox[t]{\linewidth}{[S4]} & W. Ma, L. Zhu, R. Zhang。\textit{可移动天线系统的 MIMO 容量表征}。2022。\href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}。\\[2mm]
-\end{tabularx}
+\begin{frame}[t,noframenumbering]{参考文献 1/2}
+\framesubtitle{基础、通信与结构化信道获取}
+\fontsize{8.4}{10.5}\selectfont
+\setlength{\parskip}{0pt}
+\begin{columns}[T,onlytextwidth]
+\column{.485\textwidth}
+\bibblock{C1}{EE6603，第 2 讲，第 14 页，\textit{离散时间输入/输出模型}。\href{https://github.com/hongjinrui/MyHomeWorkinCityu/blob/main/wireless\%20communication/materials/02_lectures/6603_Lecture2.pdf}{课程讲义 PDF}。}
+\bibblock{S1}{L. Zhu 等。\textit{无线网络可移动天线教程}。2025。\href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}。}
+\bibblock{S2}{W. Ma 等。\textit{面向无线通信与感知的可重构及可移动天线综述}。2026。\href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}。}
+\bibblock{S10}{X. Shao 等。\textit{面向 6G 网络的六维可移动天线教程：可定位与可旋转天线的协同}。2025。\href{https://arxiv.org/abs/2503.18240v3}{arXiv:2503.18240v3}。}
+\bibblock{S3}{L. Zhu, W. Ma, R. Zhang。\textit{可移动天线赋能无线通信的建模与性能分析}。2024。\href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}。}
+\bibblock{S4}{W. Ma, L. Zhu, R. Zhang。\textit{可移动天线系统的 MIMO 容量表征}。2022。\href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}。}
+\column{.485\textwidth}
+\bibblock{S5}{L. Zhu 等。\textit{通过天线位置优化增强多用户通信的可移动天线技术}。2024。\href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}。}
+\bibblock{S11}{L. Zhu 等。\textit{可移动天线辅助宽带通信的性能分析与优化}。2024。\href{https://arxiv.org/abs/2401.08974v1}{arXiv:2401.08974v1}。}
+\bibblock{C12}{X. Zeng 等。\textit{可移动天线通信系统的无 CSI 位置优化：一种黑盒优化方法}。2024。\href{https://arxiv.org/abs/2408.04951v2}{arXiv:2408.04951v2}。}
+\bibblock{S6}{Z. Xiao 等。\textit{可移动天线通信系统的信道估计：基于压缩感知的框架}。2023。\href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}。}
+\bibblock{A16}{R. Zhang 等。\textit{通过张量分解进行可移动天线 MIMO 系统信道估计}。《IEEE 无线通信快报》，2024（链接所指预印本修订于 2025 年）。\href{https://arxiv.org/abs/2407.18773v2}{arXiv:2407.18773v2}。}
+\end{columns}
 \end{frame}
-\begin{frame}[t,noframenumbering]{参考文献 II：通信与结构化信道获取}
-\framesubtitle{研究问题、模型与求解方法的一手文献}
-\fontsize{9}{11.5}\selectfont
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S5]}\parbox[t]{166.0000000mm}{\raggedright L. Zhu et al. \textit{Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}.}}\parbox[t]{\linewidth}{[S5]} & L. Zhu 等。\textit{通过天线位置优化增强多用户通信的可移动天线技术}。2024。\href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S11]}\parbox[t]{166.0000000mm}{\raggedright L. Zhu et al. \textit{Performance Analysis and Optimization for Movable Antenna Aided Wideband Communications}. 2024. \href{https://arxiv.org/abs/2401.08974v1}{arXiv:2401.08974v1}.}}\parbox[t]{\linewidth}{[S11]} & L. Zhu 等。\textit{可移动天线辅助宽带通信的性能分析与优化}。2024。\href{https://arxiv.org/abs/2401.08974v1}{arXiv:2401.08974v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [C12]}\parbox[t]{166.0000000mm}{\raggedright X. Zeng et al. \textit{CSI-Free Position Optimization for Movable Antenna Communication Systems: A Black-Box Optimization Approach}. 2024. \href{https://arxiv.org/abs/2408.04951v2}{arXiv:2408.04951v2}.}}\parbox[t]{\linewidth}{[C12]} & X. Zeng 等。\textit{可移动天线通信系统的无 CSI 位置优化：一种黑盒优化方法}。2024。\href{https://arxiv.org/abs/2408.04951v2}{arXiv:2408.04951v2}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S6]}\parbox[t]{166.0000000mm}{\raggedright Z. Xiao et al. \textit{Channel Estimation for Movable Antenna Communication Systems: A Framework Based on Compressed Sensing}. 2023. \href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}.}}\parbox[t]{\linewidth}{[S6]} & Z. Xiao 等。\textit{可移动天线通信系统的信道估计：基于压缩感知的框架}。2023。\href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [A16]}\parbox[t]{166.0000000mm}{\raggedright R. Zhang et al. \textit{Channel Estimation for Movable-Antenna MIMO Systems Via Tensor Decomposition}. IEEE Wireless Communications Letters, 2024 (linked preprint revision: 2025). \href{https://arxiv.org/abs/2407.18773v2}{arXiv:2407.18773v2}.}}\parbox[t]{\linewidth}{[A16]} & R. Zhang 等。\textit{通过张量分解进行可移动天线 MIMO 系统信道估计}。《IEEE 无线通信快报》，2024（链接所指预印本修订于 2025 年）。\href{https://arxiv.org/abs/2407.18773v2}{arXiv:2407.18773v2}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [A15]}\parbox[t]{166.0000000mm}{\raggedright Z. Zhang et al. \textit{Successive Bayesian Reconstructor for Channel Estimation in Fluid Antenna Systems}. 2024. \href{https://arxiv.org/abs/2312.06551v5}{arXiv:2312.06551v5}.}}\parbox[t]{\linewidth}{[A15]} & Z. Zhang 等。\textit{用于流体天线系统信道估计的逐次贝叶斯重建器}。2024。\href{https://arxiv.org/abs/2312.06551v5}{arXiv:2312.06551v5}。\\[2mm]
-\end{tabularx}
-\end{frame}
-\begin{frame}[t,noframenumbering]{参考文献 III：信道获取、实现与感知}
-\framesubtitle{研究问题、模型与求解方法的一手文献}
-\fontsize{9}{11.5}\selectfont
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [A12]}\parbox[t]{166.0000000mm}{\raggedright R. Zhang et al. \textit{A Deep Learning Framework for Joint Channel Acquisition and Communication Optimization in Movable Antenna Systems}. 2025. \href{https://arxiv.org/abs/2509.10487v1}{arXiv:2509.10487v1}.}}\parbox[t]{\linewidth}{[A12]} & R. Zhang 等。\textit{可移动天线系统中信道获取与通信优化的联合深度学习框架}。2025。\href{https://arxiv.org/abs/2509.10487v1}{arXiv:2509.10487v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [A13]}\parbox[t]{166.0000000mm}{\raggedright K. Feng et al. \textit{Deep learning based Channel Estimation and Beamforming in Movable Antenna Systems}. 2026. \href{https://arxiv.org/abs/2602.07870v2}{arXiv:2602.07870v2}.}}\parbox[t]{\linewidth}{[A13]} & K. Feng 等。\textit{可移动天线系统中基于深度学习的信道估计与波束成形}。2026。\href{https://arxiv.org/abs/2602.07870v2}{arXiv:2602.07870v2}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [A14]}\parbox[t]{166.0000000mm}{\raggedright X. Shao et al. \textit{Directional Sparsity Based Statistical Channel Estimation for 6D Movable Antenna Communications}. 2025. \href{https://arxiv.org/abs/2505.15947v1}{arXiv:2505.15947v1}.}}\parbox[t]{\linewidth}{[A14]} & X. Shao 等。\textit{基于方向稀疏性的六维可移动天线通信统计信道估计}。2025。\href{https://arxiv.org/abs/2505.15947v1}{arXiv:2505.15947v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S7]}\parbox[t]{166.0000000mm}{\raggedright Z. Dong et al. \textit{Movable Antenna for Wireless Communications: Prototyping and Experimental Results}. 2024. \href{https://arxiv.org/abs/2408.08588v1}{arXiv:2408.08588v1}.}}\parbox[t]{\linewidth}{[S7]} & Z. Dong 等。\textit{用于无线通信的可移动天线：原型与实验结果}。2024。\href{https://arxiv.org/abs/2408.08588v1}{arXiv:2408.08588v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [A17]}\parbox[t]{166.0000000mm}{\raggedright H. Wang et al. \textit{Throughput Maximization for Movable Antenna Systems with Movement Delay Consideration}. 2024. \href{https://arxiv.org/abs/2411.13785v1}{arXiv:2411.13785v1}.}}\parbox[t]{\linewidth}{[A17]} & H. Wang 等。\textit{考虑移动时延的可移动天线系统吞吐量最大化}。2024。\href{https://arxiv.org/abs/2411.13785v1}{arXiv:2411.13785v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S8]}\parbox[t]{166.0000000mm}{\raggedright W. Ma, L. Zhu, R. Zhang \textit{Movable Antenna Enhanced Wireless Sensing Via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2405.01215v1}{arXiv:2405.01215v1}.}}\parbox[t]{\linewidth}{[S8]} & W. Ma, L. Zhu, R. Zhang。\textit{通过天线位置优化增强无线感知的可移动天线技术}。2024。\href{https://arxiv.org/abs/2405.01215v1}{arXiv:2405.01215v1}。\\[2mm]
-\end{tabularx}
-\end{frame}
-\begin{frame}[t,noframenumbering]{参考文献 IV：感知与通感一体化}
-\framesubtitle{研究问题、模型与求解方法的一手文献}
-\fontsize{9}{11.5}\selectfont
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{8.5mm}@{\hspace{1.5mm}}>{\raggedright\arraybackslash}X@{}}
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [S9]}\parbox[t]{166.0000000mm}{\raggedright W. Ma, L. Zhu, R. Zhang \textit{Movable Antenna Enhanced Integrated Sensing and Communication Via Antenna Position Optimization}. 2025. \href{https://arxiv.org/abs/2501.07318v2}{arXiv:2501.07318v2}.}}\parbox[t]{\linewidth}{[S9]} & W. Ma, L. Zhu, R. Zhang。\textit{通过天线位置优化增强通感一体化的可移动天线技术}。2025。\href{https://arxiv.org/abs/2501.07318v2}{arXiv:2501.07318v2}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [I12]}\parbox[t]{166.0000000mm}{\raggedright H. Qin et al. \textit{Cramer-Rao Bound Minimization for Movable Antenna-Assisted Multiuser Integrated Sensing and Communications}. 2024. \href{https://arxiv.org/abs/2407.11875v1}{arXiv:2407.11875v1}.}}\parbox[t]{\linewidth}{[I12]} & H. Qin 等。\textit{可移动天线辅助多用户通感一体化的克拉美–罗界最小化}。2024。\href{https://arxiv.org/abs/2407.11875v1}{arXiv:2407.11875v1}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [I13]}\parbox[t]{166.0000000mm}{\raggedright S. Peng et al. \textit{Joint Antenna Position and Beamforming Optimization with Self-Interference Mitigation in MA-ISAC System}. 2025. \href{https://arxiv.org/abs/2408.00413v3}{arXiv:2408.00413v3}.}}\parbox[t]{\linewidth}{[I13]} & S. Peng 等。\textit{MA-ISAC 系统中兼顾自干扰抑制的天线位置与波束成形联合优化}。2025。\href{https://arxiv.org/abs/2408.00413v3}{arXiv:2408.00413v3}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [I14]}\parbox[t]{166.0000000mm}{\raggedright W. Ma, L. Zhu, R. Zhang \textit{Movable-Antenna Trajectory Optimization for Wireless Sensing: CRB Scaling Laws over Time and Space}. 2025. \href{https://arxiv.org/abs/2509.14905v2}{arXiv:2509.14905v2}.}}\parbox[t]{\linewidth}{[I14]} & W. Ma, L. Zhu, R. Zhang。\textit{面向无线感知的可移动天线轨迹优化：CRB 在时间与空间上的缩放规律}。2025。\href{https://arxiv.org/abs/2509.14905v2}{arXiv:2509.14905v2}。\\[2mm]
-\vphantom{\parbox[t]{8.5000000mm}{\raggedright [I15]}\parbox[t]{166.0000000mm}{\raggedright H. Mao et al. \textit{Movable-Antenna Array Enhanced Multi-Target Sensing: CRB Characterization and Optimization}. 2025. \href{https://arxiv.org/abs/2511.18907v1}{arXiv:2511.18907v1}.}}\parbox[t]{\linewidth}{[I15]} & H. Mao 等。\textit{可移动天线阵列增强多目标感知：CRB 表征与优化}。2025。\href{https://arxiv.org/abs/2511.18907v1}{arXiv:2511.18907v1}。\\[2mm]
-\end{tabularx}
+
+\begin{frame}[t,noframenumbering]{参考文献 2/2}
+\framesubtitle{学习方法、原型、感知与通感一体化}
+\fontsize{8.4}{10.5}\selectfont
+\setlength{\parskip}{0pt}
+\begin{columns}[T,onlytextwidth]
+\column{.485\textwidth}
+\bibblock{A15}{Z. Zhang 等。\textit{用于流体天线系统信道估计的逐次贝叶斯重建器}。2024。\href{https://arxiv.org/abs/2312.06551v5}{arXiv:2312.06551v5}。}
+\bibblock{A12}{R. Zhang 等。\textit{可移动天线系统中信道获取与通信优化的联合深度学习框架}。2025。\href{https://arxiv.org/abs/2509.10487v1}{arXiv:2509.10487v1}。}
+\bibblock{A13}{K. Feng 等。\textit{可移动天线系统中基于深度学习的信道估计与波束成形}。2026。\href{https://arxiv.org/abs/2602.07870v2}{arXiv:2602.07870v2}。}
+\bibblock{A14}{X. Shao 等。\textit{基于方向稀疏性的六维可移动天线通信统计信道估计}。2025。\href{https://arxiv.org/abs/2505.15947v1}{arXiv:2505.15947v1}。}
+\bibblock{S7}{Z. Dong 等。\textit{用于无线通信的可移动天线：原型与实验结果}。2024。\href{https://arxiv.org/abs/2408.08588v1}{arXiv:2408.08588v1}。}
+\bibblock{A17}{H. Wang 等。\textit{考虑移动时延的可移动天线系统吞吐量最大化}。2024。\href{https://arxiv.org/abs/2411.13785v1}{arXiv:2411.13785v1}。}
+\column{.485\textwidth}
+\bibblock{S8}{W. Ma, L. Zhu, R. Zhang。\textit{通过天线位置优化增强无线感知的可移动天线技术}。2024。\href{https://arxiv.org/abs/2405.01215v1}{arXiv:2405.01215v1}。}
+\bibblock{S9}{W. Ma, L. Zhu, R. Zhang。\textit{通过天线位置优化增强通感一体化的可移动天线技术}。2025。\href{https://arxiv.org/abs/2501.07318v2}{arXiv:2501.07318v2}。}
+\bibblock{I12}{H. Qin 等。\textit{可移动天线辅助多用户通感一体化的克拉美–罗界最小化}。2024。\href{https://arxiv.org/abs/2407.11875v1}{arXiv:2407.11875v1}。}
+\bibblock{I13}{S. Peng 等。\textit{MA-ISAC 系统中兼顾自干扰抑制的天线位置与波束成形联合优化}。2025。\href{https://arxiv.org/abs/2408.00413v3}{arXiv:2408.00413v3}。}
+\bibblock{I14}{W. Ma, L. Zhu, R. Zhang。\textit{面向无线感知的可移动天线轨迹优化：CRB 在时间与空间上的缩放规律}。2025。\href{https://arxiv.org/abs/2509.14905v2}{arXiv:2509.14905v2}。}
+\bibblock{I15}{H. Mao 等。\textit{可移动天线阵列增强多目标感知：CRB 表征与优化}。2025。\href{https://arxiv.org/abs/2511.18907v1}{arXiv:2511.18907v1}。}
+\end{columns}
 \end{frame}
 \end{document}

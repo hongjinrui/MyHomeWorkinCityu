@@ -1,151 +1,84 @@
 Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC
 ===================================================================
 
-English academic research survey for EE6603, presented by Jinrui Hong, Peide Li,
-and Zhanwen Zhang. This version balances a broad, logically connected literature
-review with a ten-minute talk. Each domain connects research questions to method
-families and representative studies. Equations, diagrams, and comparisons stay
-on the slides as reference material; the notes select the main spoken argument
-instead of walking through every algorithm or derivation.
-
-The presentation contains 20 slides: 16 main slides, including the cover, and
-four reference slides. The interleaved presenter-notes PDF contains 36 pages.
-English presenter notes are embedded with \note{...}; their target times sum
-to 600 seconds. This is a timing plan, not a claim of a completed rehearsal.
-No speaker names or time allocations appear in the projected footers. All three
-presenter names have identical styling, and research areas use one category
-color without assigning a separate color or visual priority to any presenter.
+EE6603 research survey by Jinrui Hong, Peide Li, and Zhanwen Zhang.
+The English and Chinese PDFs each contain 17 slides: 15 main slides and two
+reference slides. Each reference section retains all 23 sources and links.
+The interleaved presenter-notes PDF has 32 pages.
 
 Build
 -----
-Use TeX Live or MiKTeX with Beamer, fontspec, TikZ, fix-cm, and
-appendixnumberbeamer. Latin Modern fonts come with standard TeX installations.
+Use XeLaTeX with Beamer, fontspec, TikZ, fix-cm, and appendixnumberbeamer.
+Latin Modern fonts are included in standard TeX installations.
 Run from this directory:
 
+  make slides
+  make notes
+
+Or compile the slides twice:
+
   xelatex -interaction=nonstopmode -halt-on-error MA_Survey_Beamer.tex
   xelatex -interaction=nonstopmode -halt-on-error MA_Survey_Beamer.tex
 
-Alternatively, run make. On Overleaf, upload the entire directory, select
-MA_Survey_Beamer.tex as the main document, and choose XeLaTeX. Keep figures/
-alongside the main file. Prebuilt vector figures are included; Python is not
-needed to compile the presentation.
+For Overleaf, upload this directory with figures/, select
+MA_Survey_Beamer.tex as the main document, and choose XeLaTeX.
+The included figure PDFs and PNGs are sufficient for compilation.
 
-To build slides interleaved with English presenter notes, run make notes or:
-
-  xelatex -jobname=MA_Survey_Notes '\def\shownotes{1}\input{MA_Survey_Beamer.tex}'
-  xelatex -jobname=MA_Survey_Notes '\def\shownotes{1}\input{MA_Survey_Beamer.tex}'
-
-This produces MA_Survey_Notes.pdf. The normal PDF hides presenter notes.
-make clean removes TeX auxiliary files and preserves PDFs and sources.
+Outputs
+-------
+MA_Survey_Beamer.pdf: presentation slides.
+MA_Survey_Notes.pdf: slides interleaved with English presenter notes.
+The copies in ../ and the complete source ZIP are updated with these PDFs.
+Current deliveries are PDF; the earlier Chinese PPTX remains a historical copy.
 
 Slide guide
 -----------
-1       Cover: title, presenters, affiliation, and larger CityUHK logo
-2       Research landscape: tasks, enabling information, and method families
-3       Position-dependent mechanism and a representative spatial channel model
-4-5     Communication: reliability, MIMO, multiuser QoS, wideband, solution classes
-6       Method intuition: a tractable local lower bound within AO/SCA
+1       Cover
+2       Position-dependent channel and the course model
+3       Communication, spatial CSI/control, and sensing research map
+4-5     Communication objectives and solution methods
+6       SCA position updates within alternating optimization
 7       Spatial acquisition: selected measurements and two inference approaches
-8       Original NMSE comparison: 50 measurements per method, 1D receive region
+8       NMSE comparison: 50 measurements per method, fixed Tx and 1D movable Rx
 9       Dong prototype and measured spatial power at 27.5 GHz
-10      Arrival feedback and the move-then-transmit delay tradeoff
-11-13   Sensing/ISAC: precision versus ambiguity, geometry questions, shared
-        resources, joint objectives, and three representative method comparisons
-14      Method intuition: geometry and beamforming in full-duplex MA-ISAC
-15-16   Cross-domain method selection and synthesis
-17-20   Fixed primary-source references
+10      Arrival feedback and the move-then-transmit protocol
+11      Sensing aperture, angular ambiguity, and geometry methods
+12      ISAC objectives and geometry/signal sharing
+13      Ma, Qin, and Peng ISAC designs
+14      Full-duplex geometry, beamforming, and self-interference
+15      Summary
+16-17   References in two columns: 11 entries, then 12 entries
 
-The communication and ISAC method-intuition pages use editable conceptual
-diagrams and focused explanations. The SCA curve illustrates a tight lower
-bound, and the ISAC diagram shows both target echoes and direct leakage.
-These are explanatory schematics, not numerical results from the cited studies.
+Pages 7-10 retain their previous source, figures, wording, and presenter notes.
+Their supplied-image provenance is recorded in research_maps/zhang_section_sources.json.
 
-Zhanwen Zhang's replacement section
----------------------------------
-Pages 7-10 adapt the content of his supplied wirless(1).pptx. Its first three
-slides contain presentation material; the fourth contains a Chinese speaking
-draft. The dense first source slide is split into acquisition concepts and the
-original NMSE comparison. The remaining topics are the hardware prototype and
-feedback/movement cost. The draft informs the English presenter notes.
+Speaking plan
+-------------
+Pages 1-3       Jinrui Hong       60 seconds
+Pages 4-6       Peide Li         180 seconds
+Pages 7-10      Zhanwen Zhang    150 seconds
+Pages 11-14     Jinrui Hong      180 seconds
+Page 15         Zhanwen Zhang     30 seconds
 
-Five original sampling/data/photo images are included without pixel changes.
-The source control and movement diagrams are also retained as supporting
-assets; their key relationships are adapted into native, editable TikZ diagrams
-on page 10 to match the deck's typography and dark text. Figure provenance,
-source versions, conditions, and the supplied-file hash are recorded in
-research_maps/zhang_section_sources.json.
+The total is 600 seconds. Slide-level budgets are in talk_plan.json and in the
+presenter notes. All presenters use the same typography and category colors.
 
-Private speaking plan
----------------------
-Jinrui Hong opens the talk. The technical content assigns 180 seconds to each
-presenter; Hong also delivers the 60-second opening. The final method-selection
-and synthesis slides are shared between Li and Zhang. Presenter assignments,
-slide-level budgets, and main messages are recorded in talk_plan.json and in
-the notes, not on the projected slides. The complete spoken notes contain
-about 1,000 words, leaving time for figures, transitions, and pauses. The
-replacement section keeps a 150-second budget plus the 30-second closing.
-
-Slides 1-3       Jinrui Hong       60 seconds (opening)
-Slides 4-6       Peide Li         140 seconds
-Slides 7-10      Zhanwen Zhang    150 seconds
-Slides 11-14     Jinrui Hong      180 seconds
-Slide 15         Peide Li          40 seconds
-Slide 16         Zhanwen Zhang     30 seconds
-Slides 17-20     References       supporting material, outside the spoken budget
-
-Figures and scientific scope
-----------------------------
-Equations, comparison tables, and system/algorithm diagrams are editable in the
-main TeX file. Five vector plots are supplied in figures/, including supporting
-figures retained from the extended research version. To regenerate them,
-run python3 generate_figures.py or make figures. Regeneration requires Python3,
-NumPy, and Matplotlib; it does not require a network or an image-generation API.
-
-The spatial-power and acquisition plots use a deterministic ideal three-path
-field. Seven power samples are shown, with no reconstructed curve. The MIMO
-example isolates two receive spacings with equal channel energy and rank two.
-The sensing figure shows steering-vector similarity, rather than CRB or MSE.
-The tradeoff sketch is qualitative. Model definitions and numerical checks are
-recorded in generate_figures.py and figures/model_checks.json; slides state
-the relevant limitations of the figures they use. Numerical illustrations
-do not replace measured data.
-
-The SCA, ISAC, control, and movement-protocol diagrams are native TikZ inside
-the main TeX file. The supplied research images are in figures/zhang_*.png.
-They are required for compilation and are included in the source package.
-
-The acquisition comparison is the source's 1D SISO experiment: fixed Tx, one
-receive MA, 50 measurements per method, and SNR 20 dB. Its crossover is not a
-universal ranking. The simulated field and boundary sampling come from separate
-studies. The 23.5 dB measured power span is a scan range, not an optimization or
-throughput gain. Wang's move-then-transmit protocol is explicitly model-specific.
-
-Research provenance
+Figures and sources
 -------------------
-references.json records 23 course/research sources with fixed versions, author
-metadata, links, and verified modeling/method statements. Domain research maps
-are retained in research_maps/. The cited studies distinguish analysis,
-simulation, and hardware evidence, and distinguish MA/FAS architecture scopes.
-The opening course equation comes from EE6603 Lecture2, PDFpage14.
+The channel equations, comparison tables, SCA diagram, ISAC diagram, and control
+protocol are editable in the main TeX file. The sensing plot uses six ideal
+uncoupled far-field elements and plots normalized steering-vector similarity.
 
-Notable distinctions retained in the presentation and its research records:
-- S4: fixed-geometry water-filling with position AO/SCA.
-- S5: receiver-aware ZF/MMSE and multi-directional descent, rather than WMMSE.
-- S11: parallel greedy ascent; its tap-energy proxy differs from exact OFDM rate.
-- S9: the formal joint problem differs from its proposed ZF-restricted solver.
-- ISAC studies can share geometry with separate resources or reuse a data waveform;
-  these resource models and their sensing objectives must be compared explicitly.
+The sampling, power, NMSE, and prototype images are in figures/zhang_*.png.
+The acquisition example uses 50 measurements per method at 20 dB SNR, and the
+prototype scan is at 27.5 GHz. References and model records are in references.json,
+research_maps/, and figures/model_checks.json.
 
-The Beamer and visual-review workflow draws on the scientific-slides skill:
-https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-slides/SKILL.md
+To regenerate the supporting analytical figures, run make figures. This requires
+Python 3, NumPy, and Matplotlib. Prebuilt figures are included in the source ZIP.
 
-Software/method reference:
-Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, and
-Aubrey M. Brueckner (2026). Scientific Agent Skills: A Library of Procedural
-Knowledge for Research Agents. https://doi.org/10.48550/arXiv.2609.00065
-
-The CityUHK logo is the existing project asset, kept at its original aspect
-ratio and colors. Its provenance is recorded in:
+The CityUHK logo is the existing project asset. Its source record is in:
 ../source/cityu_academic_template/assets/logo_provenance.json
-Source notice: https://github.com/SeanLmax/cityu-slidesgen-skills/blob/main/NOTICE.md
-This is a student academic presentation.
+
+Writing revision: Humanizer skill (MIT), https://github.com/blader/humanizer/blob/main/SKILL.md
+Beamer workflow: https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-slides/SKILL.md

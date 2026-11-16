@@ -1,52 +1,23 @@
 # Wireless Communication Presentation
 
-## 中文版：当前正式演示（20 页）
+## 正式演示：中英文 PDF（17 页）
 
-**可移动天线：通信、信道获取与感知/通感一体化**，对应下方英文 MA Survey 的独立中文副本，包含 **16 页主体和 4 页参考文献**。正文、图表标签、参考文献题名及演讲者备注已翻译，保留原有页序、公式、数值、图表数据和版式。姓名、标准缩写、单位、文献编号、链接及 logo 保留原样；英文原版继续保留。
+**可移动天线：通信、信道获取与感知/通感一体化**，含 **15 页正文和 2 页参考文献**。中英文版本使用相同的内容结构，参考文献共 23 条，保留完整题名与链接。
 
-- **[中文 PowerPoint 放映版](MA_Survey_Beamer_zh.pptx)**
-- **[中文版 PDF](MA_Survey_Beamer_zh.pdf)**
-- [含中文演讲者备注的 PDF](latex_ma_survey_zh/MA_Survey_Notes_zh.pdf)
-- [可编辑 LaTeX 源码](latex_ma_survey_zh/MA_Survey_Beamer_zh.tex) · [完整中文源码包](MA_Survey_LaTeX_Source_zh.zip)
-- [中文版说明与编译方法](latex_ma_survey_zh/README_zh.txt)
+| 语言 | 演示 PDF | 含演讲者备注的 PDF | 可编辑源码 |
+| --- | --- | --- | --- |
+| 中文 | [中文版 PDF](MA_Survey_Beamer_zh.pdf) | [中文备注版](latex_ma_survey_zh/MA_Survey_Notes_zh.pdf) | [LaTeX](latex_ma_survey_zh/MA_Survey_Beamer_zh.tex) · [完整源码包](MA_Survey_LaTeX_Source_zh.zip) |
+| English | [English PDF](MA_Survey_Beamer.pdf) | [English presenter notes](latex_ma_survey/MA_Survey_Notes.pdf) | [LaTeX](latex_ma_survey/MA_Survey_Beamer.tex) · [Complete source package](MA_Survey_LaTeX_Source.zip) |
 
-PowerPoint 放映版按页嵌入高清图像，保留外部文献链接与中文备注。若需修改具体文字、公式或版式，请使用随附 LaTeX 源码；在 `latex_ma_survey_zh/` 中运行 `make slides` 或 `make notes`，使用 XeLaTeX 和 Noto Sans CJK SC 字体。
+第 2 页介绍位置相关信道模型，第 3 页给出研究概览；第 4–6 页介绍通信设计，第 7–10 页介绍信道获取与实现，第 11–14 页介绍感知与通感一体化，第 15 页总结，第 16–17 页为双栏参考文献。两种语言的 CSI 获取、NMSE 比较、原型与移动反馈部分均保持原样。
 
-## English LaTeX Beamer research survey — ten-minute version
+- [英文版编译方法与逐页索引](latex_ma_survey/README.txt) · [中文版编译方法](latex_ma_survey_zh/README_zh.txt)
+- [演示缩略图](latex_ma_survey/Preview.png)
+- [文献资料与方法记录](latex_ma_survey/references.json) · [讲者分工与时间安排](latex_ma_survey/talk_plan.json)
 
-**Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC** is a
-research survey with **16 main slides and four reference slides**. A title page
-and research map introduce the connection between communication, channel
-acquisition/control, and sensing/ISAC. Each domain links its research questions
-to method families and representative studies, with supporting equations and
-figures. The ten-minute notes focus on these connections and the main method
-choices rather than individual algorithm derivations. Illustrated method
-explanations cover local lower bounds within AO/SCA (P6) and joint geometry and
-beamforming with self-interference in full-duplex ISAC (P14).
+使用 XeLaTeX 编译；英文采用 Latin Modern 字体，中文另需 Noto Sans CJK SC。演讲安排仍为 10 分钟，三位讲者的技术部分各 3 分钟，Jinrui Hong 另负责 1 分钟开场。
 
-Zhanwen Zhang's section (P7–10) uses the content and figures from his supplied
-presentation: model-based versus model-free channel acquisition, the original
-NMSE comparison, prototype measurements, arrival feedback, and movement delay.
-The first source slide is split across two pages to keep the figures readable;
-the source script is incorporated into English presenter notes.
-
-- [Presentation PDF](MA_Survey_Beamer.pdf)
-- [LaTeX source](latex_ma_survey/MA_Survey_Beamer.tex)
-- [Complete source package](MA_Survey_LaTeX_Source.zip)
-- [Build instructions and slide guide](latex_ma_survey/README.txt)
-- [PDF with presenter notes](latex_ma_survey/MA_Survey_Notes.pdf)
-- [Slide preview](latex_ma_survey/Preview.png)
-- [Verified literature and method map](latex_ma_survey/references.json)
-- [Private speaking plan and slide budgets](latex_ma_survey/talk_plan.json)
-
-Slides, figure labels, and notes are in English. Compile with **XeLaTeX**;
-for Overleaf, upload the complete `latex_ma_survey/` directory, including
-`figures/`. Standard Latin Modern fonts are used.
-
-All three presenters use identical styling. Jinrui Hong opens the talk;
-technical speaking time is planned at three minutes per person, with one
-additional minute for the opening. These assignments appear only in the notes
-and private speaking plan. Research areas use a consistent category color.
+旧版 20 页 PPTX 保留为历史文件；当前演示请使用上方 PDF。
 
 ## CityUHK 学术 PPT 模板（24 页）
 
