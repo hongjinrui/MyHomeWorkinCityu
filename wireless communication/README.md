@@ -2,6 +2,16 @@
 
 EE6603 Wireless Communication Technologies 课程资料。现已归档 **24 份原始 PDF（共 250 页）**：此前 `course_files_export.zip` 中的 23 份原始 PDF，以及 2026-11-11 补充的 Test 2 官方解答。与前次上传重复的 Lecture 5–6 原稿按字节校验一致，只保留一份。所有原始文件内容均未修改。
 
+## 小组演讲：可移动天线（中英文）
+
+当前正式演示为 **20 页 MA Survey（16 页主体、4 页参考文献）**，提供独立中文版并保留英文原版。
+
+- 中文版：[PowerPoint 放映版](Presentation/MA_Survey_Beamer_zh.pptx) · [PDF](Presentation/MA_Survey_Beamer_zh.pdf) · [含中文备注的 PDF](Presentation/latex_ma_survey_zh/MA_Survey_Notes_zh.pdf)
+- 英文原版：[PDF](Presentation/MA_Survey_Beamer.pdf)
+- [演讲资料索引与编译说明](Presentation/Readme.md) · [完整中文 LaTeX 源码包](Presentation/MA_Survey_LaTeX_Source_zh.zip)
+
+中文版翻译正文、图表标签及备注，保留原有页序、公式、数据和版式。PowerPoint 为按页嵌入高清图像的放映版；编辑文字和公式请使用随附 LaTeX 源码。
+
 ## 先读双语题解
 
 每题按 **英文题目 → 中文题目 → 英文解答 → 中文解答** 排列，保留原题选项；首页可速查答案并点击页码跳转，文末有原题扫描，PDF 书签按讲次、题号组织。

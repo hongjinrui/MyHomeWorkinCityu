@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{geometry}
+\geometry{paperwidth=784bp,paperheight=610bp,margin=0bp}
+\usepackage{fontspec,xeCJK,graphicx,tikz}
+\setmainfont{Latin Modern Sans}
+\setCJKmainfont{Noto Sans CJK SC}
+\pagestyle{empty}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=\paperwidth,height=\paperheight]{zhang_nmse_comparison.png}};
+\fill[white] (189,35) rectangle (503,59);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=0,font=\fontsize{18bp}{21.599999999999998bp}\selectfont] at (346.0,47.0) {基于模型—压缩感知 [181]};
+\fill[white] (189,59) rectangle (503,83);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=0,font=\fontsize{18bp}{21.599999999999998bp}\selectfont] at (346.0,71.0) {无模型—近邻信道 [187]};
+\fill[white] (189,83) rectangle (503,105);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=0,font=\fontsize{18bp}{21.599999999999998bp}\selectfont] at (346.0,94.0) {无模型—贝叶斯 [188]};
+\fill[white] (280,558) rectangle (570,599);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=0,font=\fontsize{22bp}{26.4bp}\selectfont] at (425.0,578.5) {归一化区域大小};
+\fill[white] (22,143) rectangle (59,410);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=90,font=\fontsize{22bp}{26.4bp}\selectfont] at (40.5,276.5) {归一化均方误差};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,198 @@
+{
+  "target_seconds": 600,
+  "main_slides": 16,
+  "reference_slides": 4,
+  "method_intuition_slides": [
+    6,
+    14
+  ],
+  "opening_presenter": "Jinrui Hong",
+  "presenter_visual_policy": "All names share one font, size, color, and weight. Research directions use the same category color; no domain-to-presenter color mapping.",
+  "speaking_seconds": {
+    "Jinrui Hong": 240,
+    "Peide Li": 180,
+    "Zhanwen Zhang": 180
+  },
+  "technical_seconds_each": 180,
+  "opening_seconds": 60,
+  "slides": [
+    {
+      "slide": 1,
+      "presenter": "Jinrui Hong",
+      "seconds": 15,
+      "start_seconds": 0,
+      "end_seconds": 15,
+      "main_point": "Introduce the team and the survey purpose.",
+      "speaker_note_words": 29,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 2,
+      "presenter": "Jinrui Hong",
+      "seconds": 25,
+      "start_seconds": 15,
+      "end_seconds": 40,
+      "main_point": "Connect tasks, spatial information, and method families.",
+      "speaker_note_words": 49,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 3,
+      "presenter": "Jinrui Hong",
+      "seconds": 20,
+      "start_seconds": 40,
+      "end_seconds": 60,
+      "main_point": "Explain why controllable position changes a multipath channel.",
+      "speaker_note_words": 42,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 4,
+      "presenter": "Peide Li",
+      "seconds": 40,
+      "start_seconds": 60,
+      "end_seconds": 100,
+      "main_point": "Compare communication goals before choosing algorithms.",
+      "speaker_note_words": 56,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 5,
+      "presenter": "Peide Li",
+      "seconds": 50,
+      "start_seconds": 100,
+      "end_seconds": 150,
+      "main_point": "Identify the coupling between geometry and signaling and the main solution classes.",
+      "speaker_note_words": 67,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 6,
+      "presenter": "Peide Li",
+      "seconds": 50,
+      "start_seconds": 150,
+      "end_seconds": 200,
+      "main_point": "Explain how a tractable local surrogate guides an alternating geometry update.",
+      "speaker_note_words": 86,
+      "slide_type": "method_intuition"
+    },
+    {
+      "slide": 7,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 45,
+      "start_seconds": 200,
+      "end_seconds": 245,
+      "main_point": "Explain how selected pilot measurements support model-based reconstruction or model-free prediction.",
+      "speaker_note_words": 77,
+      "slide_type": "contributor_section"
+    },
+    {
+      "slide": 8,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 45,
+      "start_seconds": 245,
+      "end_seconds": 290,
+      "main_point": "Interpret the 50-measurement NMSE comparison under its stated one-dimensional setup.",
+      "speaker_note_words": 77,
+      "slide_type": "contributor_section"
+    },
+    {
+      "slide": 9,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 25,
+      "start_seconds": 290,
+      "end_seconds": 315,
+      "main_point": "Connect the physical prototype to the measured 27.5 GHz spatial power variation.",
+      "speaker_note_words": 51,
+      "slide_type": "contributor_section"
+    },
+    {
+      "slide": 10,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 35,
+      "start_seconds": 315,
+      "end_seconds": 350,
+      "main_point": "Explain arrival feedback, measurement triggering, and the movement-versus-transmission tradeoff.",
+      "speaker_note_words": 75,
+      "slide_type": "contributor_section"
+    },
+    {
+      "slide": 11,
+      "presenter": "Jinrui Hong",
+      "seconds": 50,
+      "start_seconds": 350,
+      "end_seconds": 400,
+      "main_point": "Distinguish sensing precision from ambiguity and identify geometry design questions.",
+      "speaker_note_words": 68,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 12,
+      "presenter": "Jinrui Hong",
+      "seconds": 45,
+      "start_seconds": 400,
+      "end_seconds": 445,
+      "main_point": "Separate the joint objective from the resource-sharing architecture.",
+      "speaker_note_words": 66,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 13,
+      "presenter": "Jinrui Hong",
+      "seconds": 35,
+      "start_seconds": 445,
+      "end_seconds": 480,
+      "main_point": "Compare representative ISAC studies by objective, method, and hardware assumptions.",
+      "speaker_note_words": 58,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 14,
+      "presenter": "Jinrui Hong",
+      "seconds": 50,
+      "start_seconds": 480,
+      "end_seconds": 530,
+      "main_point": "Explain how geometry and beamforming jointly shape target echoes and self-interference.",
+      "speaker_note_words": 97,
+      "slide_type": "method_intuition"
+    },
+    {
+      "slide": 15,
+      "presenter": "Peide Li",
+      "seconds": 40,
+      "start_seconds": 530,
+      "end_seconds": 570,
+      "main_point": "Choose methods by available information and implementation assumptions.",
+      "speaker_note_words": 57,
+      "slide_type": "survey"
+    },
+    {
+      "slide": 16,
+      "presenter": "Zhanwen Zhang",
+      "seconds": 30,
+      "start_seconds": 570,
+      "end_seconds": 600,
+      "main_point": "Connect geometry, spatial information, and useful system performance.",
+      "speaker_note_words": 56,
+      "slide_type": "survey"
+    }
+  ],
+  "contributor_replacement": {
+    "presenter": "Zhanwen Zhang",
+    "slides": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "source_file": "wirless(1).pptx",
+    "source_content_slides": [
+      1,
+      2,
+      3
+    ],
+    "source_script_slide": 4,
+    "section_seconds": 150,
+    "organization": "Split the first source slide into method explanation and NMSE comparison; retain prototype and control/movement topics."
+  }
+}

@@ -1,5 +1,17 @@
 # Wireless Communication Presentation
 
+## 中文版：当前正式演示（20 页）
+
+**可移动天线：通信、信道获取与感知/通感一体化**，对应下方英文 MA Survey 的独立中文副本，包含 **16 页主体和 4 页参考文献**。正文、图表标签、参考文献题名及演讲者备注已翻译，保留原有页序、公式、数值、图表数据和版式。姓名、标准缩写、单位、文献编号、链接及 logo 保留原样；英文原版继续保留。
+
+- **[中文 PowerPoint 放映版](MA_Survey_Beamer_zh.pptx)**
+- **[中文版 PDF](MA_Survey_Beamer_zh.pdf)**
+- [含中文演讲者备注的 PDF](latex_ma_survey_zh/MA_Survey_Notes_zh.pdf)
+- [可编辑 LaTeX 源码](latex_ma_survey_zh/MA_Survey_Beamer_zh.tex) · [完整中文源码包](MA_Survey_LaTeX_Source_zh.zip)
+- [中文版说明与编译方法](latex_ma_survey_zh/README_zh.txt)
+
+PowerPoint 放映版按页嵌入高清图像，保留外部文献链接与中文备注。若需修改具体文字、公式或版式，请使用随附 LaTeX 源码；在 `latex_ma_survey_zh/` 中运行 `make slides` 或 `make notes`，使用 XeLaTeX 和 Noto Sans CJK SC 字体。
+
 ## English LaTeX Beamer research survey — ten-minute version
 
 **Movable Antennas: Communication, Channel Acquisition, and Sensing/ISAC** is a

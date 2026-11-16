@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{geometry}
+\geometry{paperwidth=1068bp,paperheight=876bp,margin=0bp}
+\usepackage{fontspec,xeCJK,graphicx,tikz}
+\setmainfont{Latin Modern Sans}
+\setCJKmainfont{Noto Sans CJK SC}
+\pagestyle{empty}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=\paperwidth,height=\paperheight]{zhang_simulated_power.png}};
+\fill[white] (205,32) rectangle (936,80);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=0,font=\fontsize{31bp}{37.199999999999996bp}\selectfont] at (570.5,56.0) {仿真小尺度信道功率增益 / dB};
+\fill[white] (50,232) rectangle (103,583);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=90,font=\fontsize{31bp}{37.199999999999996bp}\selectfont] at (76.5,407.5) {移动距离（y 轴）/ $\lambda$};
+\fill[white] (300,821) rectangle (800,871);
+\definecolor{labelcolor}{rgb}{0,0,0}
+\node[inner sep=0pt,text=labelcolor,rotate=0,font=\fontsize{31bp}{37.199999999999996bp}\selectfont] at (550.0,846.0) {移动距离（x 轴）/ $\lambda$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

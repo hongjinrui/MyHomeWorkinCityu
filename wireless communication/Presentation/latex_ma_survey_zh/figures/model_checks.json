@@ -1,0 +1,91 @@
+{
+  "model": "static ideal far-field narrowband three-path teaching model",
+  "power_normalizer": 4.895173784935033,
+  "best_position_wavelengths": 0.7183333333333337,
+  "fixed_position_wavelengths": -1.2,
+  "fixed_normalized_power": 0.5412496002881508,
+  "power_min": 0.005789060355002879,
+  "power_max": 1.0,
+  "measured_positions_count": 7,
+  "reconstruction_algorithm_run": false,
+  "sparse_ambiguity_deg": 38.68218745348944,
+  "sparse_correlation_at_ambiguity": 1.0,
+  "irregular_correlation_at_ambiguity": 0.09188816180828883,
+  "sensing_positions_wavelengths": [
+    [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5
+    ],
+    [
+      0.0,
+      1.6,
+      3.2,
+      4.800000000000001,
+      6.4,
+      8.0
+    ],
+    [
+      0.0,
+      0.65,
+      2.05,
+      3.45,
+      5.85,
+      8.0
+    ]
+  ],
+  "sensing_element_count": 6,
+  "mimo_directions_cosines": [
+    -0.5,
+    0.5
+  ],
+  "mimo_spacings_wavelengths": [
+    0.1,
+    0.5
+  ],
+  "mimo_mode_powers": [
+    [
+      3.9021130325903064,
+      0.0978869674096929
+    ],
+    [
+      2.000000000000001,
+      1.9999999999999991
+    ]
+  ],
+  "mimo_rank_each_layout": [
+    2,
+    2
+  ],
+  "mimo_total_channel_power_each_layout": [
+    4.0,
+    4.0
+  ],
+  "mimo_transmit_modes": "two orthogonal unit-gain spatial modes",
+  "mimo_model": "H[n,i] = exp(j*2*pi*r[n]*u[i]/lambda)",
+  "figure_text_checks": {
+    "channel_position": {
+      "all_text_dark": true,
+      "text_within_figure": true
+    },
+    "acquisition": {
+      "all_text_dark": true,
+      "text_within_figure": true
+    },
+    "sensing": {
+      "all_text_dark": true,
+      "text_within_figure": true
+    },
+    "tradeoff": {
+      "all_text_dark": true,
+      "text_within_figure": true
+    },
+    "mimo_modes": {
+      "all_text_dark": true,
+      "text_within_figure": true
+    }
+  }
+}
