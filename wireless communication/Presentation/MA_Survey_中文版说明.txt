@@ -1,37 +1,34 @@
-MA Survey 中文版（17 页）
+MA Survey 中文版（22 页）
 
-可移动天线：通信、信道获取与感知/通感一体化。
-当前中英文演示均为 15 页正文和 2 页参考文献，共 17 页。
-第 2 页为信道模型，第 3 页为研究概览；原第 15 页方法选择页已删除。
-参考文献以双栏排入两页，共 23 条，保留完整题名、编号与链接。
-CSI 获取、NMSE 比较、原型和移动反馈四页的源码、图表、措辞与备注保持原样。
+当前中英文演示均为 20 页正文和 2 页参考文献，共 22 页。
+Li 的通信部分按其原稿的全部 8 页内容更新，位于第 4 至 11 页。
+其他讲者内容保留；23 条参考文献集中在最后两页。
 
-文件
-----
-MA_Survey_Beamer_zh.pdf：17 页演示 PDF。
-MA_Survey_Notes_zh.pdf：含中文演讲者备注的 PDF，共 32 页。
-MA_Survey_Beamer_zh.tex：可编辑 LaTeX 源码。
-上一级目录保存演示 PDF 副本和完整中文源码 ZIP。
-当前交付为 PDF；此前的中文 PPTX 保留为历史文件。
+交付文件
+--------
+MA_Survey_Beamer_zh.pdf：中文版演示。
+MA_Survey_Beamer.pdf：英文版演示。
+latex_ma_survey_zh/MA_Survey_Notes_zh.pdf：中文备注版，共 42 页。
+latex_ma_survey/MA_Survey_Notes.pdf：英文备注版，共 42 页。
+MA_Survey_LaTeX_Source_zh.zip：完整中文源码包。
+MA_Survey_LaTeX_Source.zip：完整英文源码包。
+当前演示交付为 PDF；旧版 20 页中文 PPTX 为历史文件。
 
-编译
-----
-需要 XeLaTeX、常用 Beamer/TikZ 宏包和 Noto Sans CJK SC 字体。
-在本目录运行：
-
-  make slides
-  make notes
-
-也可两次运行：
-xelatex -interaction=nonstopmode -halt-on-error MA_Survey_Beamer_zh.tex
-图表中文标签已包含在 figures/ 内的 PDF 中。
-xeCJK/ctexhook 等支持文件按各文件内的 LPPL 许可分发。
+Li 原稿与来源
+-------------
+source/li_communication/Li_Communication_Audience_Friendly.pptx：收到的 Li 原稿。
+latex_ma_survey_zh/research_maps/li_section_sources.json：图表与数值来源记录。
+Li 的三张论文仿真图保留，参考文献并入演示末尾。
 
 页码
 ----
-1 封面；2 位置相关信道；3 研究概览；4–6 通信设计；
-7–10 信道获取与实现；11–14 感知与通感一体化；15 总结；16–17 参考文献。
-讲者分工和 10 分钟时间安排保存在 talk_plan.json 与演讲者备注中。
+1 封面；2 位置相关信道；3 研究概览；4 至 11 为 Li 的通信部分；
+12 至 15 信道获取与实现；16 至 19 感知与通感一体化；20 总结；
+21 至 22 参考文献。
 
-文字修订采用 Humanizer 写作 skill：
-https://github.com/blader/humanizer/blob/main/SKILL.md
+编辑与编译
+----------
+中文源码位于 latex_ma_survey_zh/MA_Survey_Beamer_zh.tex。
+需要 XeLaTeX、常用 Beamer/TikZ 宏包和 Noto Sans CJK SC 字体。
+在 latex_ma_survey_zh/ 中运行 make slides 或 make notes。
+详细方法见该目录的 README_zh.txt。

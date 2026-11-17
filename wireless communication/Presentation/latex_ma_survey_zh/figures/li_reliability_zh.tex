@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{geometry}
+\geometry{paperwidth=1845bp,paperheight=1335bp,margin=0bp}
+\usepackage{fontspec,xeCJK,graphicx,tikz}
+\setmainfont{Latin Modern Sans}
+\setCJKmainfont{Noto Sans CJK SC}
+\pagestyle{empty}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=\paperwidth,height=\paperheight]{li_reliability.png}};
+\fill[white] (60,560) rectangle (145,750);
+\node[anchor=center,inner sep=0pt,rotate=90,font=\fontsize{38bp}{43.699999999999996bp}\selectfont] at (102.5,655.0) {累积分布};
+\fill[white] (1187,1003) rectangle (1590,1055);
+\node[anchor=west,inner sep=0pt,rotate=0,font=\fontsize{38bp}{43.699999999999996bp}\selectfont] at (1189,1029.0) {解析上界};
+\end{scope}
+\end{tikzpicture}
+\end{document}

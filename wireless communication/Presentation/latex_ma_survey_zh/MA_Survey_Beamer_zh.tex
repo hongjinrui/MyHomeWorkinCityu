@@ -215,107 +215,230 @@ $\alpha_i$：参考位置 $\mathbf r_0$ 处的复路径增益；$\mathbf u_i$：
 \note{\textbf{讲者：Jinrui Hong}\par \textbf{时间预算：25 秒}\par \textbf{要点：}串联三个研究方向。\par\medskip 可移动天线让信道相位和阵列几何成为可控变量。通信利用这些变量改善可靠性、复用和干扰管理；信道获取提供选择位置所需的空间信息；感知利用几何区分目标方向，通感一体化则联合设计通信与感知功能。}
 \end{frame}
 
-\begin{frame}[t]{通信：链路与网络设计}
-\framesubtitle{可靠性、MIMO 容量、多用户功率控制与 OFDM 速率}
-\dense
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{55mm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{研究问题} & \textbf{目标与联合变量} & \textbf{代表性方法类别}\\
-\midrule
-\textbf{链路可靠性}\par 如何避免深衰落？ & 最大化 SNR 或分析中断概率；在有限区域内选择位置。 & 基于网格/模型的空间搜索；直接优化实测功率 [S3, C12]。\\
-\textbf{MIMO 传输}\par 如何支持并行数据流？ & 联合设计发射/接收位置与发射协方差，以最大化容量。 & 交替优化（AO），并以凸替代模型更新位置 [S4]。\\
-\textbf{多用户 QoS}\par 如何满足所有用户的速率目标？ & 最小化上行总功率；联合选择位置、功率与基站合并器。 & 考虑接收器的 ZF/MMSE 处理，结合多方向下降（MDD）[S5]。\\
-\textbf{宽带链路}\par 如何服务整个频带？ & 用共享位置和逐子载波功率最大化 OFDM 总速率。 & 功率分配结合并行贪婪上升，或计算成本更低的替代方法 [S11]。\\
-\bottomrule
-\end{tabularx}
-\sources{\refid{S3}{2210.05325v2} Zhu 等\quad \refid{S4}{2210.05396v1} Ma 等\quad \refid{S5}{2302.06978v2} Zhu 等\quad \refid{S11}{2401.08974v1} Zhu 等\quad \refid{C12}{2408.04951v2} Zeng 等}
-\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：50 秒}\par \textbf{要点：}说明通信目标与联合设计变量。\par\medskip 单链路寻找接收功率较强的位置。MIMO 需要支持并行数据流的空间模式，因此联合设计收发阵列与发射协方差。多用户系统联合选择位置、功率和接收合并器，以满足各用户速率。OFDM 的所有子载波共用同一物理布局，使位置选择与逐子载波功率分配相互耦合。}
+\begin{frame}[t]{为什么移动天线能改善通信}
+\framesubtitle{小幅移动也能显著改变信号强度。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\lead{信号沿多条路径传播}\par
+墙壁和物体使同一无线信号沿多条路径到达。\par
+\par\vspace{3mm}
+\lead{多条路径的信号会相互增强或抵消}\par
+某个位置的波相互叠加；相隔几厘米，它们就可能相互削弱。\par
+\par\vspace{3mm}
+\keyline{通过寻找更好的位置改善信号，无需增加天线。}
+\column{.51\textwidth}
+\lead{三条路径，一个接收端}\par
+\begin{tikzpicture}[x=.9cm,y=.9cm]
+\useasboundingbox (-.2,-.4) rectangle (8.1,4.3);
+\fill[Pale!60] (5.3,.9) rectangle (7.5,3.25);
+\draw[Ink,dashed] (5.3,.9) rectangle (7.5,3.25);
+\coordinate (tx) at (.6,2.1);\coordinate (p1) at (3.5,3.6);
+\coordinate (p2) at (3.5,2.1);\coordinate (p3) at (3.5,.6);
+\coordinate (before) at (5.7,1.7);\coordinate (after) at (6.8,2.5);
+\foreach \p in {p1,p2,p3}{\draw[Teal,line width=.9pt] (tx)--(\p);\draw[arr,Teal] (\p)--(before);\node[circle,fill=Ink,inner sep=1.3pt] at (\p) {};}
+\node[circle,fill=Ink,inner sep=2.7pt] at (tx) {};
+\node[circle,fill=Wine,inner sep=2.2pt] at (before) {};
+\node[circle,fill=Teal,inner sep=2.2pt] at (after) {};
+\draw[arr,Wine] (6.0,1.9)--(6.6,2.35);
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (.6,1.65) {固定发射端};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=center] at (3.5,3.95) {路径 1};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=center] at (3.5,2.45) {路径 2};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=center] at (3.5,.25) {路径 3};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (5.7,1.35) {移动前};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=south] at (6.8,2.85) {移动后};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (6.4,.5) {可移动接收端};
+\end{tikzpicture}\par
+\end{columns}
+\sources{\refid{S3}{2210.05325v2} Zhu、Ma 与 Zhang（2024），空间信号变化。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：20 秒}\par \textbf{要点：}解释多径带来的位置增益。\par\medskip 墙壁和物体使无线信号沿多条路径到达。各路径的相位不同，因此可能相互增强，也可能相互削弱。移动接收天线会改变这些信号的叠加关系，从而用同一天线找到信号更强的位置。}
 \end{frame}
 
-\begin{frame}[t]{通信设计如何求解}
-\framesubtitle{位置、协方差与功率的联合优化}
-\dense
-\lead{代表性的 MIMO 目标}
-\[
- \max_{\mathbf t,\mathbf r,\mathbf Q\succeq0}\;
- \log_2\det\!\left(\mathbf I+\sigma_z^{-2}\mathbf H(\mathbf t,\mathbf r)
- \mathbf Q\mathbf H^{\mathrm H}(\mathbf t,\mathbf r)\right),
- \qquad \mathrm{tr}(\mathbf Q)\leq P.
-\]
-\minor{位置重塑信道矩阵；协方差 $\mathbf Q$ 控制信号设计。有限移动区域和最小阵元间距约束几何布局。}
-\par\vspace{1mm}
+\begin{frame}[t]{更好的位置使链路更可靠}
+\framesubtitle{选择信号更强的位置，可以降低连接变弱的概率。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\centering\includegraphics[width=\linewidth,height=55mm,keepaspectratio]{figures/li_reliability_zh.pdf}\par\raggedright
+\minor{横轴为 SNR 门限（线性值）；CDF 为低于该门限的概率。}
+\minor{同一门限下，曲线越低，连接失败概率越小}
+\column{.42\textwidth}
+\lead{1. 考察附近的位置}\par
+一个小范围内，信号较强和较弱的位置可能同时存在。\par
+\par\vspace{3mm}
+\lead{2. 选择信号更强的位置}\par
+更好的信号有助于链路达到目标数据速率。\par
+\par\vspace{3mm}
+\keyline{在该仿真设置下，可移动天线的链路可靠性优于固定位置天线。}
+\end{columns}
+\sources{\refid{S3}{2210.05325v2} Zhu 等（2024），图 8，论文原始仿真。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：20 秒}\par \textbf{要点：}解读可靠性的累积分布。\par\medskip 小范围内也存在信号较强和较弱的位置。选择更强的位置，有助于链路达到速率目标。原论文仿真中，在同一 SNR 门限下，累积分布越低，中断概率就越小。可移动天线设计改善了相对于固定位置天线基线的链路可靠性。}
+\end{frame}
+
+\begin{frame}[t]{多天线：位置影响数据流传输}
+\framesubtitle{除信号强度外，还需要让不同数据流易于分离。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
-\lead{结构化联合优化 [S4]}
-\par\vspace{1mm}
-\begin{tikzpicture}[x=1cm,y=1cm]
- \node[draw=Ink,minimum width=29mm,minimum height=12mm,align=center,font=\fontsize{10}{12}\selectfont,text=Ink] (a) at (1.5,0) {几何更新\\位置};
- \node[draw=Ink,minimum width=31mm,minimum height=12mm,align=center,font=\fontsize{10}{12}\selectfont,text=Ink] (b) at (6.1,0) {信号更新\\协方差/功率};
- \draw[arr] ([yshift=2mm]a.east)--([yshift=2mm]b.west);
- \draw[arr] ([yshift=-2mm]b.west)--([yshift=-2mm]a.east);
-\end{tikzpicture}\par
-AO 交替更新信号与位置；梯度法或逐次凸近似（SCA）求解位置子问题。
+\lead{布局 A}\par
+\lead{信号相互重叠}\par
+两个数据流难以区分。\par
+\par\vspace{2mm}\begin{tikzpicture}[x=.85cm,y=.8cm]
+\useasboundingbox (0,-.1) rectangle (8,3.2);
+\node[circle,fill=Teal,inner sep=2.8pt] at (.7,2.4) {};
+\node[circle,fill=Wine,inner sep=2.8pt] at (.7,.6) {};
+\draw[arr,Teal,line width=1pt] (1,2.4)--(4.25,1.5);
+\draw[arr,Wine,line width=1pt] (1,.6)--(4.25,1.5);
+\node[circle,fill=Ink,inner sep=2.8pt] at (4.5,1.5) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,align=left,text width=26mm,anchor=west] at (4.85,1.5) {一个有效数据流};\end{tikzpicture}\par
 \column{.48\textwidth}
-\lead{考虑接收器的下降方法 [S5]}\par
-ZF/MMSE 将依赖接收器的功率成本表示为位置的函数。MDD 在用户速率要求下测试多个下降方向。
+\lead{布局 B}\par
+\lead{信号更易分离}\par
+两个数据流都能有效传输数据。\par
+\par\vspace{2mm}\begin{tikzpicture}[x=.85cm,y=.8cm]
+\useasboundingbox (0,-.1) rectangle (8,3.2);
+\node[circle,fill=Teal,inner sep=2.8pt] at (.7,2.4) {};
+\node[circle,fill=Wine,inner sep=2.8pt] at (.7,.6) {};
+\draw[arr,Teal,line width=1pt] (1,2.4)--(4.25,2.4);
+\draw[arr,Wine,line width=1pt] (1,.6)--(4.25,.6);
+\node[circle,fill=Teal,inner sep=2.8pt] at (4.5,2.4) {};
+\node[circle,fill=Wine,inner sep=2.8pt] at (4.5,.6) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,align=left,text width=26mm,anchor=west] at (4.85,1.5) {两个有效数据流};\end{tikzpicture}\par
+\end{columns}
 \par\vspace{2mm}
-\lead{测量驱动的搜索 [C12]}\par
-零阶（ZO）搜索利用实测功率差直接更新位置。
-\end{columns}
-\par\vspace{0mm}
-\textbf{宽带耦合 [S11]：}所有子载波共享同一布局。联合更新位置与逐子载波功率，以最大化 OFDM 总速率。
-\sources{\refid{S4}{2210.05396v1} Ma 等, 第 III 节。\quad \refid{S5}{2302.06978v2} Zhu 等, 第 III 节。\quad \refid{S11}{2401.08974v1} Zhu 等, 第 IV 节。\quad \refid{C12}{2408.04951v2} Zeng 等, 第 IV 节。}
-\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：65 秒}\par \textbf{要点：}解释通信设计的主要求解方法。\par\medskip 位置更新改变信道矩阵，协方差更新则使发射信号适配新信道，交替优化不断重复这两个步骤。SCA 用凸近似处理位置子问题。多用户上行设计中，ZF 或 MMSE 接收处理使所需功率依赖于天线位置，MDD 沿多个方向搜索下降步骤。零阶方法直接利用实测功率差更新位置。宽带设计优化共享同一布局的各子载波总速率。}
+\begin{beamercolorbox}[sep=2mm,wd=\textwidth]{block body}
+\small 示例 · 相同的总信号功率\hfill {\color{Wine}\bfseries\Large 4.39}\quad 对比\quad {\color{Teal}\bfseries\Large 6.92}\quad 10 dB 时，单位为 bit/s/Hz
+\end{beamercolorbox}
+\sources{\refid{S4}{2210.05396v1} Ma、Zhu 与 Zhang（2024）。2×2 等功率示意。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：25 秒}\par \textbf{要点：}解释 MIMO 数据流分离。\par\medskip 多天线系统还需要分离不同数据流。布局 A 主要支持一个有效数据流；布局 B 更容易将两路信号分开。在相同信道能量和等发射功率分配下，这个 2×2 示意在 10 dB 时分别得到 4.39 和 6.92 bit/s/Hz。}
 \end{frame}
 
-\begin{frame}[t]{通信方法：改进局部下界}
-\framesubtitle{交替优化中的逐次凸近似（SCA）[S4]}
-\dense
-SCA 在当前位置构造凹下界，最大化该下界，并在每次更新后重新构造。
-\par\vspace{1mm}
+\begin{frame}[t]{研究者如何选择合适的天线位置}
+\framesubtitle{通过交替更新，联合优化天线位置与信号设置。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\lead{三个变量共同设计}\par
+\par\vspace{3mm}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=34mm,inner sep=2mm,align=left] (c0) at (26,0) {\textcolor{Teal}{\bfseries 01}\par\medskip\textbf{移动发射天线}\par\smallskip 改变信号的发射位置。};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=34mm,inner sep=2mm,align=left] (c1) at (88,0) {\textcolor{Teal}{\bfseries 02}\par\medskip\textbf{移动接收天线}\par\smallskip 寻找更利于分离信号的位置。};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=34mm,inner sep=2mm,align=left] (c2) at (150,0) {\textcolor{Teal}{\bfseries 03}\par\medskip\textbf{调整信号与功率分配}\par\smallskip 在有效空间模式间分配发射功率。};
+\draw[arr,Teal] (c0.east)--(c1.west);\draw[arr,Teal] (c1.east)--(c2.west);\end{tikzpicture}\par
+\par\vspace{3mm}
+\lead{反复更新，逐步改进}\par
+更新位置，再调整信号设置，反复迭代直至改进幅度变小。\par
+\minor{每个天线的移动都限制在给定的小区域内。}
+\sources{\refid{S4}{2210.05396v1} Ma 等（2024），第 III 节，交替优化。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：25 秒}\par \textbf{要点：}解释收发位置与信号的联合更新。\par\medskip MIMO 设计联合选择发射位置、接收位置和信号设置。算法固定其他变量，更新其中一组，再反复交替。位置更新改变信道，信号更新则在有效空间模式间分配功率。各天线始终位于允许的移动区域内。}
+\end{frame}
+
+\begin{frame}[t]{结果：更好的位置能传输更多数据}
+\framesubtitle{原 MIMO 研究比较了可移动天线与固定位置天线设计。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
 \begin{columns}[T,onlytextwidth]
-\column{.49\textwidth}
-\begin{tikzpicture}[x=1.57cm,y=.89cm]
- \useasboundingbox (0,-.85) rectangle (4.95,3.65);
- \draw[arr] (.35,.1)--(4.65,.1);
- \draw[arr] (.35,.1)--(.35,3.45);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=south west] at (.42,3.35) {固定信号设计时的目标};
- \draw[Ink,line width=1pt,domain=.6:4.2,samples=130,smooth]
-  plot (\x,{2+1.25*(\x-1.5)-.65*(\x-1.5)^2+.13*(\x-1.5)^2*(1+sin(deg(3*\x)))});
- \draw[Teal,line width=1pt,dashed,domain=.6:4.2,samples=100,smooth]
-  plot (\x,{2+1.25*(\x-1.5)-.65*(\x-1.5)^2});
- \draw[Ink,dotted] (1.5,.1)--(1.5,2);
- \draw[Ink,dotted] (2.462,.1)--(2.462,2.601);
- \node[circle,fill=Ink,inner sep=1.7pt] at (1.5,2) {};
- \node[circle,fill=Teal,inner sep=1.7pt] at (2.462,2.601) {};
- \draw[arr,Teal] (1.58,1.85) to[bend right=12] (2.4,2.43);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (1.5,-.03) {当前 $p^k$};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (2.78,-.03) {下一步 $p^{k+1}$};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north east] at (4.62,-.03) {位置};
- \draw[Ink,line width=1pt] (.55,-.65)--(.98,-.65);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=west] at (1.05,-.65) {真实目标 $f$};
- \draw[Teal,line width=1pt,dashed] (2.68,-.65)--(3.11,-.65);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=west] at (3.18,-.65) {局部下界 $q$};
-\end{tikzpicture}\par
-\minor{一维容量截面与局部下界示意。}
-\column{.47\textwidth}
-\lead{1. 固定其他变量}\par
-固定协方差 $\mathbf Q$ 和其他天线，优化一个位置。
-\par\vspace{1mm}
-\lead{2. 求解更简单的几何更新}\par
-在间距约束的凸内近似区域中，最大化凹下界。
-\par\vspace{1mm}
-\lead{3. 使信号重新适配新信道}\par
-位置更新后，用注水法优化协方差；重复几何/信号更新循环。
+\column{.55\textwidth}
+\centering\includegraphics[width=\linewidth,height=59mm,keepaspectratio]{figures/li_mimo_capacity_zh.pdf}\par\raggedright
+\minor{$4\times4$ MIMO；收发路径数 $L_t=L_r=15$；移动边长 $A=3\lambda$。}
+\column{.42\textwidth}
+\lead{比较了什么？}\par
+比较 4 $\times$ 4 天线系统中的可移动与固定位置设计。\par
+\par\vspace{2mm}
+{\fontsize{27}{30}\selectfont\bfseries\color{Teal}42.1\%}\par
+该仿真中，15 dB 时相对固定位置设计的容量提升。\par
+\par\vspace{2mm}
+\lead{增益来自哪里？}\par
+移动同时改善了总信号强度与数据流分离能力。\par
 \end{columns}
-\par\vspace{1mm}
-\[
- f(p^{k+1})\;\geq\;q(p^{k+1}\mid p^k)\;\geq\;q(p^k\mid p^k)=f(p^k).
-\]
-\minor{紧下界与可行的改进步骤保证目标不下降；初始化影响最终布局。}
-\sources{\refid{S4}{2210.05396v1} Ma 等，第 III 节：协方差/位置 AO 与 SCA。}
-\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：65 秒}\par \textbf{要点：}解释 SCA 的位置更新。\par\medskip 实线表示其他变量固定时的容量。SCA 构造一个与当前位置相切的凹下界。最大化该下界，可以得到可行的位置更新，并提高原目标，公式中的不等式说明了这一关系。间距约束通过凸内近似处理。随后用注水法更新发射协方差，再重复迭代。这些更新是局部的，因此初始化会影响最终布局。}
+\sources{\refid{S4}{2210.05396v1} Ma 等（2024），图 7(b) 与图 6，论文原始仿真。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：25 秒}\par \textbf{要点：}介绍原论文的 4×4 容量结果。\par\medskip 原研究比较了 4×4 MIMO 系统中的可移动与固定位置设计。在收发路径数均为 15 的仿真中，15 dB 时可移动设计的容量提高了 42.1\%。增益同时来自更强的总体信道，以及更容易分离的空间数据流。}
+\end{frame}
+
+\begin{frame}[t]{多个用户同时传输时会怎样？}
+\framesubtitle{移动一个用户的天线，也会影响其他用户的连接。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.52\textwidth}
+\lead{多个用户 $\to$ 一个基站}\par
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+\useasboundingbox (-.2,-.8) rectangle (8,4.8);
+\node[circle,fill=Wine,inner sep=2.4pt] (u0) at (.8,4) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (.8,3.7) {用户 A};
+\draw[arr,draw=Wine,line width=.9pt] (1.1,4)--(6.4,4);
+\fill[Ink] (6.5,3.75) rectangle (6.8,4.25);
+\node[circle,fill=Teal,inner sep=2.4pt] (u1) at (.8,2.5) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (.8,2.2) {用户 B};
+\draw[arr,draw=Teal,line width=.9pt] (1.1,2.5)--(6.4,2.5);
+\fill[Ink] (6.5,2.25) rectangle (6.8,2.75);
+\node[circle,fill=Ink,inner sep=2.4pt] (u2) at (.8,1) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (.8,0.7) {用户 C};
+\draw[arr,draw=Ink,line width=.9pt] (1.1,1)--(6.4,1);
+\fill[Ink] (6.5,0.75) rectangle (6.8,1.25);
+\draw[draw=Wine,dashed,line width=.55pt] (1.1,4)--(6.4,2.5);
+\draw[draw=Wine,dashed,line width=.55pt] (1.1,4)--(6.4,1);
+\draw[draw=Teal,dashed,line width=.55pt] (1.1,2.5)--(6.4,4);
+\draw[draw=Teal,dashed,line width=.55pt] (1.1,2.5)--(6.4,1);
+\draw[draw=Ink,dashed,line width=.55pt] (1.1,1)--(6.4,4);
+\draw[draw=Ink,dashed,line width=.55pt] (1.1,1)--(6.4,2.5);
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (6.65,.55) {基站};\end{tikzpicture}\par
+\minor{实线：期望信号}
+\minor{虚线：同时造成干扰的信号}
+\column{.45\textwidth}
+\lead{有用信号}\par
+基站需要清晰接收目标用户的信号。\par
+\par\vspace{3mm}
+\lead{干扰 + 噪声}\par
+其他用户同时传输，它们的信号可能形成干扰。\par
+\par\vspace{3mm}
+\keyline{对某个用户最好的位置，未必使所有用户都受益。}
+\end{columns}
+\sources{\refid{S5}{2302.06978v2} Zhu 等（2024），第 II 节，上行系统。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：20 秒}\par \textbf{要点：}解释多用户干扰。\par\medskip 多个用户向同一基站传输时，信号会同时到达。移动一个用户的天线，既改变其有用信道，也改变它与其他用户之间的干扰关系。因此，位置选择需要考虑整个多用户系统。}
+\end{frame}
+
+\begin{frame}[t]{多用户的联合设计}
+\framesubtitle{以更低的总发射功率满足可靠传输的速率要求。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{beamercolorbox}[sep=2mm,wd=\textwidth]{block body}\bfseries 满足每位用户的最低数据速率要求，同时降低总发射功率。\end{beamercolorbox}
+\par\vspace{3mm}
+\lead{联合调整三个变量}\par
+\par\vspace{2mm}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=29mm,inner sep=2mm,align=left] at (26,0) {\textbf{用户天线位置}\par\medskip 每个小型天线应移动到哪里？};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=29mm,inner sep=2mm,align=left] at (88,0) {\textbf{发射功率}\par\medskip 每个用户应使用多大发射功率？};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=29mm,inner sep=2mm,align=left] at (150,0) {\textbf{基站接收处理}\par\medskip 接收端应如何分离不同信号？};
+\end{tikzpicture}\par
+\par\vspace{3mm}
+\lead{为什么联合设计？}\par
+位置变化会增强用户信号，也会改变该用户造成的干扰。\par
+\sources{\refid{S5}{2302.06978v2} Zhu 等（2024），第 III 节，位置、功率与接收合并。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：25 秒}\par \textbf{要点：}解释位置、功率和接收处理的联合设计。\par\medskip 多用户设计的目标，是以更低的总发射功率满足每位用户的最低速率。研究联合调整用户天线位置、发射功率和基站接收处理，因为位置变化会同时影响有用信号与干扰。}
+\end{frame}
+
+\begin{frame}[t]{结果：联合设计降低所需功率}
+\framesubtitle{多用户研究考察如何更高效地满足相同的速率目标。}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\centering\includegraphics[width=\linewidth,height=59mm,keepaspectratio]{figures/li_multiuser_power_zh.pdf}\par\raggedright
+\minor{在相同的逐用户速率要求下比较总发射功率。}
+\column{.42\textwidth}
+\lead{测试了什么？}\par
+12 个用户与一个固定基站通信。\par
+\par\vspace{3mm}
+\lead{得到了什么结果？}\par
+联合 MA 设计比天线选择和逐用户独立增益最大化需要更低的总功率。\par
+\par\vspace{3mm}
+\keyline{如何预测信道较好的位置，避免逐点测量？}
+\end{columns}
+\sources{\refid{S5}{2302.06978v2} Zhu 等（2024），图 7 与第 IV 节，论文原始仿真。}
+\note{\textbf{讲者：Peide Li}\par \textbf{时间预算：20 秒}\par \textbf{要点：}介绍 12 用户结果并过渡到信道获取。\par\medskip 这项仿真考虑 12 个用户与一个固定基站通信。与天线选择和逐用户独立增益最大化相比，联合设计的可移动天线以更低总功率满足相同速率目标。接下来的问题是：如何识别有利位置，而不必测量每一个候选点？}
 \end{frame}
 
 \begin{frame}[t]{如何知道该移到哪里？}
@@ -624,10 +747,10 @@ SCA 在当前位置构造凹下界，最大化该下界，并在每次更新后�
 \bibblock{S1}{L. Zhu 等。\textit{无线网络可移动天线教程}。2025。\href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}。}
 \bibblock{S2}{W. Ma 等。\textit{面向无线通信与感知的可重构及可移动天线综述}。2026。\href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}。}
 \bibblock{S10}{X. Shao 等。\textit{面向 6G 网络的六维可移动天线教程：可定位与可旋转天线的协同}。2025。\href{https://arxiv.org/abs/2503.18240v3}{arXiv:2503.18240v3}。}
-\bibblock{S3}{L. Zhu, W. Ma, R. Zhang。\textit{可移动天线赋能无线通信的建模与性能分析}。2024。\href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}。}
-\bibblock{S4}{W. Ma, L. Zhu, R. Zhang。\textit{可移动天线系统的 MIMO 容量表征}。2022。\href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}。}
+\bibblock{S3}{L. Zhu, W. Ma, R. Zhang。\textit{可移动天线赋能无线通信的建模与性能分析}。《IEEE 无线通信汇刊》23(6)，6234--6250，2024。\href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}。}
+\bibblock{S4}{W. Ma, L. Zhu, R. Zhang。\textit{可移动天线系统的 MIMO 容量表征}。《IEEE 无线通信汇刊》23(4)，3392--3407，2024。\href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}。}
 \column{.485\textwidth}
-\bibblock{S5}{L. Zhu 等。\textit{通过天线位置优化增强多用户通信的可移动天线技术}。2024。\href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}。}
+\bibblock{S5}{L. Zhu 等。\textit{通过天线位置优化增强多用户通信的可移动天线技术}。《IEEE 无线通信汇刊》23(7)，7214--7229，2024。\href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}。}
 \bibblock{S11}{L. Zhu 等。\textit{可移动天线辅助宽带通信的性能分析与优化}。2024。\href{https://arxiv.org/abs/2401.08974v1}{arXiv:2401.08974v1}。}
 \bibblock{C12}{X. Zeng 等。\textit{可移动天线通信系统的无 CSI 位置优化：一种黑盒优化方法}。2024。\href{https://arxiv.org/abs/2408.04951v2}{arXiv:2408.04951v2}。}
 \bibblock{S6}{Z. Xiao 等。\textit{可移动天线通信系统的信道估计：基于压缩感知的框架}。2023。\href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}。}

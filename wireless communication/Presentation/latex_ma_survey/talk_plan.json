@@ -1,10 +1,10 @@
 {
   "target_seconds": 600,
-  "main_slides": 15,
+  "main_slides": 20,
   "reference_slides": 2,
   "method_intuition_slides": [
-    6,
-    14
+    7,
+    19
   ],
   "opening_presenter": "Jinrui Hong",
   "presenter_visual_policy": "All names share one font, size, color, and weight. Research directions use the same category color; no domain-to-presenter color mapping.",
@@ -49,35 +49,93 @@
     {
       "slide": 4,
       "presenter": "Peide Li",
-      "seconds": 50,
+      "seconds": 20,
+      "main_point": "Explain multipath position gains.",
+      "speaker_note_words": 42,
+      "slide_type": "contributor_section",
+      "li_source_slide": 1,
       "start_seconds": 60,
-      "end_seconds": 110,
-      "main_point": "Identify the communication objectives and joint variables.",
-      "speaker_note_words": 55,
-      "slide_type": "survey"
+      "end_seconds": 80
     },
     {
       "slide": 5,
       "presenter": "Peide Li",
-      "seconds": 65,
-      "start_seconds": 110,
-      "end_seconds": 175,
-      "main_point": "Explain the main communication solution methods.",
-      "speaker_note_words": 70,
-      "slide_type": "survey"
+      "seconds": 20,
+      "main_point": "Interpret the reliability CDF.",
+      "speaker_note_words": 47,
+      "slide_type": "contributor_section",
+      "li_source_slide": 2,
+      "start_seconds": 80,
+      "end_seconds": 100
     },
     {
       "slide": 6,
       "presenter": "Peide Li",
-      "seconds": 65,
-      "start_seconds": 175,
-      "end_seconds": 240,
-      "main_point": "Explain the SCA position update.",
-      "speaker_note_words": 71,
-      "slide_type": "method_intuition"
+      "seconds": 25,
+      "main_point": "Explain MIMO stream separation.",
+      "speaker_note_words": 45,
+      "slide_type": "contributor_section",
+      "li_source_slide": 3,
+      "start_seconds": 100,
+      "end_seconds": 125
     },
     {
       "slide": 7,
+      "presenter": "Peide Li",
+      "seconds": 25,
+      "main_point": "Explain joint Tx/Rx and signal updates.",
+      "speaker_note_words": 45,
+      "slide_type": "contributor_section",
+      "li_source_slide": 4,
+      "start_seconds": 125,
+      "end_seconds": 150
+    },
+    {
+      "slide": 8,
+      "presenter": "Peide Li",
+      "seconds": 25,
+      "main_point": "Present the original 4-by-4 capacity result.",
+      "speaker_note_words": 44,
+      "slide_type": "contributor_section",
+      "li_source_slide": 5,
+      "start_seconds": 150,
+      "end_seconds": 175
+    },
+    {
+      "slide": 9,
+      "presenter": "Peide Li",
+      "seconds": 20,
+      "main_point": "Explain multiuser interference.",
+      "speaker_note_words": 35,
+      "slide_type": "contributor_section",
+      "li_source_slide": 6,
+      "start_seconds": 175,
+      "end_seconds": 195
+    },
+    {
+      "slide": 10,
+      "presenter": "Peide Li",
+      "seconds": 25,
+      "main_point": "Explain joint positions, powers, and reception.",
+      "speaker_note_words": 42,
+      "slide_type": "contributor_section",
+      "li_source_slide": 7,
+      "start_seconds": 195,
+      "end_seconds": 220
+    },
+    {
+      "slide": 11,
+      "presenter": "Peide Li",
+      "seconds": 20,
+      "main_point": "Present the 12-user result and hand off to CSI.",
+      "speaker_note_words": 45,
+      "slide_type": "contributor_section",
+      "li_source_slide": 8,
+      "start_seconds": 220,
+      "end_seconds": 240
+    },
+    {
+      "slide": 12,
       "presenter": "Zhanwen Zhang",
       "seconds": 45,
       "start_seconds": 240,
@@ -87,7 +145,7 @@
       "slide_type": "contributor_section"
     },
     {
-      "slide": 8,
+      "slide": 13,
       "presenter": "Zhanwen Zhang",
       "seconds": 45,
       "start_seconds": 285,
@@ -97,7 +155,7 @@
       "slide_type": "contributor_section"
     },
     {
-      "slide": 9,
+      "slide": 14,
       "presenter": "Zhanwen Zhang",
       "seconds": 25,
       "start_seconds": 330,
@@ -107,7 +165,7 @@
       "slide_type": "contributor_section"
     },
     {
-      "slide": 10,
+      "slide": 15,
       "presenter": "Zhanwen Zhang",
       "seconds": 35,
       "start_seconds": 355,
@@ -117,7 +175,7 @@
       "slide_type": "contributor_section"
     },
     {
-      "slide": 11,
+      "slide": 16,
       "presenter": "Jinrui Hong",
       "seconds": 50,
       "start_seconds": 390,
@@ -127,7 +185,7 @@
       "slide_type": "survey"
     },
     {
-      "slide": 12,
+      "slide": 17,
       "presenter": "Jinrui Hong",
       "seconds": 45,
       "start_seconds": 440,
@@ -137,7 +195,7 @@
       "slide_type": "survey"
     },
     {
-      "slide": 13,
+      "slide": 18,
       "presenter": "Jinrui Hong",
       "seconds": 35,
       "start_seconds": 485,
@@ -147,7 +205,7 @@
       "slide_type": "survey"
     },
     {
-      "slide": 14,
+      "slide": 19,
       "presenter": "Jinrui Hong",
       "seconds": 50,
       "start_seconds": 520,
@@ -157,7 +215,7 @@
       "slide_type": "method_intuition"
     },
     {
-      "slide": 15,
+      "slide": 20,
       "presenter": "Zhanwen Zhang",
       "seconds": 30,
       "start_seconds": 570,
@@ -170,10 +228,10 @@
   "contributor_replacement": {
     "presenter": "Zhanwen Zhang",
     "slides": [
-      7,
-      8,
-      9,
-      10
+      12,
+      13,
+      14,
+      15
     ],
     "source_file": "wirless(1).pptx",
     "source_content_slides": [
@@ -184,5 +242,31 @@
     "source_script_slide": 4,
     "section_seconds": 150,
     "organization": "Split the first source slide into method explanation and NMSE comparison; retain prototype and control/movement topics."
+  },
+  "li_contributor_replacement": {
+    "presenter": "Peide Li",
+    "slides": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "source_file": "Li_Communication_Audience_Friendly.pptx",
+    "source_content_slides": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "reference_slide_merged": 9,
+    "section_seconds": 180
   }
 }

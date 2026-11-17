@@ -211,107 +211,230 @@ MA design combines antenna positioning with channel acquisition and signal proce
 \note{\textbf{Presenter: Jinrui Hong}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Connect the three research areas.\par\medskip Movable antennas give us control over channel phases and array geometry. Communication designs use that control for reliability, multiplexing, and interference management. Channel acquisition supplies the spatial information needed to select positions. Sensing designs use geometry to resolve target directions, while ISAC combines sensing with communication.}
 \end{frame}
 
-\begin{frame}[t]{Communication: link and network design}
-\framesubtitle{Reliability, MIMO capacity, multiuser power control, and OFDM rate}
-\dense
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{55mm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Research question} & \textbf{Objective and joint variables} & \textbf{Representative method classes}\\
-\midrule
-\textbf{Link reliability}\par Avoid deep fading? & Maximize SNR or analyze outage; choose a position within a finite region. & Grid/model-based spatial search; direct measured-power optimization [S3, C12].\\
-\textbf{MIMO transmission}\par Support parallel streams? & Maximize capacity by co-designing Tx/Rx positions and transmit covariance. & Alternating optimization (AO), with convex surrogates for position updates [S4].\\
-\textbf{Multiuser QoS}\par Meet all user-rate targets? & Minimize total uplink power; jointly choose positions, powers, and BS combiners. & Receiver-aware ZF/MMSE processing with multi-directional descent (MDD) [S5].\\
-\textbf{Wideband links}\par Serve the whole band? & Maximize aggregate OFDM rate using shared positions and per-tone powers. & Power allocation combined with parallel greedy ascent or a cheaper surrogate [S11].\\
-\bottomrule
-\end{tabularx}
-\sources{\refid{S3}{2210.05325v2} Zhu et al.\quad \refid{S4}{2210.05396v1} Ma et al.\quad \refid{S5}{2302.06978v2} Zhu et al.\quad \refid{S11}{2401.08974v1} Zhu et al.\quad \refid{C12}{2408.04951v2} Zeng et al.}
-\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 50 seconds}\par \textbf{Main point:} Identify the communication objectives and joint variables.\par\medskip A single link searches for positions with strong received power. MIMO needs spatial modes that support parallel streams, so it jointly designs both arrays and transmit covariance. Multiuser designs choose positions, powers, and receiver combiners to satisfy each user rate. In OFDM, one physical layout serves every subcarrier, coupling position selection with per-tone power allocation.}
+\begin{frame}[t]{Why moving an antenna can help}
+\framesubtitle{Small movements can create a surprisingly large change in signal strength.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\lead{The signal takes more than one path}\par
+Walls and objects create several copies of the same wireless signal.\par
+\par\vspace{3mm}
+\lead{These copies can reinforce or cancel}\par
+At one spot the waves add up. A few centimeters away, they may weaken each other.\par
+\par\vspace{3mm}
+\keyline{Find a better spot without adding another antenna.}
+\column{.51\textwidth}
+\lead{THREE PATHS, ONE RECEIVER}\par
+\begin{tikzpicture}[x=.9cm,y=.9cm]
+\useasboundingbox (-.2,-.4) rectangle (8.1,4.3);
+\fill[Pale!60] (5.3,.9) rectangle (7.5,3.25);
+\draw[Ink,dashed] (5.3,.9) rectangle (7.5,3.25);
+\coordinate (tx) at (.6,2.1);\coordinate (p1) at (3.5,3.6);
+\coordinate (p2) at (3.5,2.1);\coordinate (p3) at (3.5,.6);
+\coordinate (before) at (5.7,1.7);\coordinate (after) at (6.8,2.5);
+\foreach \p in {p1,p2,p3}{\draw[Teal,line width=.9pt] (tx)--(\p);\draw[arr,Teal] (\p)--(before);\node[circle,fill=Ink,inner sep=1.3pt] at (\p) {};}
+\node[circle,fill=Ink,inner sep=2.7pt] at (tx) {};
+\node[circle,fill=Wine,inner sep=2.2pt] at (before) {};
+\node[circle,fill=Teal,inner sep=2.2pt] at (after) {};
+\draw[arr,Wine] (6.0,1.9)--(6.6,2.35);
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (.6,1.65) {Fixed sender};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=center] at (3.5,3.95) {path 1};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=center] at (3.5,2.45) {path 2};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=center] at (3.5,.25) {path 3};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (5.7,1.35) {before};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=south] at (6.8,2.85) {after};
+\node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (6.4,.5) {Movable receiver};
+\end{tikzpicture}\par
+\end{columns}
+\sources{\refid{S3}{2210.05325v2} Zhu, Ma and Zhang (2024), spatial signal variation.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 20 seconds}\par \textbf{Main point:} Explain multipath position gains.\par\medskip Walls and objects create several copies of a wireless signal. These copies arrive with different phases, so they can reinforce or weaken each other. Moving the receiving antenna changes how they combine, helping us find a stronger signal with the same antenna.}
 \end{frame}
 
-\begin{frame}[t]{How communication designs are computed}
-\framesubtitle{Joint optimization of positions, covariance, and power}
-\dense
-\lead{A representative MIMO objective}
-\[
- \max_{\mathbf t,\mathbf r,\mathbf Q\succeq0}\;
- \log_2\det\!\left(\mathbf I+\sigma_z^{-2}\mathbf H(\mathbf t,\mathbf r)
- \mathbf Q\mathbf H^{\mathrm H}(\mathbf t,\mathbf r)\right),
- \qquad \mathrm{tr}(\mathbf Q)\leq P.
-\]
-\minor{Positions reshape the channel matrix; covariance $\mathbf Q$ controls signaling. Finite regions and minimum inter-element spacing constrain geometry.}
-\par\vspace{1mm}
+\begin{frame}[t]{A better position makes the link more reliable}
+\framesubtitle{Selecting a strong location can reduce the chance of a weak connection.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\centering\includegraphics[width=\linewidth,height=55mm,keepaspectratio]{figures/li_reliability.png}\par\raggedright
+\minor{SNR threshold (linear); CDF = probability below that threshold.}
+\minor{Lower curve at the same threshold = fewer connection failures}
+\column{.42\textwidth}
+\lead{1. Look across nearby positions}\par
+A small movement area can contain both strong and weak signal spots.\par
+\par\vspace{3mm}
+\lead{2. Select a stronger spot}\par
+A better signal helps a link meet its target data rate.\par
+\par\vspace{3mm}
+\keyline{In the simulated case, movable antennas can be more reliable than fixed positions.}
+\end{columns}
+\sources{\refid{S3}{2210.05325v2} Zhu et al. (2024), Fig. 8. Original paper simulation.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 20 seconds}\par \textbf{Main point:} Interpret the reliability CDF.\par\medskip The small movement region contains strong and weak locations. Selecting a stronger location helps the link reach its rate target. In the original simulation, the lower CDF at the same SNR threshold means a lower outage probability. The MA design improves reliability over the fixed-position antenna baseline.}
+\end{frame}
+
+\begin{frame}[t]{More antennas: position changes what we can send}
+\framesubtitle{A strong signal is useful, but separating data streams also matters.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
-\lead{Structured joint optimization [S4]}
-\par\vspace{1mm}
-\begin{tikzpicture}[x=1cm,y=1cm]
- \node[draw=Ink,minimum width=29mm,minimum height=12mm,align=center,font=\fontsize{10}{12}\selectfont,text=Ink] (a) at (1.5,0) {Geometry update\\Positions};
- \node[draw=Ink,minimum width=31mm,minimum height=12mm,align=center,font=\fontsize{10}{12}\selectfont,text=Ink] (b) at (6.1,0) {Signaling update\\Covariance / power};
- \draw[arr] ([yshift=2mm]a.east)--([yshift=2mm]b.west);
- \draw[arr] ([yshift=-2mm]b.west)--([yshift=-2mm]a.east);
-\end{tikzpicture}\par
-AO alternates signal and position updates. Gradients or successive convex approximation (SCA) solve the position subproblems.
+\lead{LAYOUT A}\par
+\lead{Signals overlap}\par
+Two streams are hard to distinguish.\par
+\par\vspace{2mm}\begin{tikzpicture}[x=.85cm,y=.8cm]
+\useasboundingbox (0,-.1) rectangle (8,3.2);
+\node[circle,fill=Teal,inner sep=2.8pt] at (.7,2.4) {};
+\node[circle,fill=Wine,inner sep=2.8pt] at (.7,.6) {};
+\draw[arr,Teal,line width=1pt] (1,2.4)--(4.25,1.5);
+\draw[arr,Wine,line width=1pt] (1,.6)--(4.25,1.5);
+\node[circle,fill=Ink,inner sep=2.8pt] at (4.5,1.5) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,align=left,text width=26mm,anchor=west] at (4.85,1.5) {one effective stream};\end{tikzpicture}\par
 \column{.48\textwidth}
-\lead{Receiver-aware descent [S5]}\par
-ZF/MMSE express the receiver-dependent power cost through the positions. MDD tests several descent directions under user-rate requirements.
+\lead{LAYOUT B}\par
+\lead{Signals are easier to separate}\par
+Both streams can carry useful data.\par
+\par\vspace{2mm}\begin{tikzpicture}[x=.85cm,y=.8cm]
+\useasboundingbox (0,-.1) rectangle (8,3.2);
+\node[circle,fill=Teal,inner sep=2.8pt] at (.7,2.4) {};
+\node[circle,fill=Wine,inner sep=2.8pt] at (.7,.6) {};
+\draw[arr,Teal,line width=1pt] (1,2.4)--(4.25,2.4);
+\draw[arr,Wine,line width=1pt] (1,.6)--(4.25,.6);
+\node[circle,fill=Teal,inner sep=2.8pt] at (4.5,2.4) {};
+\node[circle,fill=Wine,inner sep=2.8pt] at (4.5,.6) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,align=left,text width=26mm,anchor=west] at (4.85,1.5) {two useful streams};\end{tikzpicture}\par
+\end{columns}
 \par\vspace{2mm}
-\lead{Measurement-driven search [C12]}\par
-Zeroth-order (ZO) search uses differences in measured power to update positions directly.
-\end{columns}
-\par\vspace{0mm}
-\textbf{Wideband coupling [S11]:} all subcarriers share one layout. Joint position and per-tone power updates maximize the aggregate OFDM rate.
-\sources{\refid{S4}{2210.05396v1} Ma et al., Sec. III.\quad \refid{S5}{2302.06978v2} Zhu et al., Sec. III.\quad \refid{S11}{2401.08974v1} Zhu et al., Sec. IV.\quad \refid{C12}{2408.04951v2} Zeng et al., Sec. IV.}
-\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 65 seconds}\par \textbf{Main point:} Explain the main communication solution methods.\par\medskip Position updates change the channel matrix, while covariance updates adapt transmission to that channel. Alternating optimization repeats these two steps. SCA handles the position subproblem with a convex approximation. In multiuser uplink designs, ZF or MMSE processing makes the required power depend on antenna positions; MDD searches several descent directions. Zeroth-order methods instead update positions using measured-power differences. Wideband designs maximize the sum rate across subcarriers that share one layout.}
+\begin{beamercolorbox}[sep=2mm,wd=\textwidth]{block body}
+\small EXAMPLE  ·  same overall signal power\hfill {\color{Wine}\bfseries\Large 4.39}\quad vs\quad {\color{Teal}\bfseries\Large 6.92}\quad bit/s/Hz at 10 dB
+\end{beamercolorbox}
+\sources{\refid{S4}{2210.05396v1} Ma, Zhu and Zhang (2024). 2-by-2 equal-power teaching example.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Explain MIMO stream separation.\par\medskip With multiple antennas, we also need to separate data streams. Layout A mainly supports one effective stream, while layout B separates two useful streams. With the same channel energy and equal transmit-power allocation, this two-by-two teaching example gives 4.39 versus 6.92 bit/s/Hz at 10 dB.}
 \end{frame}
 
-\begin{frame}[t]{Communication: improve a local lower bound}
-\framesubtitle{Successive convex approximation (SCA) inside alternating optimization [S4]}
-\dense
-SCA constructs a concave lower bound at the current position, maximizes it, and rebuilds it after each update.
-\par\vspace{1mm}
+\begin{frame}[t]{How researchers choose good antenna positions}
+\framesubtitle{Joint design through alternating position and signal updates.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\lead{THREE DECISIONS WORK TOGETHER}\par
+\par\vspace{3mm}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=34mm,inner sep=2mm,align=left] (c0) at (26,0) {\textcolor{Teal}{\bfseries 01}\par\medskip\textbf{Move the sending\\antennas}\par\smallskip Change where the outgoing signals begin.};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=34mm,inner sep=2mm,align=left] (c1) at (88,0) {\textcolor{Teal}{\bfseries 02}\par\medskip\textbf{Move the receiving\\antennas}\par\smallskip Find locations that better separate signals.};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=34mm,inner sep=2mm,align=left] (c2) at (150,0) {\textcolor{Teal}{\bfseries 03}\par\medskip\textbf{Adjust signal\\sharing}\par\smallskip Allocate transmit power across useful spatial modes.};
+\draw[arr,Teal] (c0.east)--(c1.west);\draw[arr,Teal] (c1.east)--(c2.west);\end{tikzpicture}\par
+\par\vspace{3mm}
+\lead{REPEAT AND IMPROVE}\par
+Try a better position, update the signal settings, then repeat until progress becomes small.\par
+\minor{Practical limits still apply: each antenna moves inside a small allowed region.}
+\sources{\refid{S4}{2210.05396v1} Ma et al. (2024), Sec. III, alternating optimization.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Explain joint Tx/Rx and signal updates.\par\medskip The MIMO design jointly chooses transmit positions, receive positions, and signal settings. The algorithm updates one group while fixing the others, then repeats. Position updates change the channel, and signal updates allocate power across useful spatial modes. Each antenna stays inside its allowed movement region.}
+\end{frame}
+
+\begin{frame}[t]{Evidence: better positions can carry more data}
+\framesubtitle{The original MIMO study compares movable and fixed antenna designs.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
 \begin{columns}[T,onlytextwidth]
-\column{.49\textwidth}
-\begin{tikzpicture}[x=1.57cm,y=.89cm]
- \useasboundingbox (0,-.85) rectangle (4.95,3.65);
- \draw[arr] (.35,.1)--(4.65,.1);
- \draw[arr] (.35,.1)--(.35,3.45);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=south west] at (.42,3.35) {Objective, with signaling fixed};
- \draw[Ink,line width=1pt,domain=.6:4.2,samples=130,smooth]
-  plot (\x,{2+1.25*(\x-1.5)-.65*(\x-1.5)^2+.13*(\x-1.5)^2*(1+sin(deg(3*\x)))});
- \draw[Teal,line width=1pt,dashed,domain=.6:4.2,samples=100,smooth]
-  plot (\x,{2+1.25*(\x-1.5)-.65*(\x-1.5)^2});
- \draw[Ink,dotted] (1.5,.1)--(1.5,2);
- \draw[Ink,dotted] (2.462,.1)--(2.462,2.601);
- \node[circle,fill=Ink,inner sep=1.7pt] at (1.5,2) {};
- \node[circle,fill=Teal,inner sep=1.7pt] at (2.462,2.601) {};
- \draw[arr,Teal] (1.58,1.85) to[bend right=12] (2.4,2.43);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (1.5,-.03) {Current $p^k$};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north] at (2.78,-.03) {Next $p^{k+1}$};
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=north east] at (4.62,-.03) {Position};
- \draw[Ink,line width=1pt] (.55,-.65)--(.98,-.65);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=west] at (1.05,-.65) {True objective $f$};
- \draw[Teal,line width=1pt,dashed] (2.68,-.65)--(3.11,-.65);
- \node[font=\fontsize{8.5}{11}\selectfont,text=Ink,anchor=west] at (3.18,-.65) {Local bound $q$};
-\end{tikzpicture}\par
-\minor{Schematic one-dimensional capacity slice and its local lower bound.}
-\column{.47\textwidth}
-\lead{1. Freeze the other variables}\par
-Fix covariance $\mathbf Q$ and the other antennas; optimize one position.
-\par\vspace{1mm}
-\lead{2. Solve an easier geometric step}\par
-Maximize a concave lower bound inside a convex inner approximation of spacing constraints.
-\par\vspace{1mm}
-\lead{3. Refit the signal to the new channel}\par
-After the position updates, optimize covariance by water-filling; repeat the geometry/signaling cycle.
+\column{.55\textwidth}
+\centering\includegraphics[width=\linewidth,height=59mm,keepaspectratio]{figures/li_mimo_capacity.png}\par\raggedright
+\minor{$4\times4$ MIMO; $L_t=L_r=15$ paths; movement side $A=3\lambda$.}
+\column{.42\textwidth}
+\lead{What was compared?}\par
+A 4 $\times$ 4 antenna system with movable and fixed-position designs.\par
+\par\vspace{2mm}
+{\fontsize{27}{30}\selectfont\bfseries\color{Teal}42.1\%}\par
+more capacity than the fixed-position design at 15 dB in this simulation.\par
+\par\vspace{2mm}
+\lead{Why did it work?}\par
+Movement improved both total signal strength and the ability to separate streams.\par
 \end{columns}
-\par\vspace{1mm}
-\[
- f(p^{k+1})\;\geq\;q(p^{k+1}\mid p^k)\;\geq\;q(p^k\mid p^k)=f(p^k).
-\]
-\minor{A tight bound and a feasible improving step give a nondecreasing objective. Initialization affects the final layout.}
-\sources{\refid{S4}{2210.05396v1} Ma et al., Sec. III: covariance/position AO and SCA.}
-\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 65 seconds}\par \textbf{Main point:} Explain the SCA position update.\par\medskip The solid curve is capacity with the other variables fixed. SCA constructs a concave lower bound that touches this curve at the current position. Maximizing the bound produces a feasible position update and increases the original objective, as the inequality shows. The spacing constraints are handled through a convex inner approximation. The algorithm then updates transmit covariance by water-filling and repeats. The updates are local, so initialization affects the final layout.}
+\sources{\refid{S4}{2210.05396v1} Ma et al. (2024), Fig. 7(b) and Fig. 6. Original paper simulations.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Present the original 4-by-4 capacity result.\par\medskip The original study compares movable and fixed designs in a four-by-four MIMO system. At 15 dB, the movable design achieves 42.1 percent more capacity in this simulation, with fifteen transmit and receive paths. Movement improves both overall channel strength and separation between spatial streams.}
+\end{frame}
+
+\begin{frame}[t]{What happens when several people transmit?}
+\framesubtitle{Moving one antenna can affect other people's connections, too.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.52\textwidth}
+\lead{MULTIPLE USERS $\to$ ONE BASE STATION}\par
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+\useasboundingbox (-.2,-.8) rectangle (8,4.8);
+\node[circle,fill=Wine,inner sep=2.4pt] (u0) at (.8,4) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (.8,3.7) {User A};
+\draw[arr,draw=Wine,line width=.9pt] (1.1,4)--(6.4,4);
+\fill[Ink] (6.5,3.75) rectangle (6.8,4.25);
+\node[circle,fill=Teal,inner sep=2.4pt] (u1) at (.8,2.5) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (.8,2.2) {User B};
+\draw[arr,draw=Teal,line width=.9pt] (1.1,2.5)--(6.4,2.5);
+\fill[Ink] (6.5,2.25) rectangle (6.8,2.75);
+\node[circle,fill=Ink,inner sep=2.4pt] (u2) at (.8,1) {};
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (.8,0.7) {User C};
+\draw[arr,draw=Ink,line width=.9pt] (1.1,1)--(6.4,1);
+\fill[Ink] (6.5,0.75) rectangle (6.8,1.25);
+\draw[draw=Wine,dashed,line width=.55pt] (1.1,4)--(6.4,2.5);
+\draw[draw=Wine,dashed,line width=.55pt] (1.1,4)--(6.4,1);
+\draw[draw=Teal,dashed,line width=.55pt] (1.1,2.5)--(6.4,4);
+\draw[draw=Teal,dashed,line width=.55pt] (1.1,2.5)--(6.4,1);
+\draw[draw=Ink,dashed,line width=.55pt] (1.1,1)--(6.4,4);
+\draw[draw=Ink,dashed,line width=.55pt] (1.1,1)--(6.4,2.5);
+\node[font=\fontsize{9}{11}\selectfont,text=Ink,anchor=north] at (6.65,.55) {Base station};\end{tikzpicture}\par
+\minor{Solid: intended signals}
+\minor{Dashed: signals that also interfere}
+\column{.45\textwidth}
+\lead{Useful signal}\par
+We want the base station to hear the intended user clearly.\par
+\par\vspace{3mm}
+\lead{Interference + noise}\par
+Other users are transmitting at the same time, so their signals can get in the way.\par
+\par\vspace{3mm}
+\keyline{The best spot for one user may not be the best for everyone.}
+\end{columns}
+\sources{\refid{S5}{2302.06978v2} Zhu et al. (2024), Sec. II, uplink system.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 20 seconds}\par \textbf{Main point:} Explain multiuser interference.\par\medskip When several users transmit to one base station, their signals arrive together. Moving one user's antenna changes its useful channel and the interference relationship with other users. Position selection therefore considers the whole multiuser system.}
+\end{frame}
+
+\begin{frame}[t]{A joint solution for several users}
+\framesubtitle{The goal is simple: reliable data rates with less total transmit power.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{beamercolorbox}[sep=2mm,wd=\textwidth]{block body}\bfseries Meet every user's minimum data-rate target while using less total power.\end{beamercolorbox}
+\par\vspace{3mm}
+\lead{THE STUDY ADJUSTS THREE THINGS}\par
+\par\vspace{2mm}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=29mm,inner sep=2mm,align=left] at (26,0) {\textbf{User positions}\par\medskip Where should each small antenna move?};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=29mm,inner sep=2mm,align=left] at (88,0) {\textbf{Transmit power}\par\medskip How much power should each user use?};
+\node[draw=Pale,fill=Pale!35,rounded corners=1mm,text width=47.6mm,minimum height=29mm,inner sep=2mm,align=left] at (150,0) {\textbf{Base-station reception}\par\medskip How should the receiver \mbox{separate} the signals?};
+\end{tikzpicture}\par
+\par\vspace{3mm}
+\lead{WHY JOINT DESIGN?}\par
+A location change can strengthen a user, and change the interference it causes.\par
+\sources{\refid{S5}{2302.06978v2} Zhu et al. (2024), Sec. III, positions, powers, and receive combining.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 25 seconds}\par \textbf{Main point:} Explain joint positions, powers, and reception.\par\medskip The multiuser objective is to meet every user's minimum data rate with less total transmit power. The study jointly adjusts user antenna positions, transmit powers, and base-station receive processing. These decisions work together because a position change affects useful signals and interference.}
+\end{frame}
+
+\begin{frame}[t]{Evidence: cooperation reduces the power needed}
+\framesubtitle{The multiuser study tests how users can meet the same rate targets more efficiently.}
+\fontsize{11}{14}\selectfont
+\setlength{\parskip}{2pt}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\centering\includegraphics[width=\linewidth,height=59mm,keepaspectratio]{figures/li_multiuser_power.png}\par\raggedright
+\minor{Lower total power at the same per-user rate target.}
+\column{.42\textwidth}
+\lead{What did they test?}\par
+12 users communicating with one fixed base station.\par
+\par\vspace{3mm}
+\lead{What did they find?}\par
+Coordinated MA design uses less total power than antenna selection and independent channel-power maximization.\par
+\par\vspace{3mm}
+\keyline{How can we predict which positions have good channels without checking every spot?}
+\end{columns}
+\sources{\refid{S5}{2302.06978v2} Zhu et al. (2024), Fig. 7 and Sec. IV. Original paper simulations.}
+\note{\textbf{Presenter: Peide Li}\par \textbf{Time budget: 20 seconds}\par \textbf{Main point:} Present the 12-user result and hand off to CSI.\par\medskip The simulation has twelve users and a fixed base station. Coordinated movable antennas meet the same rate targets with less total power than antenna selection and independent channel-power maximization. This leads to the next question: how can we identify promising positions without measuring every location?}
 \end{frame}
 
 \begin{frame}[t]{How Do We Know Where to Move?}
@@ -620,10 +743,10 @@ Repeat the beam and position updates within the movement, spacing, and power lim
 \bibblock{S1}{L. Zhu et al. \textit{A Tutorial on Movable Antennas for Wireless Networks}. 2025. \href{https://arxiv.org/abs/2502.17905v1}{arXiv:2502.17905v1}.}
 \bibblock{S2}{W. Ma et al. \textit{A Survey on Reconfigurable and Movable Antennas for Wireless Communications and Sensing}. 2026. \href{https://arxiv.org/abs/2602.17977v1}{arXiv:2602.17977v1}.}
 \bibblock{S10}{X. Shao et al. \textit{A Tutorial on Six-Dimensional Movable Antenna for 6G Networks: Synergizing Positionable and Rotatable Antennas}. 2025. \href{https://arxiv.org/abs/2503.18240v3}{arXiv:2503.18240v3}.}
-\bibblock{S3}{L. Zhu, W. Ma, R. Zhang \textit{Modeling and Performance Analysis for Movable Antenna Enabled Wireless Communications}. 2024. \href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}.}
-\bibblock{S4}{W. Ma, L. Zhu, R. Zhang \textit{MIMO Capacity Characterization for Movable Antenna Systems}. 2022. \href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}.}
+\bibblock{S3}{L. Zhu, W. Ma, R. Zhang \textit{Modeling and Performance Analysis for Movable Antenna Enabled Wireless Communications}. IEEE TWC 23(6), 6234--6250, 2024. \href{https://arxiv.org/abs/2210.05325v2}{arXiv:2210.05325v2}.}
+\bibblock{S4}{W. Ma, L. Zhu, R. Zhang \textit{MIMO Capacity Characterization for Movable Antenna Systems}. IEEE TWC 23(4), 3392--3407, 2024. \href{https://arxiv.org/abs/2210.05396v1}{arXiv:2210.05396v1}.}
 \column{.49\textwidth}
-\bibblock{S5}{L. Zhu et al. \textit{Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization}. 2024. \href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}.}
+\bibblock{S5}{L. Zhu et al. \textit{Movable-Antenna Enhanced Multiuser Communication via Antenna Position Optimization}. IEEE TWC 23(7), 7214--7229, 2024. \href{https://arxiv.org/abs/2302.06978v2}{arXiv:2302.06978v2}.}
 \bibblock{S11}{L. Zhu et al. \textit{Performance Analysis and Optimization for Movable Antenna Aided Wideband Communications}. 2024. \href{https://arxiv.org/abs/2401.08974v1}{arXiv:2401.08974v1}.}
 \bibblock{C12}{X. Zeng et al. \textit{CSI-Free Position Optimization for Movable Antenna Communication Systems: A Black-Box Optimization Approach}. 2024. \href{https://arxiv.org/abs/2408.04951v2}{arXiv:2408.04951v2}.}
 \bibblock{S6}{Z. Xiao et al. \textit{Channel Estimation for Movable Antenna Communication Systems: A Framework Based on Compressed Sensing}. 2023. \href{https://arxiv.org/abs/2312.06969v1}{arXiv:2312.06969v1}.}

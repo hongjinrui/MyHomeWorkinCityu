@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{geometry}
+\geometry{paperwidth=2490bp,paperheight=2115bp,margin=0bp}
+\usepackage{fontspec,xeCJK,graphicx,tikz}
+\setmainfont{Latin Modern Sans}
+\setCJKmainfont{Noto Sans CJK SC}
+\pagestyle{empty}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=\paperwidth,height=\paperheight]{li_multiuser_power.png}};
+\fill[white] (25,465) rectangle (130,1515);
+\node[anchor=center,inner sep=0pt,rotate=90,font=\fontsize{62bp}{71.3bp}\selectfont] at (77.5,990.0) {总发射功率（dBm）};
+\fill[white] (650,2028) rectangle (1870,2114);
+\node[anchor=center,inner sep=0pt,rotate=0,font=\fontsize{62bp}{71.3bp}\selectfont] at (1260.0,2071.0) {最低速率要求，r（bit/s/Hz）};
+\fill[white] (1545,1299) rectangle (2254,1377);
+\node[anchor=west,inner sep=0pt,rotate=0,font=\fontsize{60bp}{69.0bp}\selectfont] at (1547,1338.0) {所提 MA-ZF};
+\fill[white] (1545,1540) rectangle (2254,1617);
+\node[anchor=west,inner sep=0pt,rotate=0,font=\fontsize{60bp}{69.0bp}\selectfont] at (1547,1578.5) {所提 MA-MMSE};
+\fill[white] (1545,1779) rectangle (2254,1851);
+\node[anchor=west,inner sep=0pt,rotate=0,font=\fontsize{60bp}{69.0bp}\selectfont] at (1547,1815.0) {MA-MMSE（无迭代）};
+\end{scope}
+\end{tikzpicture}
+\end{document}

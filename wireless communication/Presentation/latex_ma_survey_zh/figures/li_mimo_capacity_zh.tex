@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{geometry}
+\geometry{paperwidth=2565bp,paperheight=1980bp,margin=0bp}
+\usepackage{fontspec,xeCJK,graphicx,tikz}
+\setmainfont{Latin Modern Sans}
+\setCJKmainfont{Noto Sans CJK SC}
+\pagestyle{empty}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=\paperwidth,height=\paperheight]{li_mimo_capacity.png}};
+\fill[white] (290,540) rectangle (397,1220);
+\node[anchor=center,inner sep=0pt,rotate=90,font=\fontsize{60bp}{69.0bp}\selectfont] at (343.5,880.0) {容量（bit/s/Hz）};
+\fill[white] (746,146) rectangle (993,220);
+\node[anchor=west,inner sep=0pt,rotate=0,font=\fontsize{58bp}{66.69999999999999bp}\selectfont] at (748,183.0) {所提方法};
+\fill[white] (1260,1798) rectangle (1640,1889);
+\node[anchor=center,inner sep=0pt,rotate=0,font=\fontsize{60bp}{69.0bp}\selectfont] at (1450.0,1843.5) {SNR（dB）};
+\end{scope}
+\end{tikzpicture}
+\end{document}

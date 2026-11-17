@@ -1,0 +1,80 @@
+{
+  "source_file": "Li_Communication_Audience_Friendly.pptx",
+  "source_sha256": "0bfaf28292035e785a0eb1f940eda50f2b16e30954729b709aeeb340341da1c0",
+  "source_content_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source_reference_slide": 9,
+  "integrated_pages": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "source_status": "User-supplied communication contribution",
+  "assets": {
+    "li_reliability.png": "a0825a9039550514c7b603ec6f08eee73de96860534d87dd1b4e825b9e9ff4d9",
+    "li_mimo_capacity.png": "93b1b547de2486a39dffd8e7588f037408f61e3049fa945157baafb6fc0a17cd",
+    "li_multiuser_power.png": "22a16bc6c2368d9789758108a19b6d49e5e919daf84b15876e3d68186361dba4"
+  },
+  "sources": {
+    "S3": {
+      "chart": "Fig.8",
+      "quantity": "SNR CDF; linear SNR threshold; lower CDF gives lower outage at that threshold"
+    },
+    "S4": {
+      "chart": "Fig.7(b)",
+      "capacity_gain_percent": 42.1,
+      "snr_db": 15,
+      "system": "4x4 MIMO",
+      "paths_tx_rx": 15,
+      "movement_side_wavelengths": 3,
+      "journal_year": 2024,
+      "preprint_year": 2022
+    },
+    "S5": {
+      "chart": "Fig.7",
+      "users": 12,
+      "bs": "Fixed 4x4 array",
+      "baselines": "AS: fixed candidate antenna selection; MCP: independently optimized movable antennas",
+      "axes": "per-user minimum rate (bit/s/Hz), total transmit power (dBm)"
+    }
+  },
+  "equal_power_teaching_example": {
+    "snr_linear": 10,
+    "squared_singular_values": [
+      [
+        4,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "capacity_bit_s_hz": [
+      4.392317422778761,
+      6.918863237274595
+    ],
+    "allocation": "Equal transmit-power allocation, not covariance optimization",
+    "normalization": "Consistent reconstruction of the supplied illustrative values"
+  },
+  "wording_alignment": [
+    "Joint design is implemented through alternating updates.",
+    "The MCP curves are movable independent channel-power maximization baselines."
+  ],
+  "translated_plots": "Separate PDF label layers; all original PNG bytes retained.",
+  "source_speaker_notes_present": false,
+  "integrated_speaker_notes": "Adapted from the supplied slide content; 180-second section budget."
+}
