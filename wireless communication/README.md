@@ -2,15 +2,10 @@
 
 EE6603 Wireless Communication Technologies 课程资料。现已归档 **24 份原始 PDF（共 250 页）**：此前 `course_files_export.zip` 中的 23 份原始 PDF，以及 2026-11-11 补充的 Test 2 官方解答。与前次上传重复的 Lecture 5–6 原稿按字节校验一致，只保留一份。所有原始文件内容均未修改。
 
-## 小组演讲：可移动天线（中英文 PDF）
+## 小组演讲：可移动天线
 
-当前正式演示为 **22 页 MA Survey（20 页正文、2 页参考文献）**，含备注的 PDF 为 42 页。
-
-- 中文：[演示 PDF](Presentation/MA_Survey_Beamer_zh.pdf) · [中文备注版](Presentation/latex_ma_survey_zh/MA_Survey_Notes_zh.pdf)
-- English：[Presentation PDF](Presentation/MA_Survey_Beamer.pdf) · [Presenter notes](Presentation/latex_ma_survey/MA_Survey_Notes.pdf)
-- [演讲资料索引、源码包与编译方法](Presentation/Readme.md)
-
-第 4 至 11 页按 Li 提供的 PPT 更新，包含全部 8 页通信内容与原始仿真图。信道获取、感知与通感一体化等其他讲者内容保留，23 条参考文献以双栏排入两页。当前交付为 PDF。
+- [最终演示 PDF（23 页）](Presentation/MA_Survey_Presentation.pdf)
+- [Jinrui Hong 的讲稿（Word）](Presentation/Jinrui_Hong_Speaker_Script.docx)
 
 ## 先读双语题解
 
@@ -30,7 +25,7 @@ EE6603 Wireless Communication Technologies 课程资料。现已归档 **24 份�
 ```text
 wireless communication/
 ├── README.md
-├── Presentation/               小组演讲、提案和排练稿
+├── Presentation/               最终演示与讲稿
 └── materials/
     ├── 01_course_information/   课程指南
     ├── 02_lectures/             Lecture 1–6 主课件
