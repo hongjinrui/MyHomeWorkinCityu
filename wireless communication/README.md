@@ -2,6 +2,8 @@
 
 EE6603 Wireless Communication Technologies 课程资料。现已归档 **24 份原始 PDF（共 250 页）**：此前 `course_files_export.zip` 中的 23 份原始 PDF，以及 2026-11-11 补充的 Test 2 官方解答。与前次上传重复的 Lecture 5–6 原稿按字节校验一致，只保留一份。所有原始文件内容均未修改。
 
+2026-12-14 已核对 Canvas 的课程文件及 Lecture Notes 清单，已有课件、例题、作业与测验解答齐全。新增 [Wireless Communication.xmind](personal_notes/Wireless%20Communication.xmind) 个人课程笔记，以及 [Caustic Beam、SURVEY 研究阅读图](personal_notes/Research/)，按主题保存，未当作教师课件。
+
 ## 小组演讲：可移动天线
 
 - [最终演示 PDF（23 页）](Presentation/MA_Survey_Presentation.pdf)

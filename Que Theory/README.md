@@ -1,6 +1,14 @@
-# EE6610 排队论课程资料
+# EE8405 / EE6610 排队论课程资料
 
-本目录已整合网上课程文件、个人期中手写资料和已有作业。本次导出包含25个文件，另有1份手写PDF；复用仓库已有主课件，新增25个原始文件。实际保留的26个课程原始文件按用途分层，原件内容均未改写。
+2026/27 Semester A 的课程代码为 EE8405。早期课件及历年考试沿用 EE6610 文件名。这里按用途保存课程原件、个人笔记、历年考试与已有作业。
+
+2026-12-14 已对照学校 Outlook 的考试范围通知和 Canvas 完整文件清单补齐资料：新增 37 份课程原件，并加入个人 XMind、复习速查资料及本次期末的重排试卷、独立题解和含公式 Excel。来源、去重和版本取舍见[本次更新记录](../MATERIALS_UPDATE_2026-12-14.md)。
+
+## 2026 期末入口
+
+- [试卷、答案 PDF 与答案 Excel](materials/04_exams/Final_2026/README.md)。
+- [老师的考试范围、两阶段考试和 Excel 公式要求](materials/90_administration/Final_2026_Exam_Requirements.md)。
+- [个人期末复习资料](materials/06_personal_notes/Final_2026/)与[暑期 XMind](materials/06_personal_notes/Mindmaps/)。
 
 ## 从这里开始
 
@@ -9,7 +17,7 @@
 3. **做题：** [历年题卷、答案与缺失附件说明](materials/04_exams/README.md)；期中A/B两卷不同，期末按2022、2023、2024、2025/26分组。
 4. **查推导、做计算：** [完整教材](materials/01_reference_notes/classnotes.pdf)、[补充讲义和Tutorial导航](materials/LECTURE_INDEX.md)、[Erlang与相关系数工具说明](materials/05_calculation_tools/README.md)，按需使用。
 
-[资料导览 PDF](EE6610_%E8%B5%84%E6%96%99%E5%AF%BC%E8%A7%88.pdf) 提供简明离线导航；本README及各子目录索引提供具体文件链接。
+[早期资料导览 PDF](EE6610_%E8%B5%84%E6%96%99%E5%AF%BC%E8%A7%88.pdf) 保留为原整理记录；2026-12-14 补充后的完整路径及附件状态以本 README 和各子目录索引为准。
 
 ## 文件结构与优先级
 
@@ -22,11 +30,11 @@ Que Theory/
 └── materials/
     ├── LECTURE_INDEX.md             课件章次、PDF页码和专题对应
     ├── 01_reference_notes/          完整教材，按需查阅
-    ├── 02_supplements/              Chapter11状态相关、Chapter12有限缓冲
-    ├── 03_tutorials/                单小区算例、EFPA固定点迭代
-    ├── 04_exams/                    历年期末、2024期中A/B及答案
-    ├── 05_calculation_tools/        Erlang B/C、溢出业务、相关系数
-    ├── 06_personal_notes/Midterm/   个人手写原稿与逐页索引
+    ├── 02_supplements/              概率、话务、一般排队、状态相关、有限缓冲、移动网络
+    ├── 03_tutorials/                Tut1–8、单小区算例、EFPA固定点迭代
+    ├── 04_exams/                    历年期末与期中、2026重排试卷和独立答案
+    ├── 05_calculation_tools/        Erlang B/C、溢出业务、相关系数、Poisson
+    ├── 06_personal_notes/           Midterm、Mindmaps、Final_2026
     ├── 90_administration/           独立考卷封面，复习可跳过
     ├── 91_unclassified/            概率笔记局部照片，缺上下文
     ├── ORGANIZATION_NOTES.md        版本比较、去重与取舍依据
@@ -38,12 +46,12 @@ Que Theory/
 
 - **主课件只留一份：** 上传版和仓库版不是完全相同的文件。仓库版Processor Sharing部分已有引用修正，保留它可避免回退；上传版另一处措辞澄清另行记录。两版均521页，原有作业页码继续适用，详见[版本取舍](materials/ORGANIZATION_NOTES.md)。
 - **第11、12章需要保留：** 主课件第9章后直接到第13章，这两份独立补充不是重复课件。完整教材也有额外推导、习题和未收章节。
-- **试卷与答案已配对：** 2024期末只有含完整题干的答案版；其Q5引用的`Q5_MMkk`、`Q5_MMk`原附表缺失。2024期中合并答案覆盖A/B两卷，不复制成两份。
+- **试卷与答案已配对：** 2024期末保留含题干的答案版，现已补上 Canvas 的两份 Q5 Excel；2026期中A/B答案、早年考试和2026期末独立解答分别标识，不混称官方答案。
 - **同名近似不等于重复：** 两组Erlang工具用途不同，PDF是表格快照、Excel可编辑；具体差别见工具索引。独立封面和零散照片归入低优先级目录，不混入学习主线。
 - **一处已核实笔误：** EFPA tutorial第1页p_h代入分子应为1/2，原印1/3；结果3/5及后续迭代正确。原件未改，阅读提示见讲义导航。
 
 ## 已有作业与后续维护
 
-[每周作业](posted%20homework/) 原样保留；最近为Week11课程末尾信道预留补充。作业规则继续以 [Explain.md](Explain.md) 和 [posted homework/Explain.md](posted%20homework/Explain.md) 为准。
+[每周作业](posted%20homework/) 原样保留。作业规则继续以 [Explain.md](Explain.md) 和 [posted homework/Explain.md](posted%20homework/Explain.md) 为准。
 
-今后新增材料先确认用途、年份和版本，再放相应目录；既有作业引用以课程主课件章次为准，教材章节号可能不同。来源与取舍记录见[整理说明](materials/ORGANIZATION_NOTES.md)；需要校验原件时，在本目录运行 `sha256sum --check materials/SOURCE_CHECKS.sha256`。
+今后新增材料先确认用途、年份和版本，再放相应目录；既有作业引用以课程主课件章次为准，教材章节号可能不同。[原整理说明](materials/ORGANIZATION_NOTES.md)、原来源清单和原校验表保留为早期整理记录。本次完整 Canvas 核对另见 [CANVAS_SYNC_2026-12-14.csv](materials/CANVAS_SYNC_2026-12-14.csv)；新增文件的来源和 SHA-256 见仓库根目录更新记录。

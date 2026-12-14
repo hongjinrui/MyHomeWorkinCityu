@@ -34,3 +34,15 @@
 **编号提示：** 以主课件编号对照现有作业。2025 版教材第19章为 Multi-access，第20章为 Network Models；主课件则用 Section 19.1/19.2 及末尾蜂窝网络专题。教材与课件章节号不能机械对应。
 
 **已核实的阅读提示：** `EFPA tutorial.pdf` 第1页写出 p_h = δ/(μ+δ) 后，代入分子误印为 1/3，应为 1/2；最后结果 3/5 正确，第2页迭代也使用正确值。原文件保留原样，未直接改写。
+
+## 2026-12-14 补齐的讲义与教程
+
+老师的[期末范围通知](90_administration/Final_2026_Exam_Requirements.md)明确覆盖全部课件及期中内容，并点名以下独立文件：
+
+- [Section 19.3 Mobile Networks](02_supplements/Section_19_3_Mobile_networks.pdf)：移动网络专题原稿。
+- [teletraffic.pdf](02_supplements/teletraffic.pdf)、[general queueing - suplementary.pdf](02_supplements/general%20queueing%20-%20suplementary.pdf)：话务与一般排队补充。
+- [probability.pdf](02_supplements/probability.pdf)、[First lecture question.pdf](02_supplements/First%20lecture%20question.pdf)：概率基础与首课问题。
+- [Tut1](03_tutorials/Tut1.pdf)、[Tut2](03_tutorials/Tut2.pdf)、[Tut3](03_tutorials/Tut3.pdf)、[Tut4](03_tutorials/Tut4.pdf)、[Tut5](03_tutorials/Tut5.pdf)、[Tut6](03_tutorials/Tut6.pdf)、[Tut7](03_tutorials/Tut7.pdf)、[Tut8](03_tutorials/Tut8.pdf)。
+- [参考链接 PowerPoint](01_reference_notes/Weblinks/)和[课程介绍及公式页示例](90_administration/Course_Introduction/)。
+
+Canvas 主课件与仓库版都为 521 页，文本差异仍仅出现在 416–431、506 页，符合早期整理时已记录的版本差别。保留根目录已有的 Processor Sharing 引用修正版，避免将 Eq. (??) 带回主课件；原始版本的哈希和取舍记录在本次同步 CSV 中。
